@@ -1,8 +1,8 @@
 // Everything that explains the game: the opening tale, the cards that pause it, and the book that keeps them.
 import { S } from './sound';
 import { patch } from './hem'; import { sign } from './glyph';
-const $ = (i: string) => document.getElementById(i)!, pause = (n: number) => new Promise(r => setTimeout(r, n));
-const read = (k: string): string[] => { try { const d = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(d) ? d : []; } catch { return []; } }, keep = (k: string, v: Iterable<string>) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch { /* private window */ } };
+let loan = false; const $ = (i: string) => document.getElementById(i)!, pause = (n: number) => new Promise(r => setTimeout(r, n));
+const read = (k: string): string[] => { try { const d = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(d) ? d : []; } catch { return []; } }, keep = (k: string, v: Iterable<string>) => { if (loan) return; try { localStorage.setItem(k, JSON.stringify([...v])); } catch { /* private window */ } };
 
 // ---- small moving pictures
 const icon = (n: string, at = '') => `<img src="a/i_${n}.svg" alt="" draggable="false" style="${at}">`;
@@ -81,6 +81,8 @@ export const LESSONS: Record<string, Lesson> = {
   lull: { title: 'Humming to the giant', pic: PIC.lull, text: ['You have broken off all the red antlers, so the giant is quiet enough to hear you.', 'Tap Hum on Sava\u2019s turn, and press the stars in time. After three songs the giant falls asleep, and the battle ends.'] } };
 const SEEN = 'velmar1t', OFF = '*';
 export const lessons = new Set<string>(read(SEEN));
+/** A playtest jump: every tip counts as read except the ones that belong to this part, and nothing of it is written down. */
+export function borrow(cards: string[]) { loan = true; for (const k of Object.keys(LESSONS)) lessons.add(k); lessons.delete(OFF); for (const k of cards) lessons.delete(k); }
 /** True while a card or the book is open. The game stands still behind it. */
 export const held = () => open > 0; let open = 0, line: Promise<void> = Promise.resolve();
 /** Test scripts that play by the clock ask for a game without cards. */
