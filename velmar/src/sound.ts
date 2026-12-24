@@ -2,7 +2,7 @@
 // a score is a set of short sections with different instruments, tunes and rests, in an order that never settles.
 type Inst = 'harp' | 'cello' | 'viola' | 'flute' | 'spic' | 'drum' | 'big' | 'bell';
 /** Where the player is, or whom they are fighting. */
-export type Score = 'none' | 'night' | 'road' | 'glade' | 'graves' | 'noon' | 'house' | 'fight' | 'boss' | 'giant' | 'snow' | 'drill' | 'march' | 'heat' | 'blaze' | 'hall' | 'vigil' | 'wake';
+export type Score = 'none' | 'night' | 'road' | 'glade' | 'graves' | 'noon' | 'house' | 'fight' | 'boss' | 'giant' | 'snow' | 'drill' | 'march' | 'heat' | 'blaze' | 'hall' | 'mill' | 'vigil' | 'wake';
 type Note = { t: number; i: Inst; m: number; d: number; v: number; p?: number; drum?: boolean }; type Part = { len: number; notes: Note[] };
 let A: BaseAudioContext | null = null, master: GainNode, music: GainNode, sfx: GainNode, verb: ConvolverNode, noiseB: AudioBuffer; let muted = false, quiet = false;
 const bank = new Map<Inst, { m: number; b: AudioBuffer; at: number }[]>(); let loading = false;
@@ -94,6 +94,7 @@ const SCORES: Record<Exclude<Score, 'none'>, { parts: Make[]; vol: number; fade:
   giant: { vol: 1, fade: .6, parts: war(88, -2, ['lull', 'blood'], ['lull', 'dread'], [['B...b...', 'B...b.x.'], ['B.......', 'b.b.B...']], ['r...f...', 'r..rf..r']) }, snow: { vol: 1, fade: .5, parts: war(104, -2, ['blood', 'lull'], ['dread', 'low'], [['B..bB..x', 'B..bB.xx'], ['B.b.B.b.', 'B.b.Bxxx']], ['r.rfr.r3', 'r.rrf.rr']) },
   drill: { vol: .95, fade: .5, parts: war(108, 3, ['drill', 'road'], ['drill', 'road'], [['x.oox.oo', 'x.ooxoxo'], ['x.t.xtt.', 'x.t.xttt']], ['r.f.r.f.', 'r.o.f.o.'], .92) }, march: { vol: 1, fade: .5, parts: war(120, 3, ['drill', 'iron'], ['iron', 'drill'], [['BoxoBoxx', 'boxobxxx'], ['B.xxB.xx', 'B.xxBxtx']], ['rrf.rrf.', 'r.frr.fr']) },
   heat: { vol: .95, fade: .6, parts: war(100, 5, ['hill', 'blood'], ['hill', 'low'], [['t..t..t.', 't..t.tt.'], ['x..t..t.', 't.tt..t.']], ['r..f..o.', '..3..f..'], .9) }, blaze: { vol: 1, fade: .5, parts: war(126, 5, ['blood', 'hill'], ['blood', 'low'], [['B.txt.tx', 'b.txt.tt'], ['BttxBttx', 'bttxbtxx']], ['rrfrorfr', 'r.3fr.3o']) },
+  mill: { vol: 1, fade: 2, parts: [() => new Sheet(.46).pad(CH.lull, .16).roll(CH.lull, .15, [0, -1, 2, -1, 1, -1, 2, -1]).add('bell', 24, 69, 8, .05).end(64, 3), () => new Sheet(.46).roll(CH.far, .13, [0, -1, 1, -1, 0, -1, 3, -1]).tune('lull', 'cello', .22, -12, -.1, .6).end(64, 4)] },
   hall: { vol: 1, fade: 2.4, parts: [() => new Sheet(.54).pad(CH.lull, .2).add('bell', 8, 74, 8, .07).add('harp', 24, 62, 6, .24).add('harp', 28, 69, 6, .2).add('bell', 44, 69, 8, .06).end(64, 4), () => new Sheet(.5).tune('drill', 'harp', .26, 0, .3, .55).pad(CH.lull, .14, false).end(64, 4), () => new Sheet(.52).tune('lull', 'cello', .28, -12, -.1, .7).add('bell', 16, 69, 8, .06).add('bell', 48, 74, 8, .06).end(64, 5)] },
   vigil: { vol: 1, fade: .6, parts: war(96, -2, ['lull', 'drill'], ['lull', 'low'], [['x..t.t..', 'x..t.tt.'], ['B..t..t.', 'b..t.xt.']], ['r..f..r.', 'r.f..fo.'], .92) }, wake: { vol: 1, fade: .5, parts: war(122, -2, ['blood', 'drill'], ['dread', 'lull'], [['B.txt.tx', 'b.txt.tt'], ['BooxBoox', 'B.xxBxtx']], ['r.rfr.r3', 'rrf.rrf.']) } };
 

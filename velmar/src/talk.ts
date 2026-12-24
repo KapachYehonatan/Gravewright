@@ -1,8 +1,8 @@
 // The first quest, written as it is played. tell() waits for a tap, ask() waits for a choice.
 import { FIELDS } from './talk4'; import { EVENING } from './talk5'; import type { Valley } from './valley'; import { SIDE } from './talk3';
-import { HALL } from './talk6';
+import { HALL } from './talk6'; import { MILL } from './talk7';
 export type Stage = { L: Valley; tell: (who: string, text: string, note?: string) => Promise<void>; ask: (who: string, text: string, options: string[]) => Promise<number>; /** Clear the words away for something to do with the hands, and bring them back. */ hide: () => void; back: () => void; /** Happens behind a dark page once the talk is over. */ later: (f: () => void) => void; /** Something changes behind a dark page, in the middle of a scene. */ fade?: (f: () => void) => Promise<void> };
-export const NOW = (L: Valley) => `${MAIN(L)} ${SIDE(L.flags)} ${EVENING(L.flags)} ${FIELDS(L.flags)} ${HALL(L.flags)}`.replace(/ +/g, ' ').trim();
+export const NOW = (L: Valley) => `${MAIN(L)} ${SIDE(L.flags)} ${EVENING(L.flags)} ${FIELDS(L.flags)} ${HALL(L.flags)} ${MILL(L.flags)}`.replace(/ +/g, ' ').trim();
 const MAIN = (L: Valley) => { const f = L.flags; return f.giant ? 'The wax was pressed in the river city. That is the next road. The valley is still mine to walk.' : f.letter ? 'Something is awake under the stone by the ribbon oak.' : f.house ? 'One stone is visited every autumn, up by the ribbon oak. It may be the one.' : f.asleep ? 'The dead lord is quiet. The great house will have noticed. I should knock at the gate, up on the hill.' : f.tur ? 'Something is knocking under the purple field. Tur and I should see what it wants.' : f.open ? 'I am over the river. The field past the mill is purple, they say, and full of graves.' : f.met ? 'The bridge is shut. There must be a way to talk past it, or around it.' : 'I have a letter for a grave past the bridge.'; };
 export async function arrive({ tell }: Stage) {
   await tell('Sava', 'Eleven silver, half of it already spent. A stranger\u2019s money, for carrying one letter.');
