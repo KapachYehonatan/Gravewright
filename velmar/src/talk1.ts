@@ -33,7 +33,7 @@ export async function cook(s: Stage, H: House, hum: () => Promise<number>) {
   await key(s, H);
 }
 async function key({ L, tell }: Stage, H: House) {
-  await tell(C, 'This is for the small door. It is past the garden, in the wall. Mind your head. No. You will not need to, will you.'); await tell('Sava', 'I am looking for a grave with no name on it. I have a letter for it.'); await tell(C, 'There is one stone the master goes to, every autumn, up where the ribbon oak is. He thinks he is alone up there. He takes his hat off at the bottom of the hill.'); await tell(C, 'Do not tell me what the letter says.', 'You have the key to the small door.');
+  await tell(C, 'This is for the small door. It is past the garden, in the wall. Mind your head. No. You will not need to, will you.'); await tell('Sava', 'I am looking for a grave with no name on it. I have a letter for it.'); await tell(C, 'Then you want the walled field, under our hill. That is where the small ones lie, the ones who did not stay. Ask for Stana, and speak up.'); await tell(C, 'Do not tell me what the letter says.', 'You have the key to the small door.');
   H.looks[2].label = 'Open'; H.flags.key = 1; L.flags.key = 1;
 }
 const HALT = ['Halt. The steward said to wait. So wait.', 'You again. The kitchen is that way.', 'I am not paid enough to run. Please stop making me run.'];
@@ -42,5 +42,5 @@ export async function through({ L, tell, ask }: Stage) {
   const f = L.flags; await tell('', 'The key turns as if it had been waiting. The door is so low that you have to bend.'); await tell('Sava', 'I do not know why I have stopped.'); await tell('Sava', 'It is only a step.');
   if (f.sold) { await tell(T, 'A soldier came out and called me by my name.'); if (await ask(T, 'I have not told it to anybody here. Except you.', ['He asked. I am sorry.', 'It slipped out.'])) await tell(T, 'Names do not slip. They are carried out by the hand.', 'Tur will remember this.'); else await tell(T, 'Good. Be sorry, and be quicker. We should not stay on the road.', 'Tur will remember this.'); }
   else { await tell(T, 'You came out of a wall.'); await ask(T, 'I counted the windows while I waited. There is somebody behind one of them who never sits down.', ['Did they see you?', 'I found out where the grave is.']); await tell(T, 'They saw a man in a hood, being bored. I am good at it.'); }
-  await tell('Sava', 'The ribbon oak. It is up on the high ground, above the red terrace.', 'Look for the small stone by the ribbon oak.');
+  await tell('Sava', 'The ribbon oak. It is up on the high ground, above the red terrace.', 'Look for the walled field, below the gate of the great house.');
 }

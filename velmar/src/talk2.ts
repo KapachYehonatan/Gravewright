@@ -7,7 +7,7 @@ export async function stone({ L, tell, ask }: Stage) {
   await tell(T, await ask(T, 'A great many people are born on any day.', ['Not on that one. They still talk about that snow.', 'Yes. Of course they are.']) ? 'You said that very quickly.' : 'They talk about it where I come from, too.');
   await tell('', 'You kneel to put the letter down. The earth is soft. It has been moved, and not from above.');
   const c = await ask('', 'The letter is in your hand. The wax has gone warm in your bag.', ['Leave it on the grave.', 'Break the seal and read it.', 'Burn it.']); f.letter = c + 1;
-  if (c === 0) { await tell('', 'You stand it against the stone, where eighteen others have stood. The wind lifts one corner, and puts it back.'); await tell(T, 'So. It is delivered.', 'Whoever wrote it will hear that it arrived.'); }
+  if (c === 0) { await tell('', 'You stand it against the stone, where others have stood before it. The wind lifts one corner, and puts it back.'); await tell(T, 'So. It is delivered.', 'Whoever wrote it will hear that it arrived.'); }
   else if (c === 1) {
     await tell(P, 'The nineteenth autumn. The wheat was good this year. I told you so all the way up the road, as if you were at home and waiting to hear it.'); await tell(P, 'I still do not know what she called you. I never asked her. I thought there would be a morning for that.'); await tell(P, 'You would be taller than me by now. I have decided that you are. Your father.');
     await tell(T, await ask(T, 'What does it say?', ['That somebody is sorry.', 'It is not addressed to me.']) ? 'No. But you have read it, so now it is yours as well.' : 'They usually are, by the time they write.', 'Only you know what it says.');
