@@ -86,7 +86,7 @@ def mat_skin(tone=(.62,.40,.29),flush=(.62,.16,.10),lips=(.45,.13,.11),rough=.46
     L(c,b.inputs['Base Color']); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=.42
     b.inputs['Subsurface Weight'].default_value=.55; b.inputs['Subsurface Radius'].default_value=(1,.32,.16); b.inputs['Subsurface Scale'].default_value=.009
     n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=330; n.inputs['Detail'].default_value=5; L(g.outputs['Position'],n.inputs['Vector']); bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.22; bp.inputs['Distance'].default_value=.002; L(n.outputs[0],bp.inputs['Height']); L(bp.outputs[0],b.inputs['Normal']); L(b.outputs[0],o.inputs[0]); return m
-def eye(c,r,gaze,iris=(.20,.24,.20),glow=0):
+def eye(c,r,gaze,iris=(.20,.24,.20),glow=0,dead=False):
     m,t,o=_nt('eye'); N=t.nodes.new; L=t.links.new; b=N('ShaderNodeBsdfPrincipled'); a=N('ShaderNodeVertexColor'); a.layer_name='Col'; L(a.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.05; b.inputs['Specular IOR Level'].default_value=.6; b.inputs['Coat Weight'].default_value=1; b.inputs['Coat Roughness'].default_value=.02
     if glow: L(a.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=glow
     L(b.outputs[0],o.inputs[0]); gz=np.asarray(gaze,float); gz/=np.linalg.norm(gz); u=np.cross(gz,V(0,0,1)); u/=np.linalg.norm(u); w=np.cross(u,gz)
@@ -96,6 +96,7 @@ def eye(c,r,gaze,iris=(.20,.24,.20),glow=0):
     ir=np.array(iris)[None,None]*(.45+1.3*ray[...,None])*(1.35-.55*q[...,None]); ir=ir+np.exp(-((q-.42)/.14)**2)[...,None]*V(.16,.09,.02)*.7
     lim=np.clip((q-.80)/.2,0,1)[...,None]; ir=ir*(1-.85*lim); pup=np.clip((q-.34)/.06,0,1)[...,None]; ir=ir*pup+.002
     vein=np.clip(_lat(np.stack([np.cos(Ph)*5,np.sin(Ph)*5,T*3],-1),1)[...,0:1],0,1); sc=V(.60,.55,.50)-vein*V(.02,.16,.16)-np.clip((T-.7)/.9,0,1)[...,None]*V(.1,.2,.2)
+    if dead: sc=sc*.04; ir=np.array(iris)[None,None]*np.exp(-(q/.5)**2)[...,None]*1.6+.004
     k=np.clip((q-.98)/.08,0,1)[...,None]; col=ir*(1-k)+sc*k; mb=MB(); mb.add(v,f[:,::-1],np.clip(col.reshape(-1,3),0,1)); return mb.obj('eye',m)
 def mat_hair(c=(.10,.045,.02),rough=.32,name='hair',melanin=None,gray=0):
     m,t,o=_nt(name); N=t.nodes.new; b=N('ShaderNodeBsdfHairPrincipled'); b.parametrization='MELANIN' if melanin is not None else 'COLOR'
@@ -115,8 +116,8 @@ def bez(P,n):
     a,b,c,d=(Q[...,i+j,:] for j in range(4)); return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f**2+(3*b-a-3*c+d)*f**3)
 YOUNGF={'caucasian-female-young':1,'universal-female-young-averagemuscle-averageweight':1}; YOUNGM={'caucasian-male-young':1,'universal-male-young-averagemuscle-averageweight':1}
 class Human:
-    def __init__(s,shape,pose={},loc=(0,0,0),yaw=0,skin={},iris=(.2,.24,.2),gaze=None,brow=(.05,.025,.012),face_detail=True):
-        s.rest=morph(shape); s.sk=Skel(s.rest,pose); v=s.sk.skin(s.rest); z0=v[:13380,2].min(); Rz=rotm('z',yaw); s.G=lambda p:(np.asarray(p)-V(0,0,z0))@Rz.T+np.asarray(loc,float); s.v=s.G(v); s.R=Rz
+    def __init__(s,shape,pose={},loc=(0,0,0),yaw=0,skin={},iris=(.2,.24,.2),gaze=None,brow=(.05,.025,.012),face_detail=True,scale=1.,glow=0,dead=False,shod=False):
+        s.rest=morph(shape); s.sk=Skel(s.rest,pose); v=s.sk.skin(s.rest); z0=v[:13380,2].min(); Rz=rotm('z',yaw); s.k=scale; s.G=lambda p:(np.asarray(p)-V(0,0,z0))@Rz.T*scale+np.asarray(loc,float); s.v=s.G(v); s.R=Rz
         s.body=GR['body']; s.bv=bvh(s.v,s.body); fw=Rz@s.sk.M['head'][:3,:3]@V(0,-1,0); s.fw=fw; s.up=Rz@s.sk.M['head'][:3,:3]@V(0,0,1); s.side=np.cross(s.fw,s.up)*-1  # side: towards the character's left
         s.eyes=[]; s.er=0
         for k in 'lr': e=s.v[vg('helper-%s-eye'%k)]; c=(e.max(0)+e.min(0))/2; r=np.linalg.norm(e-c,axis=1).mean(); s.eyes.append(c); s.er=r
@@ -125,8 +126,8 @@ class Human:
             p=s.mid+s.side*sd*.047-s.up*.036; h,_=near(s.bv,p+fw*.05); ck.append((h,.034,skin.get('cheek',.42)))
         nt,_=near(s.bv,s.mid-s.up*.036+fw*.09); ck.append((nt,.020,skin.get('nose',.40)))
         s.mat=mat_skin(**{k:q for k,q in skin.items() if k not in('cheek','nose')},cheeks=ck)
-        s.obj,_=qmesh('body',s.v,s.body,s.mat)
-        for c in s.eyes: eye(c-fw*.0006,s.er*.985,fw if gaze is None else np.asarray(gaze)-c,iris)
+        az=s.sk.head['foot.L'][2]+.03; s.obj,_=qmesh('body',s.v,[q for q in s.body if not shod or s.rest[q[0][0],2]>az or abs(s.rest[q[0][0],0])>.26],s.mat)
+        for c in s.eyes: eye(c-fw*.0006,s.er*.985,fw if gaze is None else np.asarray(gaze)-c,iris,glow,dead)
         if face_detail: s.brows(brow); s.lashes()
     def brows(s,c,n=460,seed=2):
         g=R(seed); m=mat_hair(c,.5,'brow'); P=[]
