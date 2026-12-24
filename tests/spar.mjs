@@ -1,0 +1,5 @@
+// Opens the first fight from the title screen, then measures every enemy swing against the promised landing time.
+import {pg,step,shot,end} from './harness.mjs'; await shot('s0'); await pg.click('#spar'); await step(.3); await pg.keyboard.down('ArrowRight'); for(let i=0;i<60&&await pg.evaluate(()=>GW.state==='walk');i++)await step(.1); await pg.keyboard.up('ArrowRight');
+await pg.evaluate(()=>{window.seen=[];window.bot=()=>{const B=GW.B,m=document.getElementById('menu');if(document.getElementById('talk').classList.contains('on'))document.getElementById('talk').click();if(B.phase==='menu'&&m.classList.contains('on'))m.children[0].click();if(B.phase==='defend'&&B.incoming>GW.w.time&&seen.at(-1)?.t!==B.incoming)seen.push({t:B.incoming,lead:+(B.incoming-GW.w.time).toFixed(2)})}});
+let shots=0; for(let i=0;i<900&&await pg.evaluate(()=>seen.length<12&&(GW.B.us[0]?.hp??1)>0);i++){await pg.evaluate(()=>bot());await step(.05,.025); if(shots<2&&await pg.evaluate(()=>GW.B.phase==='defend'&&GW.B.incoming-GW.w.time<.16&&GW.B.incoming>GW.w.time)){await shot('s'+(++shots))}}
+console.log(await pg.evaluate(()=>JSON.stringify(seen.map(s=>s.lead)))); await end();

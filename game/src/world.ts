@@ -20,7 +20,7 @@ const light = (m: number, z: number, y: number, r: number, c: number[], f: numbe
 const WARM = [1, .5, .16], COLD = [.25, .6, 1];
 export class World {
   gl: GL; sheets: Record<string, Sheet> = {}; layers: Record<string, Layer> = {}; art: Record<string, Tex> = {};
-  time = 0; slow = 1; stop = 0; actors: Actor[] = []; parts: P[] = []; rings: { x: () => [number, number]; t0: number; t1: number; col: number[] }[] = [];
+  time = 0; slow = 1; stop = 0; actors: Actor[] = []; parts: P[] = [];
   cam = { x: 0, z: 1.05, fy: 790 }; to = { x: 0, z: 1.05, fy: 790, k: 3 }; shake = 0; cold = 0; dark = 0; still = false; W = 1920; sleepers: { t: number; f: () => void }[] = []; tweens: { t: number; d: number; f: (u: number) => void; r: () => void }[] = []; leafAcc = 0;
   constructor(cv: HTMLCanvasElement) { this.gl = new GL(cv); }
   async load(progress: (f: number) => void) {
@@ -45,7 +45,7 @@ export class World {
     for (const t of [...this.tweens]) { const u = Math.min(1, (this.time - t.t) / t.d); t.f(u); if (u >= 1) { this.tweens.splice(this.tweens.indexOf(t), 1); t.r(); } }
     for (const s of [...this.sleepers]) if (this.time >= s.t) { this.sleepers.splice(this.sleepers.indexOf(s), 1); s.f(); }
     for (const p of this.parts) { p.life -= dt; const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy = p.vy * d + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; if (p.kind === 'leaf') p.x += Math.sin(this.time * 2.2 + p.max * 9) * 38 * dt; }
-    this.parts = this.parts.filter(p => p.life > 0); this.rings = this.rings.filter(r => this.time < r.t1 + .08);
+    this.parts = this.parts.filter(p => p.life > 0);
     if (!this.still) { this.leafAcc += dt * 9; while (this.leafAcc > 1) { this.leafAcc--; const r = Math.random; this.parts.push({ x: this.cam.x + r() * (this.W + 500), y: -40 + (r() < .4 ? r() * 500 : 0), vx: -60 - r() * 70, vy: 60 + r() * 55, g: 0, drag: 0, life: 11, max: 11 * r() + 1, size: 9 + r() * 12, col: [[.95, .5, .1, 1], [.86, .25, .07, 1], [1, .72, .2, 1]][Math.floor(r() * 3)], rot: r() * 6, vr: (r() - .5) * 5, kind: 'leaf' }); } }
     if (Math.random() < dt * 7) { const x = this.cam.x + Math.random() * this.W; this.parts.push({ x, y: 560 + Math.random() * 380, vx: (Math.random() - .5) * 24, vy: -8 - Math.random() * 14, g: 0, drag: 0, life: 5, max: 5, size: 5 + Math.random() * 5, col: x > 5300 ? [.4, .8, 1, 0] : [1, .75, .35, 0], rot: 0, vr: 0, kind: 'dot' }); }
     this.camera(raw);
@@ -71,10 +71,8 @@ export class World {
       if (p.kind === 'leaf') { const f = .35 + .65 * Math.abs(Math.sin(this.time * 3 + p.max * 5)), cs = Math.cos(p.rot), sn = Math.sin(p.rot); g.poly([x + cs * s, y + sn * s, x - sn * s * .5 * f, y + cs * s * .5 * f, x - cs * s, y - sn * s, x + sn * s * .5 * f, y - cs * s * .5 * f], C); }
       else if (p.kind === 'streak') { const v = Math.hypot(p.vx, p.vy) + 1, l = v * .045 * c.z + 3, dx = p.vx / v, dy = p.vy / v, h = s * .4 * k; g.poly([x + dx * l, y + dy * l, x - dy * h, y + dx * h, x - dx * l, y - dy * l, x + dy * h, y - dx * h], C); }
       else g.sprite(g.dot, x - s, y - s, s * 2, s * 2, C); }
-    for (const r of this.rings) { const u = (r.t1 - this.time) / (r.t1 - r.t0), [x, y] = r.x(), hit = u < .16; this.ring(x, y, 46, 5, hit ? [1, .95, .8, 1] : r.col.map(v => v * .55)); if (u > 0) this.ring(x, y, 46 + 170 * u, 4 + 5 * (1 - u), r.col); }
     this.fore(d); g.air_('rays', [.17 * d, .105 * d, .05 * d, 0], c.x); g.flush();
   }
-  private ring(x: number, y: number, r: number, w: number, c: number[]) { const N = 40; for (let i = 0; i < N; i++) { const a = i / N * 6.2832, b = (i + 1.05) / N * 6.2832; this.gl.poly([x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(b) * r, y + Math.sin(b) * r, x + Math.cos(b) * (r + w), y + Math.sin(b) * (r + w), x + Math.cos(a) * (r + w), y + Math.sin(a) * (r + w)], c); } }
   private actor(a: Actor, sx: number, sy: number) {
     if (a.alpha <= 0 || a.dissolve >= 1) return; const S = this.sheets[a.kind], f = this.frame(a), s = PPM / S.ppm * this.cam.z * a.scale * 1.1, [x, y] = this.toScreen(a.x + a.ox, a.y), k = a.alpha * (1 - this.dark * .25), w = f[2] * s * (a.flip ? -1 : 1);
     this.gl.sprite(S.tex, x + f[4] * s * (a.flip ? -1 : 1) + sx, y + f[5] * s + sy, w, f[3] * s, [a.tint[0] * k, a.tint[1] * k, a.tint[2] * k, a.alpha], f as unknown as number[], 0, [a.flash, a.dissolve, a.x * .01, 0]);

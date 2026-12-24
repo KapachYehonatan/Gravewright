@@ -6,36 +6,41 @@ export const VOWS: Record<VowId, { name: string; cost: string; gift: string }> =
   openhand: { name: 'Vow of the Open Hand', cost: 'Skills cost 1 more point.', gift: 'Your basic attack earns 3 points instead of 1.' },
   embers: { name: 'Vow of Embers', cost: 'Maximum health falls by a third.', gift: 'You deal 40% more damage.' },
 };
-export type Skill = { id: string; name: string; cost: number; text: string; power: number; hits: number; kind: 'melee' | 'cast' | 'heal' | 'ward'; fx?: 'burn' | 'mark' | 'finish' };
+export type Skill = { id: string; name: string; cost: number; text: string; power: number; hits: number; kind: 'melee' | 'cast' | 'heal' | 'ward'; beats?: [number, number][]; fx?: 'burn' | 'mark' | 'finish' };
 export type HeroId = 'hero' | 'candle';
 export const HEROES: Record<HeroId, { name: string; hp: number; skills: Skill[] }> = {
   hero: { name: 'Gravewright', hp: 130, skills: [
-    { id: 'strike', name: 'Spade strike', cost: 0, power: 24, hits: 1, kind: 'melee', text: 'A plain blow. Earns action points.' },
-    { id: 'salt', name: 'Grave salt', cost: 2, power: 26, hits: 1, kind: 'melee', fx: 'mark', text: 'Marks the target. It takes 35% more damage.' },
-    { id: 'earth', name: 'Turned earth', cost: 3, power: 31, hits: 2, kind: 'melee', text: 'Two heavy blows, two timings.' },
-    { id: 'rites', name: 'Last rites', cost: 5, power: 105, hits: 1, kind: 'melee', fx: 'finish', text: 'Doubled below a third of its health.' } ] },
+    { id: 'strike', name: 'Spade strike', cost: 0, power: 24, hits: 1, kind: 'melee', beats: [[.62, .14]], text: 'A plain blow. Earns action points.' },
+    { id: 'salt', name: 'Grave salt', cost: 2, power: 26, hits: 1, kind: 'melee', beats: [[.40, .11]], fx: 'mark', text: 'Marks the target. It takes 35% more damage.' },
+    { id: 'earth', name: 'Turned earth', cost: 3, power: 31, hits: 2, kind: 'melee', beats: [[.80, .18], [.36, .12]], text: 'Two heavy blows, two timings.' },
+    { id: 'rites', name: 'Last rites', cost: 5, power: 105, hits: 1, kind: 'melee', beats: [[1.35, .11]], fx: 'finish', text: 'Doubled below a third of its health.' } ] },
   candle: { name: 'Tamsin Wick', hp: 95, skills: [
-    { id: 'ember', name: 'Ember', cost: 0, power: 19, hits: 1, kind: 'cast', text: 'A thrown flame. Earns action points.' },
-    { id: 'wick', name: 'Long burn', cost: 2, power: 22, hits: 1, kind: 'cast', fx: 'burn', text: 'Sets the target alight for 3 turns.' },
+    { id: 'ember', name: 'Ember', cost: 0, power: 19, hits: 1, kind: 'cast', beats: [[.70, .30]], text: 'A thrown flame. Earns action points.' },
+    { id: 'wick', name: 'Long burn', cost: 2, power: 22, hits: 1, kind: 'cast', beats: [[1.00, .50]], fx: 'burn', text: 'Sets the target alight for 3 turns.' },
     { id: 'vigil', name: 'Vigil', cost: 3, power: 48, hits: 1, kind: 'heal', text: 'Heals both of you, and raises the fallen.' },
-    { id: 'nine', name: 'Nine candles', cost: 5, power: 38, hits: 3, kind: 'cast', text: 'Three waves of fire, three timings.' } ] },
+    { id: 'nine', name: 'Nine candles', cost: 5, power: 38, hits: 3, kind: 'cast', beats: [[.75, .30], [.34, .22], [.80, .42]], text: 'Three waves of fire, three timings.' } ] },
 };
-// A swing: wind-up seconds, hold seconds (the feint), then the blow lands just after.
-export type Swing = { a: 'atkA' | 'atkB'; w: number; h: number; dmg: number };
+// A swing, in seconds: wind-up, hold at the top, then the strike itself. A feint starts to fall, stops, and winds up again.
+export type Swing = { a: 'atkA' | 'atkB'; w: number; h: number; s: number; dmg: number; feint?: number };
+export const swingTime = (q: Swing) => q.w + (q.feint ? q.feint + .22 : 0) + q.h + q.s;
 export type Move = { name: string; swings: Swing[]; all?: boolean };
 export type FoeId = 'mourner' | 'warden';
 export const FOES: Record<FoeId, { name: string; hp: number; moves: Move[]; rage?: Move[] }> = {
   mourner: { name: 'Mourner', hp: 175, moves: [
-    { name: 'Reach, and reach again', swings: [{ a: 'atkA', w: .75, h: .12, dmg: 17 }, { a: 'atkA', w: .42, h: .05, dmg: 17 }] },
-    { name: 'Slow grief', swings: [{ a: 'atkA', w: .8, h: .62, dmg: 27 }] } ] },
+    { name: 'Reach, and reach again', swings: [{ a: 'atkA', w: .7, h: .08, s: .16, dmg: 17 }, { a: 'atkA', w: .3, h: .0, s: .13, dmg: 17 }] },
+    { name: 'Slow grief', swings: [{ a: 'atkA', w: .95, h: .75, s: .11, dmg: 27 }] },
+    { name: 'The hand that stops', swings: [{ a: 'atkA', w: .55, h: .3, s: .14, feint: .24, dmg: 24 }] },
+    { name: 'Snatch', swings: [{ a: 'atkA', w: .34, h: 0, s: .12, dmg: 15 }] } ] },
   warden: { name: 'The Antlered Warden', hp: 760, moves: [
-    { name: 'Lid-breaker', swings: [{ a: 'atkA', w: .8, h: .38, dmg: 34 }] },
-    { name: 'Two for the road', swings: [{ a: 'atkB', w: .65, h: .06, dmg: 20 }, { a: 'atkA', w: .55, h: .1, dmg: 24 }] },
-    { name: 'Harrow', all: true, swings: [{ a: 'atkB', w: .85, h: .3, dmg: 24 }] } ],
+    { name: 'Lid-breaker', swings: [{ a: 'atkA', w: .85, h: .5, s: .13, dmg: 34 }] },
+    { name: 'Two for the road', swings: [{ a: 'atkB', w: .6, h: .02, s: .17, dmg: 20 }, { a: 'atkA', w: .42, h: .28, s: .13, dmg: 24 }] },
+    { name: 'Harrow', all: true, swings: [{ a: 'atkB', w: 1.0, h: .12, s: .30, dmg: 24 }] },
+    { name: 'Half a blow', swings: [{ a: 'atkA', w: .6, h: .42, s: .12, feint: .26, dmg: 30 }] } ],
     rage: [
-    { name: 'Three nails', swings: [{ a: 'atkB', w: .5, h: 0, dmg: 18 }, { a: 'atkB', w: .4, h: 0, dmg: 18 }, { a: 'atkA', w: .5, h: .55, dmg: 34 }] },
-    { name: 'The long breath', swings: [{ a: 'atkA', w: .6, h: 1.0, dmg: 42 }] },
-    { name: 'Harrow the field', all: true, swings: [{ a: 'atkB', w: .55, h: .05, dmg: 20 }, { a: 'atkB', w: .45, h: .32, dmg: 24 }] } ] },
+    { name: 'Three nails', swings: [{ a: 'atkB', w: .42, h: 0, s: .13, dmg: 18 }, { a: 'atkB', w: .30, h: 0, s: .13, dmg: 18 }, { a: 'atkA', w: .5, h: .62, s: .11, dmg: 34 }] },
+    { name: 'The long breath', swings: [{ a: 'atkA', w: .6, h: 1.25, s: .10, dmg: 42 }] },
+    { name: 'Harrow the field', all: true, swings: [{ a: 'atkB', w: .5, h: .05, s: .28, dmg: 20 }, { a: 'atkB', w: .4, h: .36, s: .14, dmg: 24 }] },
+    { name: 'Two lies and a blow', swings: [{ a: 'atkB', w: .4, h: .05, s: .14, feint: .2, dmg: 22 }, { a: 'atkA', w: .45, h: .18, s: .12, feint: .3, dmg: 34 }] } ] },
 };
 // Fraction of each attack animation: end of wind-up, moment of contact.
 export const CONTACT: Record<string, [number, number]> = { 'mourner:atkA': [.42, .58], 'warden:atkA': [.6, .71], 'warden:atkB': [.45, .61] };
@@ -57,3 +62,5 @@ export const TALK: Record<string, Line[]> = {
   seal: [{ text: 'You set your shoulder to the slab. It grinds home. The singing does not stop. It only gets quieter.' }, { who: T, text: 'Forty crowns. I hope it is heavy.' }, { text: 'Behind you, all at once, the leaves stop falling. It is much worse.' }],
   open: [{ text: 'You leave the slab where it fell and hold the lantern over the dark. There are stairs. They go down a long way.' }, { who: T, text: 'We are not being paid for this.' }, { who: G, text: 'No.' }, { text: 'Below, the singing stops, as if someone has turned to listen.' }],
 };
+// The player's melee animation: end of wind-up, moment of contact.
+export const STRIKE: [number, number] = [.36, .62];
