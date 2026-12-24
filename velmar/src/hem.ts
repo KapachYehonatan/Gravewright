@@ -13,6 +13,7 @@ export const MOTIFS: Record<string, Motif> = Object.fromEntries([
   m('cradle', 'The cradle', '#bf3423', 'Sava and Tur each heal 10 when it wakes.', 'Sava and Tur each heal 20 when it wakes.', '......./#....../##...../.######/.#.#.##/.##.#.#/.#.#.##/.######/..#####/.#...../..#####'),
   m('antler', 'The antler', '#4a3a24', 'Heavy abilities hit 30% harder.', 'Heavy abilities hit 60% harder.', '#...#../#.#.#../###.#.#/..###.#/...#.##/...####/....###/.....##/......#/.....##/....###'),
   m('straw', 'The extra man', '#35477a', 'A careless press counts as a good one.', 'A careless press counts as good, and a good one as perfect.', '...####/...####/.....##/#######/#######/.....##/....###/....###/....#.#/....#../...##..'),
+  m('ribbon', 'The ribbon', '#bf3423', 'Sava and Tur each gain 1 point when it wakes.', 'Sava and Tur each gain 2 points when it wakes.', '.###.../#####../##.###./##..###/.##.###/..#####/....###/...###./..###../.###.../###....'),
   m('jug', 'The jug', '#a8472a', 'Until your next turn, you both take a quarter less harm.', 'Until your next turn, you both take half as much harm.', '..#####/....###/....###/...####/.######/#.#####/#.#####/.######/..#####/...####/..#####')].map(q => [q.id, q]));
 export const cells = (id: string) => { const q = MOTIFS[id], out: [number, number][] = []; q?.half.forEach((r, y) => { for (let x = 0; x < 7; x++) if (r[x] === '#') { out.push([x, y]); if (x < 6) out.push([12 - x, y]); } }); return out; };
 /** A square of linen with the motif stitched on it, or a chalk mark where nothing is sewn yet. */

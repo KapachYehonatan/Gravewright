@@ -118,6 +118,8 @@ function puff(t: number, f0: number, f1: number, len: number, v: number, q = 1.2
 function thud(t: number, f0: number, v: number) { const a = A!, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(f0 * 2.2, t); o.frequency.exponentialRampToValueAtTime(f0, t + .07); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .4); o.connect(g); g.connect(sfx); o.start(t); o.stop(t + .45); }
 function metal(t: number, base: number, v: number, len: number) { const a = A!; [1, 1.52, 2.27, 2.94, 4.13, 5.4].forEach((r, i) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = base * r; g.gain.setValueAtTime(v / (i + 1.4), t); g.gain.exponentialRampToValueAtTime(.0005, t + len / (1 + i * .35)); o.connect(g); g.connect(sfx); g.connect(verb); o.start(t); o.stop(t + len); }); }
 const go = (f: (t: number) => void) => () => { if (A) f(A.currentTime); };
+/** One note of a dance, `at` seconds from now. */
+export const note = (i: Inst, m: number, at: number, v: number, d: number) => real(i, m, at, v, d);
 export const S = {
   step: go(t => puff(t, 700, 260, .09, .2)), ui: go(() => real('harp', 74, 0, .22)), open: go(() => { real('harp', 62, 0, .3); real('harp', 69, .09, .3); }), whoosh: go(t => puff(t, 500, 2600, .2, .8)),
   /** A blow on its way: the air rises until the moment it lands. */

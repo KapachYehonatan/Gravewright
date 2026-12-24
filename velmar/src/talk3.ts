@@ -7,6 +7,7 @@ export const SIDE = (f: Record<string, number>) => [f.rasked && !f.ring ? f.rgot
 // ---- The Borrowed Ring. ring: 1 the truth, 2 a kind lie, 3 whose it was, 4 the copy
 export async function zorka(s: Stage) {
   const { L, tell, ask } = s, f = L.flags, Z = 'Zorka';
+  if (f.feast) return tell(Z, ['', 'I still laugh about the goat. Tell him that it was the best one we ever had.', 'We kept the lanterns up for one more night, in case you came back. Did he like the cake?', 'Some of them do not greet me at the well now. I have a husband and half a village. It is enough.'][f.feast]);
   if (f.ring) return tell(Z, ['', 'He told me himself. He shook the whole time. I am still angry, and I am still marrying him.', 'Tomorrow, by the well. You are invited, if couriers ever stay anywhere.', 'Vesna says it was always going to be lent to somebody. She was only waiting to be asked.', 'Yours turns my finger green. I am not taking it off.'][f.ring]);
   if (!f.rasked) {
     if (await ask(Z, 'You are a courier. You find people. Can you find a ring?', ['Tell me about it.', 'Not today.'])) return;

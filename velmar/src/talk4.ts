@@ -7,6 +7,7 @@ export const FIELDS = (f: Record<string, number>) => [f.smet && !f.straw ? 'The 
 // ---- The Extra Man. straw: 1 broken, 2 sent home, 3 sent to the front, 4 told to do as he likes
 export async function lidka(s: Stage) {
   const { L, tell, ask } = s, f = L.flags, N = 'Lidka';
+  if (f.feast && !f.lwed) { f.lwed = 1; return tell(N, ['', 'I know that goats do not have that kind. I have a goat. I did not tell anybody.', 'You left before the last dance. That is bad luck, but only for the shoes.', 'Uncle says I must not say what I saw. So I say it only to him. He says it back.'][f.feast]); }
   if (f.straw === 1) return tell(N, 'We are ten again. My brother is fifteen. When the clerk comes, he will say that my brother is sixteen.');
   if (f.straw === 2) return tell(N, 'I gave him my uncle\u2019s hat. The crows are not afraid of him at all. He is so proud of them.');
   if (f.straw === 3) return tell(N, 'The list is right now. Eleven owed, eleven sent. Uncle says that is the end of it.', 'She keeps looking at the empty field.');
