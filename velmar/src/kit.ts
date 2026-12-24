@@ -5,14 +5,14 @@ export type Kit = { arm: Record<Hero, Arm>; pick: Record<Hero, string[]> };
 export const fresh = (): Kit => ({ arm: { Sava: 'spear', Tur: 'axe' }, pick: { Sava: ['sweep', 'seal', 'horns'], Tur: ['ram', 'stand', 'fell'] } });
 /** The first ability always comes from the weapon and costs nothing, so nobody can run dry. */
 export const ARMS: Record<Arm, { name: string; icon: string; text: string; from: string }> = {
-  spear: { name: 'The courier\u2019s spear', icon: 'spear', from: '', text: 'Steady. Every ability keeps its own rhythm.' },
-  reap: { name: 'The brother\u2019s scythe', icon: 'reap', from: '', text: 'Every blow asks for one more star, close behind the last. All of Sava\u2019s abilities are quick, and a little stronger.' },
-  axe: { name: 'The woodcutter\u2019s axe', icon: 'axe', from: '', text: 'Steady. Every ability keeps its own rhythm.' },
-  toll: { name: 'The post bell', icon: 'toll', from: '', text: 'Every blow is one slow star. All of Tur\u2019s abilities are heavy, and hit a fifth harder.' } };
+  spear: { name: 'The courier\u2019s spear', icon: 'spear', from: '', text: 'The weapon you started with. It does not change your abilities.' },
+  reap: { name: 'The brother\u2019s scythe', icon: 'reap', from: '', text: 'It adds one more star to every blow, close behind the last one. All of Sava\u2019s attacks become quick, and do a little more damage.' },
+  axe: { name: 'The woodcutter\u2019s axe', icon: 'axe', from: '', text: 'The weapon you started with. It does not change your abilities.' },
+  toll: { name: 'The post bell', icon: 'toll', from: '', text: 'Every blow has just one slow star. All of Tur\u2019s attacks become heavy, and do a fifth more damage.' } };
 export const ITEMS: Record<Item, { name: string; icon: string; n: number; text: string }> = {
-  bread: { name: 'Honey bread', icon: 'bread', n: 2, text: 'Heals whoever eats it by 45.' },
-  brandy: { name: 'Plum brandy', icon: 'brandy', n: 1, text: 'Gives whoever drinks it 3 points.' },
-  salt: { name: 'Grave salt', icon: 'salt', n: 1, text: 'Thrown at the enemy. Its next attack has no feints, and hits for half.' } };
+  bread: { name: 'Honey bread', icon: 'bread', n: 2, text: 'Sava or Tur eats it, and gets 45 health back.' },
+  brandy: { name: 'Plum brandy', icon: 'brandy', n: 1, text: 'Sava or Tur drinks it, and gets 3 points to spend on abilities.' },
+  salt: { name: 'Grave salt', icon: 'salt', n: 1, text: 'Throw it at the enemy. The enemy\u2019s next attack does half damage, and has no false starts.' } };
 const WHERE: Record<string, [string, string]> = { dance: ['dance', 'Dance'], reply: ['reply', 'Reply'], knock: ['knock', 'Knock'], sweep: ['sweep', 'Sweep'], seal: ['letter', 'Seal'], horns: ['horns', 'Horns'], ram: ['ram', 'Shoulder'], stand: ['stand', 'Stand fast'], fell: ['fell', 'Fell'], cover: ['cover', 'Cover'], claw: ['claw', 'Claw'] };
 /** Everything learned follows from what happened, so there is nothing else to remember. */
 export const learned = (L: Valley, h: Hero): string[] => { const f = L.flags; return h === 'Sava' ? ['sweep', 'seal', 'horns', ...(f.ring ? ['dance'] : []), ...(f.reply ? ['reply'] : []), ...(L.clear === 'rest' ? ['knock'] : [])] : ['ram', 'stand', 'fell', ...(f.asleep ? ['cover'] : []), ...(L.clear === 'won' ? ['claw'] : [])]; };
@@ -30,6 +30,6 @@ export function pack(L: Valley, tell: (id: string) => string, mark: (id: string,
   $('kith').replaceChildren(...(['Sava', 'Tur'] as Hero[]).filter(h => h === 'Sava' || L.flags.tur).map(h => { const r = document.createElement('div'), n = document.createElement('b'), p = L.kit.pick[h]; n.textContent = h; r.append(n);
     for (const a of arms(L, h)) r.append(button(ARMS[a].icon, a === L.kit.arm[h] ? 'in hand' : 'carry', 'arm' + (a === L.kit.arm[h] ? ' in' : ''), () => { S.ui(); const was = L.kit.arm[h]; L.kit.arm[h] = a; if (was !== a) again(); say(`${ARMS[a].name}. ${ARMS[a].text}`); }));
     r.append(document.createElement('i')); for (const id of learned(L, h)) { const [icon, name] = WHERE[id], on = p.includes(id), bt = button(icon, name, on ? 'in' : '', () => { if (on) { S.ui(); return say(`${name}. ${tell(id)}`); } S.glint(); const out = p.shift()!; p.push(id); again(); say(`${name} takes the place of ${WHERE[out][1]}. ${tell(id)}`); }), g = document.createElement('u'); g.innerHTML = mark(id, L.kit.arm[h]); bt.append(g); r.append(bt); } return r; }));
-  const r = document.createElement('div'), n = document.createElement('b'); r.className = 'wide'; n.textContent = 'Satchel'; r.append(n, ...satchel(L).map(i => button(ITEMS[i].icon, `${ITEMS[i].name} \u00d7${ITEMS[i].n}`, 'in', () => { S.ui(); say(`${ITEMS[i].name}. ${ITEMS[i].text} Packed again before every battle.`); }))); $('kith').append(r);
+  const r = document.createElement('div'), n = document.createElement('b'); r.className = 'wide'; n.textContent = 'Satchel'; r.append(n, ...satchel(L).map(i => button(ITEMS[i].icon, `${ITEMS[i].name} \u00d7${ITEMS[i].n}`, 'in', () => { S.ui(); say(`${ITEMS[i].name}. ${ITEMS[i].text} You get back what you used before the next battle.`); }))); $('kith').append(r);
   say(choice(L) ? 'Each of you takes a weapon and three abilities. Tap a faded one to take it along.' : 'What you both take into battle. People in the valley can teach you more.');
 }

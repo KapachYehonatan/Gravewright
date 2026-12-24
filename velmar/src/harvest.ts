@@ -1,6 +1,6 @@
 // Two fighters from the harvest fields: a scarecrow who learns by watching, and a reaper with three bodies and one shadow.
 import { C2, Pt, use, shape, limb, line, folds, lozenge, dot, at, ik, lerp, mixP, INK } from './pen'; import { Chain, Human, Img, Key, Look, Pose, Rig, SAVA, TUR, FOE } from './rig';
-const K = 1.28, COAT: Look = { cloak: '#35477a', cloak2: '#26345c', tunic: '#35477a', trim: '#e3b04b', trim2: '#f7ecd2', trim3: '#8e2233', boot: '#c9962f', boot2: '#d9a93c', skin: '#e0b448', fur: '#f0cf6a', sleeve: '#35477a', k: K };
+const K = 1.28, COAT: Look = { cloak: '#35477a', cloak2: '#26345c', tunic: '#35477a', trim: '#e3b04b', trim2: '#f7ecd2', trim3: '#8e2233', boot: '#c9962f', boot2: '#d9a93c', skin: '#e0b448', fur: '#f0cf6a', sleeve: '#35477a', sleeve2: '#26345c', k: K };
 const tuft = (x: number, y: number, a: number, n: number, l: number) => at(x, y, a, () => { for (let i = 0; i < n; i++) { const t = (i / (n - 1) - .5) * 1.5, L = l * (.75 + (i * 5 % 4) * .12), q: Pt[] = [[0, 0], [Math.cos(t) * L * .5, Math.sin(t) * L * .5], [Math.cos(t) * L, Math.sin(t) * L + 2]]; line(q, 4.2, .05, .3); line(q, 2.3, .05, .3, i % 2 ? '#f6d873' : '#d9a32c'); } });
 const none = { cv: null as unknown as CanvasImageSource, w: 0, h: 0, ax: 0, ay: 0 } as Img;
 /** The Extra Man. He is built like the people he watches, turned the other way round, so every attack he copies is the very one you made. */
@@ -38,12 +38,11 @@ export class Noon implements Rig {
     const arm = (a: Pt, hx: number, hy: number, b: number, rag: Pt[]) => { const e = ik(a, [hx, hy], 98, 98, b); limb([mixP(a, e, .5), e, mixP(e, [hx, hy], .5), [hx, hy]], [8, 8, 6.5, 6], skin, 2); shape([[hx - 9, hy - 7], [hx + 7, hy - 9], [hx + 10, hy + 4], [hx, hy + 10], [hx - 10, hy + 5]], skin, 1.7); limb([a, mixP(a, e, .5), mixP(a, e, .96)], [17, 17, 20], linen, 2.1, () => { line([mixP(a, e, .2), mixP(a, e, .85)], 1.2); }); shape([mixP(a, e, .5), [...rag[3], 1] as unknown as Pt, [rag[2][0] + 17, rag[2][1] + 3, 1], mixP(e, a, .02)], linen, 1.9, () => folds(rag.slice(0, 3), rag.slice(0, 3).map(q => [q[0] + 14, q[1]] as unknown as Pt), 3, 1.1)); };
     // hair behind, three heavy locks of wheat
     for (const i of [0, 2, 1]) { const q = ch[i]; limb(q, [12, 17, 16, 15, 10, 2], i === 1 ? '#d9a32c' : hair, 2.1, () => { for (const d of [-6, 0, 6]) line(q.map(z => [z[0] + d, z[1]] as unknown as Pt), 1.1); }); }
-    arm(T(24, -10), p.bx, p.by, -1, ch[4]);
     // a dress that does not reach the ground
     const n = 9, H = Array.from({ length: n }, (_, i): Pt => { const u = i / (n - 1); return [p.x - 62 + u * 146 + (p.cx + 22) * .16 + Math.sin(t * 1.6 + u * 4) * 7, (i % 2 ? -34 : -8 - (i % 4) * 5) + Math.sin(t * 2.1 + i) * 4, i % 2 ? 0 : 1]; }), m: Pt = [lerp(p.cx, p.x, .5), lerp(p.cy, 0, .46)];
     shape([T(-24, -16), T(-22, 30), [m[0] - 38, m[1]], ...H, [m[0] + 46, m[1]], T(24, 30), T(26, -16), T(0, -26)], linen, 2.7, () => { folds([T(-20, 10), [m[0] - 32, m[1]], H[0]], [T(22, 10), [m[0] + 40, m[1]], H[8]], 10, 1.4); const up = H.map(q => [q[0], q[1] - 30] as unknown as Pt); line(up.map(q => [q[0], q[1] - 3] as unknown as Pt), 11, 0, 0, red); for (let i = 0; i < 8; i++) { const q = mixP(up[i], up[i + 1], .5); lozenge(q[0], q[1] - 3, 7, 0, '#f6cf62', red); } limb([T(0, -24), T(0, 28)], [11, 11], red, 1.4); for (let i = 0; i < 4; i++) { const q = T(0, -16 + i * 13); lozenge(q[0], q[1], 7, p.lean, '#f6cf62', red); } });
     limb([T(-25, 30), T(0, 35), T(26, 30)], [6, 7, 6], red, 1.8);
-    arm(T(-24, -10), p.ax, p.ay, 1, ch[3]);
+    arm(T(24, -10), p.bx, p.by, -1, ch[4]); arm(T(-24, -10), p.ax, p.ay, 1, ch[3]);
     at(p.ax, p.ay, p.aa, () => { shape([[-16, -4, 1], [24, -4, 1], [24, 4, 1], [-16, 4, 1]], '#8a5a33', 1.7); shape([[20, -5, 1], [48, -26], [84, -20], [104, 8], [98, 42, 1], [90, 14], [74, -4], [50, -8], [27, 5, 1]], '#eef0e6', 2.3, () => { line([[30, -4], [54, -18], [82, -10], [97, 20]], 1.4); for (let i = 0; i < 6; i++) line([[46 + i * 8, -9 + i * i * .8], [48 + i * 8, -14 + i * i * .9]], 1); }); });
     const k = this.neck(p), a = p.lean * .3 + p.hd; limb([T(0, -18), k, [k[0], k[1] - 10]], [10, 9, 9], skin, 1.8);
     at(k[0], k[1], a, () => { shape([[-20, -14], [-25, -36], [-17, -58], [2, -64], [20, -56], [24, -34], [16, -12], [0, -1]], skin, 2.3, () => folds([[14, -58], [20, -34], [10, -4]], [[25, -58], [28, -34], [20, -4]], 4, 1));
