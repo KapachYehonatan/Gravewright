@@ -16,3 +16,13 @@ export const CRIES: typeof ASKS = [
   { ask: 'It is not roaring. It is crying.', key: '', answer: 'It has stopped to listen.' },
   { ask: 'It is waiting for the next line.', key: '', answer: 'It rocks the cradle in its chest.' },
   { ask: 'One more. Its eyes are closing.', key: '', answer: 'It is asleep.' }];
+/** What the scarecrow is told, and how he takes it. `key` is the order Sava gives. */
+export const DRILL: typeof ASKS = [
+  { ask: 'He is watching your hands.', key: 'Ground arms!', answer: 'He puts the fork down. He looks at his hands.' },
+  { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },
+  { ask: 'He is ready for the last one.', key: 'Dismissed!', answer: 'He salutes. He waits.' }];
+/** Lady Midday has been thirsty for forty years. */
+export const SIPS: typeof ASKS = [
+  { ask: 'It is so hot. Is it still noon?', key: '', answer: 'Water. I had stopped asking.' },
+  { ask: 'They told me the horses first.', key: '', answer: 'Who sent it? Was it the little one?' },
+  { ask: 'I only sat down for a moment.', key: '', answer: 'Then I can stop now.' }];

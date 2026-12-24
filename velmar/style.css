@@ -71,3 +71,5 @@
 #carve{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#4a2414;opacity:0;pointer-events:none;transition:opacity .2s;touch-action:none}#carve.on{opacity:1;pointer-events:auto}#carve p{font-size:19px;text-align:center;padding:0 20px}#carves{width:100%;height:min(62vh,46vw);overflow:visible}
 #ctabs{align-items:center}#ctabs #shut{margin-left:auto;background:#bf3423;color:#f7ecd2;font:400 19px/1 Ku,Georgia,serif;padding:6px 32px 6px 26px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%,10px 50%)}#row{flex-direction:column;align-items:flex-start}#row[hidden],#cloak #now[hidden]{display:none}#row .ln{min-width:240px;text-align:left}
 #ctabs button{white-space:nowrap}#kith b{flex-basis:78px}#kith .wide button{width:auto;max-width:none;padding:0 6px}
+
+.aim{position:absolute;width:clamp(84px,11.5vw,150px);transform:translateX(-50%);padding:0;pointer-events:auto;text-align:center}.aim svg{width:34px;height:34px;display:block;margin:0 auto;animation:aim 1s ease-in-out infinite alternate}@keyframes aim{to{transform:translateY(7px)}}
