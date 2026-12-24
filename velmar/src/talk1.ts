@@ -42,5 +42,5 @@ export async function through({ L, tell, ask }: Stage) {
   const f = L.flags; await tell('', 'The key turns as if it had been waiting. The door is so low that you have to bend.'); await tell('Sava', 'I do not know why I have stopped.'); await tell('Sava', 'It is only a step.');
   if (f.sold) { await tell(T, 'A soldier came out and called me by my name.'); if (await ask(T, 'I have not told it to anybody here. Except you.', ['He asked. I am sorry.', 'It slipped out.'])) await tell(T, 'Names do not slip. They are carried out by the hand.', 'Tur will remember this.'); else await tell(T, 'Good. Be sorry, and be quicker. We should not stay on the road.', 'Tur will remember this.'); }
   else { await tell(T, 'You came out of a wall.'); await ask(T, 'I counted the windows while I waited. There is somebody behind one of them who never sits down.', ['Did they see you?', 'I found out where the grave is.']); await tell(T, 'They saw a man in a hood, being bored. I am good at it.'); }
-  await tell('Sava', 'The ribbon oak. It is up on the high ground, above the red terrace.', 'The story goes on there soon. The valley stays open.');
+  await tell('Sava', 'The ribbon oak. It is up on the high ground, above the red terrace.', 'Look for the small stone by the ribbon oak.');
 }
