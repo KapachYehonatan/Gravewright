@@ -40,6 +40,9 @@ export const LESSONS: Record<string, Lesson> = {
   speak: { title: 'What you know', pic: PIC.speak, text: ['The dead ask questions. Press Speak and answer with something you learned in the valley.', 'The right truth weakens it. The wrong one makes it angry.'] },
   repeat: { title: 'It is watching you', pic: PIC.repeat, text: ['The eye marks the ability you used last. Use it again at once, and it does a third less.', 'Change your mind often.'] },
   hem: { title: 'What is awake', pic: PIC.hem, text: ['The largest patch in the corner is the motif that is awake this turn. The next two stand beside it.', 'Tap one to read it, and plan your turn around it.'] },
+  satchel: { title: 'Your satchel', pic: icon('bag', 'width:62%'), text: ['The satchel is on the right, under your motifs. Take one thing out of it each turn. It does not end your turn.', 'It is packed again before every battle.'] },
+  pack: { title: 'What you carry', pic: `<div class="gtwo"><span>${icon('spear')}</span><span>${icon('dance')}</span></div>`, text: ['Sava and Tur each take one weapon and three abilities into battle. Tap a faded one to swap it in.', 'A weapon changes the rhythm of every ability. You can change your mind whenever you are not fighting.'] },
+  carve: { title: 'A steady hand', pic: svg('<path d="M10 90Q40 20 75 80T140 80 190 60" fill="none" stroke="#fbe6a8" stroke-width="20" stroke-linecap="round"/><path class="garc" d="M10 90Q40 20 75 80T140 80 190 60" fill="none" stroke="#1f1613" stroke-width="7" stroke-linecap="round" pathLength="100"/>'), text: ['Put your finger on the knife, and draw it along the line.', 'You can lift your finger and rest. The closer you stay to the line, the better the ring.'] },
   antlers: { title: 'It grows', pic: PIC.antlers, text: ['Each red antler on its back is one more blow when it attacks.', 'Perfect presses, clean parries and Shoulder break them off.'] },
   lull: { title: 'It can hear you', pic: PIC.lull, text: ['Nothing new grows on it now, so it is quiet enough to listen. Hum to it.', 'Three songs, and it will sleep.'] } };
 const SEEN = 'velmar1t', OFF = '*';
@@ -81,6 +84,11 @@ const PEOPLE: Entry[] = [
   e('goran', 'Sergeant Goran', k => day(k) && k.f.met, 'He keeps the bridge shut because the Dravics told him to, and he writes everything down.'),
   e('petr', 'Petr', k => day(k) && k.f.petr !== undefined, 'A young soldier at the bridge. He cannot write, so you wrote home for him.'),
   e('tur', 'Tur', k => day(k) && k.f.tur, 'A traveller who never takes his hood down. He is looking for a relative\u2019s grave, and he fights beside you.'),
+  e('vesna', 'Vesna', k => day(k) && (k.f.rtold || k.f.ring), 'She sits by the well, and she misses very little. Her family scratches a small stag into everything it owns.'),
+  e('zorka', 'Zorka', k => day(k) && k.f.rasked, k => k.f.ring ? 'A bride. She borrowed a ring so that her box would not look empty.' : 'A bride. She is getting married tomorrow, and her ring is missing.'),
+  e('danek', 'Danek', k => day(k) && k.f.rasked, k => k.f.rtold ? 'Zorka\u2019s groom. He sold her ring to pay a clerk, so that his brother Oskar\u2019s name would leave the list for the front. Another name took its place.' : 'Zorka\u2019s groom. He helped her to look for the ring.'),
+  e('miro', 'The postmaster', k => day(k) && k.f.masked, k => k.f.post === 1 ? 'He wrote to Bohdan as his dead son, every Friday for three years. Now he goes there for soup.' : k.f.post ? 'He wrote to Bohdan as his dead son, every Friday for three years. He has gone to the sea. Bohdan\u2019s answer is still in your bag.' : 'He could not bring himself to deliver the army\u2019s letter about Bohdan\u2019s son. So he writes in the son\u2019s place, every Friday.'),
+  e('bohdan', 'Bohdan', k => day(k) && k.f.masked, k => k.f.reply ? 'He keeps geese. He has known for three years that his son was not the one writing, and he answered every letter.' : 'He keeps geese. His son Ilya went to the front, and a letter from him comes every Friday.'),
   e('radovan', 'Radovan Dravic', k => day(k) && k.clear === 'rest', 'The dead man in the purple field. A Dravic lord, buried in secret with antlers on his head. His name was cut out of the family gate.'),
   e('vuk', 'Steward Vuk', k => day(k) && k.f.house, 'He runs the house of the Dravics, and asks questions for a Lady whom nobody sees.') ];
 const WORLD: Entry[] = [
@@ -90,6 +98,7 @@ const WORLD: Entry[] = [
   e('house', 'The house of the Dravics', () => 1, k => k.night ? 'One of the great houses. Upstairs they are drinking to the war. Downstairs people know better than to talk about it.' : 'One of the great houses. It rules this valley from the hill, behind a locked gate.'),
   e('antlers', 'A child with antlers', () => 1, k => k.night ? 'It means Rohati blood. Here that means death for the child, and shame or worse for its parents.' : 'It means Rohati blood. In Velmar, that is enough to be killed for. It is why Sava wears a scarf.'),
   e('valley', 'The autumn valley', day, 'Good soil, a river, and more graves than the people here can account for. Something in the purple field has begun to knock at night.'),
+  e('list', 'The list', k => day(k) && k.f.rtold, 'Every village owes the war a number of names. Whoever has forty silver can have a name changed. The number stays the same.'),
   e('dead', 'The dead who wake', k => day(k) && (k.f.tur || k.clear), 'Some of the dead do not lie still. They were buried under a lie, and it will not let them rest. They can be broken by force. They can also be told the truth.'),
   e('stone', 'The stone by the oak', k => day(k) && k.f.giant, 'A small grave with no name on it. The date is your birthday. There was nobody in it, only a stone wrapped in a blanket.') ];
 const TABS = { People: PEOPLE, World: WORLD, 'How to play': [] as Entry[] }; type Tab = keyof typeof TABS; let tab: Tab = 'People', at = '';
