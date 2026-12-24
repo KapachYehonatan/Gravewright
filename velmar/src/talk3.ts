@@ -1,8 +1,6 @@
 // Two side quests of the valley. "The Borrowed Ring": two people hiding the same kindness from each other.
 // "A Letter for No One": a dead son who still writes home every Friday.
 import type { Stage } from './talk'; import { MOTIFS } from './hem'; import { carve } from './carve';
-/** What is still open, for the page that says what to do next. */
-export const SIDE = (f: Record<string, number>) => [f.rasked && !f.ring ? f.rgot ? 'Zorka is waiting for her ring.' : f.rtold ? 'Danek sold the ring to a pedlar, over the bridge.' : 'Zorka has lost her ring. Danek helped her look.' : '', f.masked && !f.post ? f.reply ? 'Bohdan\u2019s answer is for the postmaster, over the bridge.' : f.mail ? 'Bohdan is waiting for his Friday letter.' : '' : ''].filter(Boolean).join(' ');
 
 // ---- The Borrowed Ring. ring: 1 the truth, 2 a kind lie, 3 whose it was, 4 the copy
 export async function zorka(s: Stage) {

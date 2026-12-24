@@ -1,7 +1,5 @@
 // "The Wedding": the one evening in the valley when nobody is afraid, and what happens to it.
 import type { Stage } from './talk'; import type { Feast } from './feast'; import { teach } from './guide';
-/** What is still open, for the page that says what to do next. */
-export const EVENING = (f: Record<string, number>) => f.ring && f.tur && !f.feast ? 'Zorka is getting married by the well, and we are both asked to come.' : '';
 /** Zorka asks. Resolves to true when they stay. */
 export async function invite({ ask, tell }: Stage): Promise<boolean> {
   if (await ask('Zorka', 'We are doing it tonight. Danek could not wait, and neither could the bread. Stay for one dance, and bring the tall one.', ['We will stay.', 'Not tonight.'])) return false;

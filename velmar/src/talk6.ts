@@ -1,8 +1,6 @@
 // "Under the Falls": a wedding that was laid for forty, on the evening before the war.
 // hall0 the hall has been entered; s0, s1, s2 the three pictures; host: 1 broken, 2 asleep; hall: 1 closed up again, 2 the village told, 3 left to Tur; own: 1 told Tur what the shadow showed, 2 did not
 import type { Stage } from './talk'; import type { Cave } from './cave';
-/** What is still open, for the page that says what to do next. */
-export const HALL = (f: Record<string, number>) => f.hall0 && !f.host ? (f.s2 ? 'Whoever sits at the table under the falls is awake now.' : 'There are three broken pictures in the hall under the falls. A lantern might put them together.') : '';
 const T = 'Tur', H = 'The host';
 
 /** The way in, beside the fourth letter. Resolves to true when they go. */

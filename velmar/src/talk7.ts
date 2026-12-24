@@ -4,8 +4,6 @@
 import type { Stage } from './talk';
 export type Who = 'miller' | 'hana' | 'ondra'; export type Clue = 'prints' | 'splinter' | 'thread' | 'mitten' | 'tally' | 'apron';
 const M = 'The miller', H = 'Hana', O = 'Ondra', T = 'Tur'; export const NAME: Record<Who, string> = { miller: M, hana: H, ondra: O };
-/** What is still open, for the page that says what to do next. */
-export const MILL = (f: Record<string, number>) => f.mill0 && !f.mill ? 'Somebody takes grain from the mill at night. One of the three people inside it is lying about more than that.' : '';
 export const CLUES: Record<Clue, { name: string; text: string }> = {
   prints: { name: 'Small footprints', text: 'Bare feet in the flour, from the ladder to the sacks and back up. The flour was spread this evening.' },
   splinter: { name: 'A red splinter', text: 'It was stuck in a groove of the millstone. Painted wood, with letters on it.' },

@@ -1,8 +1,6 @@
 // Two harvest quests. "The Extra Man": a scarecrow who was counted as a soldier, and heard about it.
 // "Forty Years of Noon": a woman who died of thirst, and the girl who carried the water.
 import type { Stage } from './talk';
-/** What is still open, for the page that says what to do next. */
-export const FIELDS = (f: Record<string, number>) => [f.smet && !f.straw ? 'The scarecrow west of the village wants somebody to drill with.' : '', f.jug && !f.noon ? 'Somebody is still thirsty, up on the red terrace.' : ''].filter(Boolean).join(' ');
 
 // ---- The Extra Man. straw: 1 broken, 2 sent home, 3 sent to the front, 4 told to do as he likes
 export async function lidka(s: Stage) {

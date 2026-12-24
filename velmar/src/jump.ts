@@ -4,8 +4,9 @@ import type { Valley } from './valley'; import type { Foe } from './fight'; impo
 /** `at`: where Sava stands. `run`: what starts at once. `cards`: the tips that are shown again, because this part introduces them. */
 export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'night' | 'arrive' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
 export const JUMPS: Jump[] = [
+  { id: 'journal', group: 'Story', name: 'The journal and the map', note: 'Halfway through, with much still open', far: 3, at: [900, 1700], flags: { rasked: 1, rtold: 1, masked: 1, mail: 1, smet: 1, hall0: 1, list: 1, mill0: 1 }, cards: ['journal', 'map'], fresh: true },
   { id: 'night', group: 'Story', name: 'The night of the feast', note: 'The very beginning, as Milena', far: 0, at: [716, 2030], run: 'night', cards: ['star', 'light', 'stir', 'walk', 'act', 'book'] },
-  { id: 'arrival', group: 'Story', name: 'Into the valley', note: 'Sava\u2019s first steps', far: 0, at: [716, 2030], run: 'arrive', cards: ['walk', 'book', 'map', 'cloak'] },
+  { id: 'arrival', group: 'Story', name: 'Into the valley', note: 'Sava\u2019s first steps', far: 0, at: [716, 2030], run: 'arrive', cards: ['walk', 'book', 'journal', 'map', 'cloak'] },
   { id: 'bridge', group: 'Story', name: 'The guarded bridge', note: 'Three ways across', far: 0, at: [1090, 1640] },
   { id: 'purple-field', group: 'Story', name: 'The purple field', note: 'You meet Tur', far: 1, at: [1890, 1772] },
   { id: 'gate', group: 'Story', name: 'The locked gate', note: 'Inside the great house', far: 3, at: [2000, 476] },
@@ -29,7 +30,7 @@ const SEEN = [[], [], ['Behind the Falls', 'The Horned Glade', 'The Mill'], ['Th
 /** Sets the valley as it would be for somebody who had played up to here. */
 export function prepare(L: Valley, j: Jump) {
   L.flags = Object.assign({}, ...ROAD.slice(0, j.far + 1), j.flags); for (const k of j.without ?? []) delete L.flags[k]; L.seen = new Set(SEEN.slice(0, j.far + 1).flat()); L.clear = j.far > 2 ? 'rest' : ''; L.truths = new Set(j.far > 1 ? Object.keys(TRUTHS) : []); L.found = new Set(j.far > 1 ? ['l1', 'l2', 'l4'] : []);
-  L.motifs = new Set(['wolf', 'wheat', ...(j.far > 1 ? ['river', 'sun', 'hare'] : []), ...(j.far > 2 ? ['thorn', 'owl'] : [])]); L.hem = j.far > 3 ? ['wolf', 'river', 'thorn', 'wheat', 'owl'] : j.far > 2 ? ['wolf', 'river', 'thorn', 'wheat'] : j.far > 1 ? ['wolf', 'river', 'wheat'] : ['wolf', 'wheat', '']; L.kit = fresh(); [L.px, L.py] = j.at; L.gained = false; L.near = null;
+  L.motifs = new Set(['wolf', 'wheat', ...(j.far > 1 ? ['river', 'sun', 'hare'] : []), ...(j.far > 2 ? ['thorn', 'owl'] : [])]); L.hem = j.far > 3 ? ['wolf', 'river', 'thorn', 'wheat', 'owl'] : j.far > 2 ? ['wolf', 'river', 'thorn', 'wheat'] : j.far > 1 ? ['wolf', 'river', 'wheat'] : ['wolf', 'wheat', '']; L.kit = fresh(); [L.px, L.py] = j.at; L.trod.clear(); if (j.far) L.retrace(); L.gained = false; L.near = null;
 }
 const $ = (i: string) => document.getElementById(i)!;
 /** The list. `last` is the jump that was played before, which can be carried on. Resolves to a jump, 'last', or null when closed. */
