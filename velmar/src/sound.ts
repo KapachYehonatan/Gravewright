@@ -2,7 +2,7 @@
 // a score is a set of short sections with different instruments, tunes and rests, in an order that never settles.
 type Inst = 'harp' | 'cello' | 'viola' | 'flute' | 'spic' | 'drum' | 'big' | 'bell';
 /** Where the player is, or whom they are fighting. */
-export type Score = 'none' | 'night' | 'road' | 'glade' | 'graves' | 'noon' | 'house' | 'fight' | 'boss' | 'giant' | 'snow' | 'drill' | 'march' | 'heat' | 'blaze' | 'hall' | 'mill' | 'field' | 'vigil' | 'wake';
+export type Score = 'none' | 'night' | 'road' | 'glade' | 'graves' | 'noon' | 'house' | 'fight' | 'boss' | 'giant' | 'snow' | 'drill' | 'march' | 'heat' | 'blaze' | 'hall' | 'mill' | 'field' | 'vigil' | 'wake' | 'crag' | 'hunt' | 'dawn';
 type Note = { t: number; i: Inst; m: number; d: number; v: number; p?: number; drum?: boolean }; type Part = { len: number; notes: Note[] };
 let A: BaseAudioContext | null = null, master: GainNode, music: GainNode, sfx: GainNode, verb: ConvolverNode, noiseB: AudioBuffer; let muted = false, quiet = false;
 const bank = new Map<Inst, { m: number; b: AudioBuffer; at: number }[]>(); let loading = false;
@@ -97,6 +97,8 @@ const SCORES: Record<Exclude<Score, 'none'>, { parts: Make[]; vol: number; fade:
   field: { vol: .9, fade: 2.6, parts: [() => new Sheet(.52).tune('lull', 'harp', .34, 0, .2).pad(CH.far, .12, false).end(64, 5), () => new Sheet(.54).tune('far', 'cello', .3, -12, -.1, .6).roll(CH.far, .14, [4, -1, 5, -1]).end(64, 5), () => new Sheet(.52).pad(CH.lull, .15).add('bell', 0, 74, 8, .06).add('bell', 32, 69, 8, .05).tune('lull', 'flute', .16, 0, .3, .5, 0, 32, 16).end(64, 6)] },
   mill: { vol: 1, fade: 2, parts: [() => new Sheet(.46).pad(CH.lull, .16).roll(CH.lull, .15, [0, -1, 2, -1, 1, -1, 2, -1]).add('bell', 24, 69, 8, .05).end(64, 3), () => new Sheet(.46).roll(CH.far, .13, [0, -1, 1, -1, 0, -1, 3, -1]).tune('lull', 'cello', .22, -12, -.1, .6).end(64, 4)] },
   hall: { vol: 1, fade: 2.4, parts: [() => new Sheet(.54).pad(CH.lull, .2).add('bell', 8, 74, 8, .07).add('harp', 24, 62, 6, .24).add('harp', 28, 69, 6, .2).add('bell', 44, 69, 8, .06).end(64, 4), () => new Sheet(.5).tune('drill', 'harp', .26, 0, .3, .55).pad(CH.lull, .14, false).end(64, 4), () => new Sheet(.52).tune('lull', 'cello', .28, -12, -.1, .7).add('bell', 16, 69, 8, .06).add('bell', 48, 74, 8, .06).end(64, 5)] },
+  crag: { vol: .95, fade: 1.8, parts: [() => new Sheet(.4).pad(CH.low, .2).roll(CH.low, .2, [0, -1, 2, -1, 3, -1, 2, -1]).beat(8, .16, ['b.......', '....b...']).end(64, 2), () => new Sheet(.42).tune('iron', 'cello', .32, -12, -.1, .7).roll(CH.iron, .18, SHAPES[3]).end(64, 3), () => new Sheet(.42).tune('far', 'flute', .2, 0, .3, .7).pad(CH.far, .18).beat(8, .14, ['b.......', '........']).end(64, 3)] },
+  hunt: { vol: 1, fade: .6, parts: war(112, -3, ['iron', 'blood'], ['low', 'dread'], [['B..xb..x', 'b..x.txt'], ['B.t.x.t.', 'b.t.x.tt']], ['r.r.f.r.', 'rr.r.f.o', 'r..rf.r3']) }, dawn: { vol: 1, fade: .5, parts: war(128, -3, ['blood', 'road'], ['blood', 'low'], [['B.xBx.xx', 'b.xbx.xt'], ['BooxBoox', 'B.xxBxtx']], ['rrfrorfr', 'r.rorrfo']) },
   vigil: { vol: 1, fade: .6, parts: war(96, -2, ['lull', 'drill'], ['lull', 'low'], [['x..t.t..', 'x..t.tt.'], ['B..t..t.', 'b..t.xt.']], ['r..f..r.', 'r.f..fo.'], .92) }, wake: { vol: 1, fade: .5, parts: war(122, -2, ['blood', 'drill'], ['dread', 'lull'], [['B.txt.tx', 'b.txt.tt'], ['BooxBoox', 'B.xxBxtx']], ['r.rfr.r3', 'rrf.rrf.']) } };
 
 // ---- the player: one section after another, a little ahead of time
