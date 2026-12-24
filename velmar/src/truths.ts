@@ -16,10 +16,16 @@ export const ASKS: Ask[] = [
   { ask: 'Then who is it that lies here?', key: 'name', answer: 'Radovan. I was Radovan.', say: 'Radovan Dravic.', half: ['The ninth of the Dravics.', 'Nine of us. Yes. And my name?'], wrong: ['Roman Dravic.', 'Ratimir Dravic.'] }];
 /** The giant asks for nothing. It only wants to be sung to, and it can only listen when nothing grows on it. */
 export const CRIES: Ask[] = [
-  { ask: 'It is not roaring. It is crying.', key: '', answer: 'It has stopped to listen.' },
-  { ask: 'It is waiting for the next line.', key: '', answer: 'It rocks the cradle in its chest.' },
-  { ask: 'One more. Its eyes are closing.', key: '', answer: 'It is asleep.' }];
+  { ask: 'It is not roaring. It is crying.', key: '', answer: 'The giant stops to listen.' },
+  { ask: 'It is waiting for the next line.', key: '', answer: 'The giant rocks the cradle in its chest.' },
+  { ask: 'One more. Its eyes are closing.', key: '', answer: 'The giant is asleep.' }];
 /** What the scarecrow is told, and how he takes it. Lidka knows the order that the soldiers use. */
+export const VIGIL: Ask[] = [
+  { key: '', ask: 'Welcome. Take any seat you like.', answer: 'They can still see the others' },
+  { key: '', ask: 'Did you pass them on the road?', answer: 'I would have heard them singing' },
+  { key: '', ask: 'I was told to keep them burning.', answer: 'Who will show them the way?' },
+  { key: '', ask: 'Nobody comes to a dark house.', answer: 'I waited. Tell them that I waited' },
+  { key: '', ask: 'I am so tired. Is it morning?', answer: 'Oh. How quiet it is' }];
 export const DRILL: Ask[] = [
   { ask: 'He is watching your hands.', key: 'Ground arms!', answer: 'He puts the fork down. He looks at his hands.' },
   { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },

@@ -1,0 +1,28 @@
+// Backdrops for the battle under the falls. node cavern.js <velmar/public> [proof]
+const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out';const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick}=L;const{poly}=P;const{lozenge}=S;L.setInk('#1a0d18');L.setWM(1);
+const PAL={cave:{w:['#b5693f','#a35a3a','#8f4b36'],s:'#7a3c30',f:'#d3a366',f2:'#b07f48',f3:'#8a5a3a',fr:'#33203a',fr2:'#54345a',mark:'#7a2320',cloth:'#e2c894',st:'#c08a62',st2:'#e0b283'},ember:{w:['#8e2f2c','#7c2430','#641a30'],s:'#4c1228',f:'#e8a04a',f2:'#c4742f',f3:'#8f4a26',fr:'#220f24',fr2:'#4a1a34',mark:'#c8662e',cloth:'#f3dca8',st:'#a8483a',st2:'#e07a48'}};
+const wr=(n,w,h,b)=>{fs.writeFileSync(`${out}/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${b}</svg>`);return b};const keep={};
+for(const k in PAL){const p=PAL[k];srand(12);
+ // the wall, in three layers of stone, with the same procession that walks through the whole hall
+ let o=rect(0,0,1800,540,p.w[0]);[[120,p.w[1]],[262,p.w[2]]].forEach(([y,c],j)=>o+=shape([[-20,y,1],[180,y-22],[420,y+14],[700,y-18+j*20],[980,y+12],[1260,y-20],[1520,y+10],[1820,y-8,1],[1820,560,1],[-20,560,1]],c,{w:2}));
+ for(let i=0;i<190;i++){const x=rr(0,1800),y=rr(60,520);o+=line([[x,y],[x+rr(-7,7),y+rr(14,30)],[x+rr(-8,8),y+rr(34,56)]],rr(1.2,2.2),{col:p.s})}
+ const man=(x,y,s,h)=>g(x,y,s,line([[0,-8],[0,-26]],6,{col:p.mark,taper:[0,0]})+line([[0,-9],[-7,2]],3.4,{col:p.mark,taper:[0,0]})+line([[0,-9],[7,2]],3.4,{col:p.mark,taper:[0,0]})+line([[-11,-24],[0,-22],[11,-24]],3,{col:p.mark,taper:[0,0]})+dot(0,-32,4.4,p.mark)+(h?line([[-2,-35],[-7,-42],[-6,-49]],2.2,{col:p.mark,taper:[0,0]})+line([[2,-35],[7,-42],[6,-49]],2.2,{col:p.mark,taper:[0,0]}):''));
+ for(let i=0;i<19;i++)o+=man(60+i*94,236+Math.sin(i*.9)*7,1.75,i%2);
+ // teeth of stone from the roof
+ for(let i=0;i<26;i++){const x=i*72+rr(-20,20),h=130+rr(24,(i%5==2)?130:66),w=rr(20,36);o+=shape([[x-w,-10,1],[x-w*.5,h*.35],[x-2,h,1],[x+w*.4,h*.3],[x+w,-10,1]],i%2?p.fr2:p.fr,{w:2.4})}
+ keep['sky_'+k]=wr('sky_'+k,1800,540,o);
+ // bats, in place of clouds
+ srand(5);let c='';for(let i=0;i<7;i++){const x=40+i*60+rr(-14,14),y=rr(24,78),s=rr(.5,.95);c+=g(x,y,s,shape([[0,-4],[-10,-10],[-28,-14,1],[-24,2,1],[-15,-2],[-9,6,1],[0,8],[9,6,1],[15,-2],[24,2,1],[28,-14,1],[10,-10]],p.fr,{w:1.4})+dot(-2,-3,1.2,'#f6cf62')+dot(3,-3,1.2,'#f6cf62'))}keep['cloud_'+k]=wr('cloud_'+k,450,100,c);
+ // the table, seen from the floor, with stones on either side
+ srand(9);let h=rect(0,196,1800,80,p.w[2]);const stone=(x,y,H,w)=>shape([[x-w,y],[x-w*.7,y-H*.3],[x-w*.25,y-H*.7],[x,y-H,1],[x+w*.3,y-H*.66],[x+w*.7,y-H*.25],[x+w,y]],p.st,{w:2.6,inside:flat([[x-w*.9,y],[x-w*.6,y-H*.3],[x-w*.18,y-H*.72],[x-1,y-H],[x-w*.05,y-H*.6],[x-w*.4,y-H*.2],[x-w*.5,y]],p.st2,.8)+hatch(x+w*.05,y-H*.8,x+w*.8,y,16,w*.45,7,1.4,{col:p.s})});
+ for(const[x,H,w]of[[40,150,46],[128,96,34],[210,190,54],[312,80,28],[1330,110,38],[1420,204,58],[1530,92,34],[1620,168,50],[1730,120,40]])h+=stone(x,246,H,w);
+ h+=poly([[400,240],[400,180],[1240,180],[1240,240]],p.cloth,2.6,Array.from({length:34},(_,i)=>line([[410+i*25,186],[410+i*25+rr(-5,5),216],[410+i*25,250]],1.5,{col:p.f3})).join('')+Array.from({length:35},(_,i)=>lozenge(402+i*24.6,236,11,0,'#8e2233',p.cloth)).join(''))+poly([[388,186],[1252,186],[1232,168],[408,168]],'#b0463a',2.4);
+ for(let i=0;i<9;i++){const x=446+i*94;h+=i%2?shape([[x-10,172,1],[x-12,150],[x-5,136],[x-5,122,1],[x+5,122,1],[x+5,136],[x+12,150],[x+10,172,1]],i%4==1?'#2b6e73':'#5c7f4f',{w:2}):line([[x,172],[x,150]],5,{taper:[0,0]})+shape([[x-22,154,1],[x+22,154,1],[x+15,162],[x-15,162]],'#e3b04b',{w:1.8})+[-16,0,16].map(q=>poly([[x+q-4,154],[x+q+4,154],[x+q+4,q?134:124],[x+q-4,q?134:124]],'#f7ecd2',1.6)+shape([[x+q-4,q?132:122],[x+q,q?114:104,1],[x+q+4,q?132:122]],'#f6cf62',{w:1.4})).join('')}
+ keep['hills_'+k]=wr('hills_'+k,1800,270,h);
+ // the floor, with the painted steps
+ srand(3);let f=shape([[-20,96,1],[300,86],[700,92],[1100,84],[1500,93],[1820,86,1],[1820,460,1],[-20,460,1]],p.f,{w:3});for(let i=0;i<230;i++){const x=rr(0,1800),y=rr(108,440),a=rr(18,80)*(y/300);f+=line([[x-a,y],[x-a*.2,y-rr(2,4)],[x+a*.5,y-1],[x+a,y+rr(0,3)]],rr(1.4,2.4),{col:pick([p.f2,p.f2,p.f3]),taper:[.5,.5]})}
+ for(let i=0;i<44;i++){const a=i/44*6.283;if(Math.abs(Math.cos(a))>.9)continue;const x=1040+Math.cos(a)*560,y=222+Math.sin(a)*66;f+=`<ellipse cx="${L.f(x)}" cy="${L.f(y)}" rx="17" ry="5.4" fill="${p.f2}" transform="rotate(${L.f(Math.atan2(66*Math.cos(a),-560*Math.sin(a))*57.3)} ${L.f(x)} ${L.f(y)})"/>`}
+ keep['ground_'+k]=wr('ground_'+k,1800,440,f);
+ // stones close to the eye, only at the edges
+ srand(21);let q='';for(const[x,H,w]of[[120,210,84],[300,120,60],[470,74,44],[1690,84,46],[1850,140,64],[2030,230,90]])q+=shape([[x-w,320,1],[x-w*.7,310-H*.4],[x-w*.22,310-H*.75],[x,310-H,1],[x+w*.3,310-H*.7],[x+w*.75,310-H*.3],[x+w,320,1]],p.fr,{w:3,inside:hatch(x-w*.6,310-H*.4,x+w*.5,310,18,w*.3,8,1.6,{col:p.fr2})});keep['front_'+k]=wr('front_'+k,2160,310,q)}
+if(process.argv[3]=='proof'){let b='';Object.keys(PAL).forEach((k,i)=>{const im=(n,x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${keep[n+'_'+k]}</svg>`;b+=`<svg y="${i*540}" width="1200" height="540" viewBox="0 0 1200 540">${im('sky',-300,-130,1800,540)+im('cloud',60,30,450,100)+im('hills',-300,120,1800,270)+im('ground',-300,250,1800,440)+im('front',-480,286,2160,310)}</svg>`});fs.writeFileSync('/tmp/cv/b.html','<body style="margin:0">'+`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080">${b}</svg>`);require('./shot')([{html:'/tmp/cv/b.html',w:1200,h:1080,out:'/tmp/cv/b.jpg'}])}
