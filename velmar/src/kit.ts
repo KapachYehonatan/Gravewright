@@ -1,5 +1,5 @@
 // What Sava and Tur carry into battle: weapons, chosen abilities and the satchel.
-import type { Valley } from './valley'; import { S } from '../../game/src/audio';
+import type { Valley } from './valley'; import { S } from './sound';
 export type Hero = 'Sava' | 'Tur'; export type Arm = 'spear' | 'reap' | 'axe' | 'toll'; export type Item = 'bread' | 'brandy' | 'salt';
 export type Kit = { arm: Record<Hero, Arm>; pick: Record<Hero, string[]> };
 export const fresh = (): Kit => ({ arm: { Sava: 'spear', Tur: 'axe' }, pick: { Sava: ['sweep', 'seal', 'horns'], Tur: ['ram', 'stand', 'fell'] } });
@@ -25,11 +25,11 @@ export function mend(L: Valley, k?: Partial<Kit>): Kit { const o = fresh(); for 
 const $ = (i: string) => document.getElementById(i)!;
 const button = (icon: string, name: string, cls: string, f: () => void) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = `<img src="a/i_${icon}.svg" alt="" draggable="false"><span>${name}</span>`; b.onclick = f; return b; };
 /** The second page of the cloak: weapon, three abilities each, and what is in the satchel. */
-export function pack(L: Valley, tell: (id: string) => string, saved: () => void) {
-  const say = (t: string) => { $('kitt').textContent = t; }, again = () => { pack(L, tell, saved); saved(); };
+export function pack(L: Valley, tell: (id: string) => string, mark: (id: string, a: Arm) => string, saved: () => void) {
+  const say = (t: string) => { $('kitt').textContent = t; }, again = () => { pack(L, tell, mark, saved); saved(); };
   $('kith').replaceChildren(...(['Sava', 'Tur'] as Hero[]).filter(h => h === 'Sava' || L.flags.tur).map(h => { const r = document.createElement('div'), n = document.createElement('b'), p = L.kit.pick[h]; n.textContent = h; r.append(n);
     for (const a of arms(L, h)) r.append(button(ARMS[a].icon, a === L.kit.arm[h] ? 'in hand' : 'carry', 'arm' + (a === L.kit.arm[h] ? ' in' : ''), () => { S.ui(); const was = L.kit.arm[h]; L.kit.arm[h] = a; if (was !== a) again(); say(`${ARMS[a].name}. ${ARMS[a].text}`); }));
-    r.append(document.createElement('i')); for (const id of learned(L, h)) { const [icon, name] = WHERE[id], on = p.includes(id); r.append(button(icon, name, on ? 'in' : '', () => { if (on) { S.ui(); return say(`${name}. ${tell(id)}`); } S.glint(); const out = p.shift()!; p.push(id); again(); say(`${name} takes the place of ${WHERE[out][1]}. ${tell(id)}`); })); } return r; }));
+    r.append(document.createElement('i')); for (const id of learned(L, h)) { const [icon, name] = WHERE[id], on = p.includes(id), bt = button(icon, name, on ? 'in' : '', () => { if (on) { S.ui(); return say(`${name}. ${tell(id)}`); } S.glint(); const out = p.shift()!; p.push(id); again(); say(`${name} takes the place of ${WHERE[out][1]}. ${tell(id)}`); }), g = document.createElement('u'); g.innerHTML = mark(id, L.kit.arm[h]); bt.append(g); r.append(bt); } return r; }));
   const r = document.createElement('div'), n = document.createElement('b'); r.className = 'wide'; n.textContent = 'Satchel'; r.append(n, ...satchel(L).map(i => button(ITEMS[i].icon, `${ITEMS[i].name} \u00d7${ITEMS[i].n}`, 'in', () => { S.ui(); say(`${ITEMS[i].name}. ${ITEMS[i].text} Packed again before every battle.`); }))); $('kith').append(r);
   say(choice(L) ? 'Each of you takes a weapon and three abilities. Tap a faded one to take it along.' : 'What you both take into battle. People in the valley can teach you more.');
 }

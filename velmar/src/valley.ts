@@ -1,11 +1,11 @@
 // The autumn valley on foot. The ground rolls away over a horizon, so places rise into sight as you come near.
-import { C2, Pt, use, shape, nib, line, smooth, lozenge, at, dot, limb, lerp, INK } from './pen'; import { art } from './assets'; import { Chain, Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S } from '../../game/src/audio'; import D from './valley.json'; import { MOTIFS, cells } from './hem'; import { Kit, fresh } from './kit';
+import { C2, Pt, use, shape, nib, line, smooth, lozenge, at, dot, limb, lerp, INK } from './pen'; import { art } from './assets'; import { Chain, Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S } from './sound'; import D from './valley.json'; import { MOTIFS, cells } from './hem'; import { Kit, fresh } from './kit';
 type Obj = { n: string; x: number; y: number; k: number; f: number; a?: number; ph?: number }; type Bird = { x: number; y: number; hx: number; hy: number; z: number; vx: number; vz: number; f: number; t: number; st: 0 | 1 | 2; n: 'goose' | 'crow0' };
 export type Spot = { id: string; x: number; y: number; r: number; verb: 'talk' | 'letter' | 'horns' | 'motif'; label: string; name?: string; text: string; done?: boolean };
 const TAU = Math.PI * 2, clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), $ = (i: string) => document.getElementById(i)!;
 const SPOTS: Spot[] = [
   { id: 'vesna', x: 830, y: 1655, r: 82, verb: 'talk', label: 'Talk', name: 'Vesna', text: 'The white stag came down to the steps again. My mother told me never to follow it. She always knew where it went, though.' },
-  { id: 'radim', x: 1108, y: 1668, r: 82, verb: 'talk', label: 'Talk', name: 'Old Radim', text: 'Every autumn a rich man walks this valley and leaves a letter. One year he went up to the falls, and came back dry.' },
+  { id: 'radim', x: 1108, y: 1668, r: 82, verb: 'talk', label: 'Talk', name: 'Old Radim', text: 'Every autumn a rich man walks this valley and leaves a letter. One year he went up to the falls, and came back dry. They also say that a Rohati captain lies in the purple field. I never saw him myself.' },
   { id: 'guard', x: 1158, y: 1564, r: 80, verb: 'talk', label: 'Talk', text: '' },
   { id: 'petr', x: 1080, y: 1588, r: 58, verb: 'talk', label: 'Talk', text: '' },
   { id: 'zorka', x: 572, y: 1590, r: 78, verb: 'talk', label: 'Talk', text: '' },
@@ -18,12 +18,12 @@ const SPOTS: Spot[] = [
   { id: 'agata', x: 590, y: 912, r: 74, verb: 'talk', label: 'Talk', text: '' },
   { id: 'noon', x: 310, y: 902, r: 92, verb: 'talk', label: 'Look', text: '' },
   { id: 'tur', x: 1960, y: 1768, r: 84, verb: 'talk', label: 'Talk', text: '' },
-  { id: 'miller', x: 1846, y: 1476, r: 82, verb: 'talk', label: 'Talk', name: 'The miller', text: 'They buried a lord out in the purple field with his horns still on. He has been knocking since the new moon.' },
+  { id: 'miller', x: 1846, y: 1476, r: 82, verb: 'talk', label: 'Talk', name: 'The miller', text: 'They buried somebody out in the purple field with his horns still on. My father dug the hole. White gloves, he said, and a ring. He has been knocking since the new moon.' },
   { id: 'l1', x: 1503, y: 1068, r: 68, verb: 'letter', label: 'Read', name: 'The fourth autumn', text: 'I came behind the water so that nobody would hear me say your name. I lit two candles. I do not know who keeps them burning.' },
   { id: 'l2', x: 262, y: 684, r: 68, verb: 'letter', label: 'Read', name: 'The seventh autumn', text: 'They say the white stag keeps the horned children. I came to ask it for one of them back.' },
   { id: 'l3', x: 985, y: 262, r: 68, verb: 'letter', label: 'Read', name: 'The eleventh autumn', text: 'From here I can see my own windows, all of them lit. In eleven years I have never found yours.' },
   { id: 'l4', x: 1942, y: 1338, r: 68, verb: 'letter', label: 'Read', name: 'The second autumn', text: 'The miller asked who I was writing to. I said nobody. It is the worst thing I have ever said.' },
-  { id: 'gate', x: 2010, y: 436, r: 80, verb: 'talk', label: 'Look', name: 'The gate of the Dravics', text: 'Locked from the inside. Nine names are carved along the top. The last was chiselled out, but not well. Radovan.' },
+  { id: 'gate', x: 2010, y: 436, r: 80, verb: 'talk', label: 'Look', name: 'The gate of the Dravics', text: 'Locked from the inside. Nine names are carved along the top. The last was chiselled out, but not well. An R is left at the start, and VAN at the end.' },
   { id: 'posts', x: 1856, y: 1686, r: 52, verb: 'talk', label: 'Look', name: 'The skull posts', text: 'The skulls face inward, towards the graves. Nobody put them here to keep us out.' },
   { id: 'river', x: 1316, y: 742, r: 62, verb: 'motif', label: 'Pick up', name: 'The river', text: 'A scrap of linen, caught on a stone above the water. Somebody embroidered it with great patience.' },
   { id: 'thorn', x: 2226, y: 1772, r: 62, verb: 'motif', label: 'Pick up', name: 'The thorn', text: 'A torn sleeve, tied around a grave marker. The thread is still bright.' },

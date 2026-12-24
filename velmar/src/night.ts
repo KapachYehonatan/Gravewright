@@ -1,5 +1,5 @@
 // The prologue: Milena carries her newborn out of the Dravic house while the feast goes on upstairs.
-import { Pt, use, shape, nib, line, at, dot, limb, lozenge, INK } from './pen'; import { art } from './assets'; import type { Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S, LULLABY } from '../../game/src/audio'; import night from './night.json';
+import { Pt, use, shape, nib, line, at, dot, limb, lozenge, INK } from './pen'; import { art } from './assets'; import type { Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S, buzz, LULLABY } from './sound'; import night from './night.json';
 type Land = { W: number; H: number; K: typeof night.K; box: Record<string, [number, number, number, number]>; obj: Obj[]; solid: number[][]; round: number[][]; wins: number[][] };
 type Obj = { n: string; x: number; y: number; f?: number; a?: number }; export type Look = { id: string; x: number; y: number; r: number; label: string; name: string; text: string };
 /** A servant with a lantern. What the light touches on the snow is exactly what he sees. */

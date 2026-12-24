@@ -1,6 +1,6 @@
 // Everything that explains the game: the opening tale, the cards that pause it, and the book that keeps them.
-import { S } from '../../game/src/audio';
-import { patch } from './hem';
+import { S } from './sound';
+import { patch } from './hem'; import { sign } from './glyph';
 const $ = (i: string) => document.getElementById(i)!, pause = (n: number) => new Promise(r => setTimeout(r, n));
 const read = (k: string): string[] => { try { const d = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(d) ? d : []; } catch { return []; } }, keep = (k: string, v: Iterable<string>) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch { /* private window */ } };
 
@@ -17,7 +17,6 @@ const PIC = {
   book: '<img src="a/book.svg" alt="" style="width:62%">', cloak: `<div class="grow">${['wolf', 'wheat', 'river'].map(patch).join('')}</div>`,
   turns: `<div class="gtwo"><span>${icon('thrust')}<b>free</b></span><span>${icon('sweep')}<b><u></u><u></u></b></span></div>`,
   parry: svg('<path class="garc" d="M30 20Q120 6 132 92" fill="none" stroke="#f7ecd2" stroke-width="9" stroke-linecap="round" pathLength="100"/><path class="gburst" d="M132 62 139 86 164 78 146 98 164 118 139 110 132 134 125 110 100 118 118 98 100 78 125 86Z" fill="#f6cf62" stroke="#1f1613" stroke-width="4"/>') + icon('parry', 'width:36%;left:4%;bottom:4%;position:absolute'),
-  stance: svg([[32, 0, 'M-13-46Q0-34 14-46M13-40Q0-30-13-40', 'Braced'], [95, -7, 'M-10-48Q-26-52-34-40M-10-42Q-24-40-32-30', 'Reaching'], [164, 15, 'M-11-48-26-62M11-48 26-60', 'Off balance']].map(([x, a, arms, w]) => `<g transform="translate(${x} 116) rotate(${a})" stroke="#1f1613" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-8-74-15-90M8-74 15-90M-12-83-20-84M12-83 20-84" fill="none" stroke-width="7"/><path d="M-8-74-15-90M8-74 15-90M-12-83-20-84M12-83 20-84" fill="none" stroke="#eadcb6"/><path d="M-12-54 12-54 20 0-20 0Z" fill="#8e2233"/><circle cy="-64" r="12" fill="#eadcb6"/><circle cx="-6" cy="-64" r="2" fill="#1f1613"/><circle cx="3" cy="-64" r="2" fill="#1f1613"/><path d="${arms}" fill="none" stroke-width="9"/><path d="${arms}" fill="none" stroke="#eadcb6" stroke-width="4.5"/></g><text x="${x}" y="140" text-anchor="middle" font-size="13" fill="#f7ecd2">${w}</text>`).join('')),
   repeat: icon('thrust', 'width:58%') + svg('<path d="M4 20Q40-14 76 20 40 54 4 20Z" fill="#f3e3b8" stroke="#1f1613" stroke-width="5"/><circle cx="40" cy="20" r="11" fill="#8e2233"/>', '0 -4 80 48').replace('<svg', '<svg style="width:34%;height:auto;position:absolute;right:10%;top:12%"'),
   speak: icon('talk', 'width:62%'), hem: `<div class="grow wake">${['wolf', 'wheat', 'river'].map(patch).join('')}</div>`,
   antlers: svg('<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1f1613" stroke-width="17"><path d="M60 138Q48 92 62 52M56 92 30 72M100 138V30M100 84 124 62M140 138Q152 92 138 52M145 92 170 72"/></g><g stroke="#d4552f" stroke-width="9"><path d="M60 138Q48 92 62 52M56 92 30 72"/><path d="M100 138V30M100 84 124 62"/><path class="gsnap" d="M140 138Q152 92 138 52M145 92 170 72"/></g></g>'),
@@ -36,8 +35,10 @@ export const LESSONS: Record<string, Lesson> = {
   turns: { title: 'Your turn', pic: PIC.turns, text: ['Tap an ability to use it. Hold it to read what it does.', 'The strong ones cost points, shown as diamonds under each name. The free one earns a point back.'] },
   strike: { title: 'Striking in time', pic: PIC.star, text: ['Press each star just as the four diamonds touch it.', 'In time, the blow hits harder. If you never press, it misses.'] },
   parry: { title: 'Its turn', pic: PIC.parry, text: ['Watch its body. Press Parry just as the blow reaches you.', 'Parry every blow of an attack, and you strike back. Dodge is easier, but earns nothing.'] },
-  stance: { title: 'How it stands', pic: PIC.stance, text: ['Braced: heavy blows are wasted. Reaching: quick blows hurt more.', 'Off balance: heavy blows hurt more. The word is under its name.'] },
-  speak: { title: 'What you know', pic: PIC.speak, text: ['The dead ask questions. Press Speak and answer with something you learned in the valley.', 'The right truth weakens it. The wrong one makes it angry.'] },
+  signs: { title: 'How it stands', pic: `<div class="gsign">${(['quick', 'heavy', 'wile'] as const).map((s, i) => `<span>${sign(s)}<b>${['Quick', 'Heavy', 'Cunning'][i]}</b></span>`).join('')}</div>`, text: ['The sign under its name shows what works against it now. Abilities with the same sign do more.', 'But it remembers the last sign it was hit with. The same sign twice in a row gains nothing, so plan together: what Sava does now decides what is left for Tur.'] },
+  answer: { title: 'What you know', pic: PIC.speak, text: ['The dead ask questions. Several answers will sound right. Work it out from what you saw and heard in the valley, and beware of rumours.', 'A wrong answer costs a candle, strength and trust. When the candles are out, it stops listening. If you are not sure, say nothing.'] },
+  next: { title: 'What it will do next', pic: `<div class="gnext"><span><i></i><i></i><i></i></span><span><i class="gr"></i></span><span>${sign('heavy')}</span></div>`, text: ['Each diamond is one blow, and the name is whoever it is aimed at. The last sign is how it will stand afterwards.', 'A big diamond is a great blow. Shoulder halves it, and once it has fallen, the enemy is off balance.'] },
+  wise: { title: 'A hint', pic: `<div class="abl wise" style="width:58%;max-width:none"><div class="ic">${icon('sweep')}</div></div>`, text: ['The golden ring marks a good move. Hold the ability to read why.', 'It cannot know what you are planning. You can turn hints off in the settings of your cloak.'] },
   repeat: { title: 'It is watching you', pic: PIC.repeat, text: ['The eye marks the ability you used last. Use it again at once, and it does a third less.', 'Change your mind often.'] },
   hem: { title: 'What is awake', pic: PIC.hem, text: ['The largest patch in the corner is the motif that is awake this turn. The next two stand beside it.', 'Tap one to read it, and plan your turn around it.'] },
   satchel: { title: 'Your satchel', pic: icon('bag', 'width:62%'), text: ['The satchel is on the right, under your motifs. Take one thing out of it each turn. It does not end your turn.', 'It is packed again before every battle.'] },
@@ -72,7 +73,7 @@ export async function tale() {
 
 // ---- the book
 /** What the player has lived through so far, whichever part of the story they are in. */
-export type Known = { night: boolean; f: Record<string, number>; clear: string; seen: Set<string> };
+export type Known = { night: boolean; f: Record<string, number>; clear: string; seen: Set<string>; notes: string[] };
 type Entry = { id: string; name: string; when: (k: Known) => unknown; text: (k: Known) => string };
 const e = (id: string, name: string, when: Entry['when'], text: string | Entry['text']): Entry => ({ id, name, when, text: typeof text === 'string' ? () => text : text });
 const day = (k: Known) => !k.night;
@@ -108,6 +109,7 @@ const WORLD: Entry[] = [
   e('valley', 'The autumn valley', day, 'Good soil, a river, and more graves than the people here can account for. Something in the purple field has begun to knock at night.'),
   e('list', 'The list', k => day(k) && k.f.rtold, 'Every village owes the war a number of names. Whoever has forty silver can have a name changed. The number stays the same.'),
   e('dead', 'The dead who wake', k => day(k) && (k.f.tur || k.clear), 'Some of the dead do not lie still. They were buried under a lie, and it will not let them rest. They can be broken by force. They can also be told the truth.'),
+  e('purple', 'The purple field', k => day(k) && k.notes.length, k => k.clear === 'rest' ? 'Radovan Dravic lies there, and he lies still. You told him the truth.' : 'Somebody is knocking under the earth. What you have seen and heard so far:\n\n' + k.notes.map(n => '\u2022 ' + n).join('\n')),
   e('stone', 'The stone by the oak', k => day(k) && k.f.giant, 'A small grave with no name on it. The date is your birthday. There was nobody in it, only a stone wrapped in a blanket.') ];
 const TABS = { People: PEOPLE, World: WORLD, 'How to play': [] as Entry[] }; type Tab = keyof typeof TABS; let tab: Tab = 'People', at = '';
 const READ = 'velmar1b'; let done = new Set<string>(read(READ)); export const forget = () => { done = new Set(); keep(READ, done); };

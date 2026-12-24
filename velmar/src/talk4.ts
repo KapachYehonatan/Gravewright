@@ -15,7 +15,7 @@ export async function lidka(s: Stage) {
     if (await ask(N, 'Do not wave at him. He waves back, and then he cannot stop.', ['Who is he?', 'I only carry letters.'])) return;
     await tell(N, 'That is the Extra Man. Our village owes the war eleven soldiers, and we only had ten.'); await tell(N, 'So Uncle put a coat on the scarecrow. The clerk was drunk. He counted eleven.'); await tell(N, 'Then a paper came, with the day he has to leave for the front. We read it out loud in the field. We thought it was funny.'); await tell(N, 'He heard it.', 'He drills every night now, and nobody has shown him how.'); f.smet = 1; return;
   }
-  return tell(N, f.tur ? 'There are two of you. He has been waiting for two.' : 'He needs two people to drill with. He showed me. One to do it, and one to say that it was right.', 'He stands in the field, west of here.');
+  return tell(N, f.tur ? 'There are two of you. He has been waiting for two.' : 'He needs two people to drill with. He showed me. One to do it, and one to say that it was right.', 'He stands in the field, west of here.').then(() => tell(N, 'The soldiers always do it the same way. First the forks go down. Then they may stand easy. Only then they can go home.'));
 }
 /** Resolves to true when the drill begins. */
 export async function recruit({ L, tell, ask }: Stage): Promise<boolean> {

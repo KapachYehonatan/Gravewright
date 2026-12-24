@@ -1,5 +1,5 @@
 // Carving the false ring: one finger follows a line around the brass, and the knife goes where the finger goes.
-import { teach } from './guide'; import { S } from '../../game/src/audio';
+import { teach } from './guide'; import { S } from './sound';
 const $ = (i: string) => document.getElementById(i)!;
 /** The stag's antlers, unrolled from the inside of the band. */
 const way = (t: number): [number, number] => { const x = 90 + t * 720; return [x, 130 + 46 * Math.sin(t * 12.566) + 22 * Math.sin(t * 25.13 + .6)]; };

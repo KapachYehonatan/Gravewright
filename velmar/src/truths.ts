@@ -1,28 +1,32 @@
-// What Sava learns on foot and can say aloud in battle. Rumours that do not fit are here too: choosing is the point.
-export type Truth = { id: string; say: string; note: string };
+// What Sava learns on foot, and what can be said to the dead. Clues are what was seen or heard, never the answer itself:
+// the player has to put them together. Some of them are only rumours.
+export type Truth = { id: string; note: string };
 export const TRUTHS: Record<string, Truth> = {
-  miller: { id: 'lord', say: 'You were a lord.', note: 'The dead man was a lord' },
-  gate: { id: 'name', say: 'Your name is Radovan.', note: 'A name was cut from the gate' },
-  posts: { id: 'posts', say: 'They were afraid of you.', note: 'The skulls guard the graves' },
-  vesna: { id: 'stag', say: 'The white stag is waiting.', note: 'The stag leads somewhere' },
-  radim: { id: 'rich', say: 'A rich man brings letters.', note: 'A rich man brings letters' } };
+  miller: { id: 'gloves', note: 'He was buried in white gloves, with a ring on.' },
+  gate: { id: 'name', note: 'A name was cut out of the Dravics\u2019 gate. It began with R and ended in VAN.' },
+  posts: { id: 'posts', note: 'The skulls around the field face inward, towards the graves.' },
+  vesna: { id: 'stag', note: 'Vesna says that the white stag always knows where to go.' },
+  radim: { id: 'captain', note: 'Radim has heard that a Rohati captain lies in the purple field. He did not see it himself.' } };
+/** One question. `key` is the clue without which the right words never come to mind. A half-truth costs only the turn. */
+export type Ask = { ask: string; key: string; answer: string; say?: string; half?: [string, string]; wrong?: string[] };
 /** What keeps the Unburied awake, in the order it can bear to hear it. */
-export const ASKS: { ask: string; key: string; answer: string }[] = [
-  { ask: 'Beast, they said. Bury the beast.', key: 'lord', answer: 'A lord. Yes. These were hands.' },
-  { ask: 'Why will the field not let me go?', key: 'posts', answer: 'Afraid? Of me?' },
-  { ask: 'Then who is it that lies here?', key: 'name', answer: 'Radovan. I was Radovan.' }];
+export const ASKS: Ask[] = [
+  { ask: 'Beast, they said. Bury the beast.', key: 'gloves', answer: 'A lord. Yes. These were hands.', say: 'You were a lord of this valley.', half: ['You were never a beast.', 'No? Then what was I?'], wrong: ['You were a captain of the Rohati.', 'You were the white stag.'] },
+  { ask: 'Why will the field not let me go?', key: 'posts', answer: 'Afraid? Of me?', say: 'They were afraid that you would come back.', half: ['There are skulls all around you.', 'I can see them. But why?'], wrong: ['You are being punished for what you did.', 'You are guarding this place from us.'] },
+  { ask: 'Then who is it that lies here?', key: 'name', answer: 'Radovan. I was Radovan.', say: 'Radovan Dravic.', half: ['The ninth of the Dravics.', 'Nine of us. Yes. And my name?'], wrong: ['Roman Dravic.', 'Ratimir Dravic.'] }];
 /** The giant asks for nothing. It only wants to be sung to, and it can only listen when nothing grows on it. */
-export const CRIES: typeof ASKS = [
+export const CRIES: Ask[] = [
   { ask: 'It is not roaring. It is crying.', key: '', answer: 'It has stopped to listen.' },
   { ask: 'It is waiting for the next line.', key: '', answer: 'It rocks the cradle in its chest.' },
   { ask: 'One more. Its eyes are closing.', key: '', answer: 'It is asleep.' }];
-/** What the scarecrow is told, and how he takes it. `key` is the order Sava gives. */
-export const DRILL: typeof ASKS = [
+/** What the scarecrow is told, and how he takes it. Lidka knows the order that the soldiers use. */
+export const DRILL: Ask[] = [
   { ask: 'He is watching your hands.', key: 'Ground arms!', answer: 'He puts the fork down. He looks at his hands.' },
   { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },
   { ask: 'He is ready for the last one.', key: 'Dismissed!', answer: 'He salutes. He waits.' }];
+export const ORDERS = ['Dismissed!', 'Forward, march!', 'Ground arms!', 'Stand easy!'];
 /** Lady Midday has been thirsty for forty years. */
-export const SIPS: typeof ASKS = [
+export const SIPS: Ask[] = [
   { ask: 'It is so hot. Is it still noon?', key: '', answer: 'Water. I had stopped asking.' },
   { ask: 'They told me the horses first.', key: '', answer: 'Who sent it? Was it the little one?' },
   { ask: 'I only sat down for a moment.', key: '', answer: 'Then I can stop now.' }];
