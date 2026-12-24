@@ -71,5 +71,5 @@ function winter(){L.setInk('#1b1a20');P.setShut('#5a5f6a');srand(9);SH='#9db4bf'
  D.push([470,g(900,470,1,poly([[-54,-20],[40,-34],[44,-18],[-50,-4]],'#8a6750',1.7,line([[-52,-12],[42,-26]],1.1))+ring(-26,-2,19,4.6)+ring(-26,-2,19,2,'none').replace(/stroke="[^"]+"/,'stroke="#8a6750"')+[0,45,90,135].map(a=>`<g transform="translate(-26 -2) rotate(${a})">${line([[-18,0],[18,0]],2,{taper:[0,0]})}</g>`).join('')+line([[42,-26],[80,-10],[110,2]],4,{taper:[0,.2],nib:.1})+shape([[-50,-19],[-20,-32],[20,-38],[38,-34],[0,-28]],'#fbf9f1',{w:1.2}))]);
  D.push(...tufts(20,[10,200,1190,530],(x,y)=>Math.abs(y-(458-x*.165))>50&&!(x>90&&x<300&&y<290),'#8d8478',.9));
  let sn='';for(let i=0;i<90;i++)sn+=dot(rr(0,1200),rr(0,300),rr(1.3,2.6),'#ffffff');return o+sorted(D)+sn}
-module.exports={autumn,marsh,winter,sorted,mounds,hill,patch,tufts,crow};
+module.exports={autumn,marsh,winter,sorted,mounds,hill,patch,tufts,crow,goose,hay,bridge,near,fringe};
 if(require.main===module){const fs=require('fs');require('./shot')(['autumn','marsh','winter'].filter(k=>!process.argv[2]||process.argv[2]==k).map(k=>{fs.writeFileSync(`out/${k}.html`,'<meta charset=utf8><body style="margin:0">'+L.svg(module.exports[k]()));return{html:`out/${k}.html`,w:1200,h:540,s:1.6,out:`out/${k}.png`}}))}
