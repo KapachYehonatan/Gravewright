@@ -1,0 +1,10 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs'; import http from 'http'; import fs from 'fs';
+const D=new URL('../game/dist',import.meta.url).pathname; const M={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',webp:'image/webp',woff2:'font/woff2'};
+http.createServer((q,r)=>{const p=D+(q.url==='/'?'/index.html':q.url.split('?')[0]); fs.readFile(p,(e,b)=>{r.writeHead(e?404:200,{'content-type':M[p.split('.').pop()]||'x/x'});r.end(b)})}).listen(+(process.env.PT||8123));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+export const pg=await b.newPage({viewport:{width:1000,height:462}}); pg.on('pageerror',e=>console.log('ERR',e.message)); pg.on('console',m=>m.type()==='error'&&console.log('CON',m.text()));
+await pg.goto(`http://localhost:${process.env.PT||8123}/`); await pg.waitForFunction(()=>!document.getElementById('go').hidden,null,{timeout:60000});
+await pg.evaluate(()=>{GW.manual=true});
+export const step=(s,dt=1/40)=>pg.evaluate(async([s,dt])=>{for(let t=0;t<s;t+=dt){GW.step(dt);await null;await Promise.resolve();if((t/dt|0)%4==0)await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)})}},[s,dt]);
+export const shot=async n=>{await pg.evaluate(()=>{GW.w.draw()}); const u=await pg.evaluate(()=>{GW.w.draw();return document.getElementById('cv').toDataURL('image/jpeg',.9)}); await pg.evaluate(async u=>{let i=document.getElementById('_s');if(!i){i=new Image();i.id='_s';i.style.cssText='position:absolute;inset:0;width:100%;height:100%';document.getElementById('cv').after(i)}i.src=u;await i.decode()},u); await pg.screenshot({path:'/tmp/s/'+n+'.jpg',type:'jpeg',quality:88}); await pg.evaluate(()=>document.getElementById('_s').remove())};
+export const end=async()=>{await b.close();process.exit(0)};

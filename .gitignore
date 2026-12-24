@@ -1,0 +1,6 @@
+node_modules/
+game/dist/
+android/build/
+art/out/
+__pycache__/
+*.keystore
