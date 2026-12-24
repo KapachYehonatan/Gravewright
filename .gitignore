@@ -4,3 +4,6 @@ android/build/
 art/out/
 __pycache__/
 *.keystore
+node_modules
+**/node_modules
+velmar/dist/
