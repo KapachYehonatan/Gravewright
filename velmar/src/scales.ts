@@ -2,7 +2,7 @@
 // If both cannot be true at once, the scales tip. Two presses for each try, so that nothing is spent by accident.
 import { S, buzz } from './sound'; import { CLUES, Clue } from './talk7';
 const $ = (i: string) => document.getElementById(i)!, pause = (n: number) => new Promise(r => setTimeout(r, n));
-export type Claim = { who: string; say: string; key: Clue; near?: [Clue, string][] };
+export type Claim = { who: string; say: string; key: Clue; why: string; near?: [Clue, string][] };
 /** For the test scripts. */
 export const seen = { open: false };
 const moons = (left: number, all: number) => Array.from({ length: all }, (_, i) => `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9.5" fill="${i < left ? '#f4ecc6' : 'none'}" stroke="${i < left ? '#1f1613' : '#8a86a8'}" stroke-width="2"${i < left ? '' : ' stroke-dasharray="3 3"'}/>${i < left ? '<circle cx="-3" cy="-2" r="2" fill="#d8cda0"/><circle cx="3" cy="3" r="1.4" fill="#d8cda0"/>' : ''}</svg>`).join('');
@@ -17,7 +17,7 @@ export function weigh(c: Claim, found: Clue[], left: number, all: number, slip: 
     const tray = $('weighe'); const fill = () => tray.replaceChildren(...found.map(id => { const b = document.createElement('button'); b.innerHTML = `<img src="a/m/e_${id}.svg" alt="" draggable="false">`; b.setAttribute('aria-label', CLUES[id].name); b.className = on === id ? 'cur' : ''; b.onclick = () => { if (busy) return; S.ui(); on = id; load = false; aim = -13; $('wg_ri').innerHTML = ''; put.disabled = false; say.innerHTML = ''; const t = document.createElement('b'); t.textContent = CLUES[id].name + '. '; say.append(t, CLUES[id].text); fill(); }; return b; })); fill();
     const end = (r: boolean) => { alive = false; seen.open = false; box.classList.remove('on'); put.onclick = $('weighx').onclick = null; ok(r); };
     put.onclick = async () => { if (busy || !on) return; busy = true; put.disabled = true; load = true; $('wg_ri').innerHTML = `<image href="a/m/e_${on}.svg" x="-34" y="26" width="68" height="68"/>`; v += 60; S.step();
-      const near = c.near?.find(q => q[0] === on); if (on === c.key) { aim = 15; await pause(520); S.bell(); buzz('right'); say.textContent = 'Both cannot be true. The words were too light.'; $('weighw').classList.add('gone'); await pause(1700); $('weighw').classList.remove('gone'); return end(true); }
+      const near = c.near?.find(q => q[0] === on); if (on === c.key) { aim = 15; await pause(520); S.bell(); buzz('right'); say.textContent = c.why; $('weighw').classList.add('gone'); /* long enough to read, or a tap */ await Promise.race([pause(1200 + c.why.length * 48), new Promise<void>(r => setTimeout(() => { box.onclick = () => r(); }, 700))]); box.onclick = null; $('weighw').classList.remove('gone'); return end(true); }
       aim = near ? -3 : -10; await pause(700); if (near) { S.glint(); say.textContent = near[1] + ' This try does not count.'; } else { const n = slip(); S.sting(); buzz('wrong'); $('weighm').innerHTML = moons(n, all); $('weighm').setAttribute('aria-label', `${n} of ${all} tries left before sunrise`); say.textContent = n ? 'Both of these can be true at the same time. It proves nothing, and the night is getting shorter.' : 'It proves nothing, and there is light in the window.'; if (!n) { await pause(2000); return end(false); } }
       busy = false; on = null; fill(); void load; };
     $('weighx').onclick = () => { if (!busy) { S.ui(); end(false); } }; box.classList.add('on');

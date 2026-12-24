@@ -10,7 +10,7 @@ export const LOST: Cut = { season: 'snow', year: 'the forty-first year', name: '
 const names = (f: Record<string, number>) => Object.keys(CUTS).filter(k => f['g_' + k]).length;
 /** The low gate, seen from the valley. True when Sava goes in. */
 export async function lychgate({ L, tell, ask }: Stage) {
-  const f = L.flags; if (!f.house) { await tell('', 'A low wall, and a gate with a roof. Somebody inside is sweeping. I have no business there yet.'); return false; }
+  const f = L.flags; if (!f.house) { await tell('', 'A low wall, and a gate with a roof. Somebody inside is sweeping. I have no letter for that place yet.'); return false; }
   if (!f.field0) await tell('', 'The gate has a roof, but it is so low that you have to bow to go in. It is not the season yet, and still it is snowing on the other side.');
   return (await ask('', 'The walled field.', ['Go in.', 'Not now.'])) === 0;
 }
@@ -59,7 +59,7 @@ export async function stana(s: Stage, c: Field, lead: (f: () => void) => Promise
     await tell('', 'You lead her by the sleeve. From the hut, it is thirty-one steps.'); await tell(N, 'This one? I always sweep this one last. The light is good here.'); await tell(S, 'Her name is on it. Vera.'); await tell('', 'She puts her whole hand over the word, and leaves it there until the snow on her glove has melted.'); await tell(N, 'I only told the mason. I thought that he had forgotten.');
     let told = false; if (f.g_b2 === 2) told = !(await ask('', 'Under the name there are two small antlers. Her hand is just above them, and she has not felt them.', ['Tell her what else is cut there.', 'Leave her with the name.'])); else await tell(S, 'It is cut very well.');
     if (told) { await tell(S, 'There is something under the name. Two small antlers.'); await tell('', 'The snow falls for a while.'); await tell(N, 'She had them. Like buds. I told nobody. The midwife said that she would only carry her to the window, for the light.'); await tell(N, 'She was not ill. I was ill. She was never ill.'); await tell(T, 'What will you do?'); await tell(N, 'First I will sit with her. Then I will learn to read, and then I will read all of them aloud, every day, at the gate of that house.', 'Stana knows the truth.'); f.vera = 1; }
-    else { await tell(N, 'Vera. Eleven days. That is longer than I remembered.'); await tell(N, 'All these years I told her that I was looking for somebody. She must have thought I was so stupid.'); await tell(T, f.g_b2 === 2 ? 'You saw what was under it.' : 'You read it kindly.'); await tell(S, f.g_b2 === 2 ? 'Yes.' : 'I read what was there.', 'Stana has found her daughter.'); f.vera = 2; }
+    else { await tell(N, 'Vera. Eleven days. That is longer than I remembered.'); await tell(N, 'All these years I told her that I was looking for somebody. She must have thought that I was such a fool.'); await tell(T, f.g_b2 === 2 ? 'You saw what was under it.' : 'You read it kindly.'); await tell(S, f.g_b2 === 2 ? 'Yes.' : 'I read what was there.', 'Stana has found her daughter.'); f.vera = 2; }
     L.motifs.add('bud'); return void await tell(N, 'Wait. This was for her. I made it before, when there was still something to sew for. It should be on somebody who walks about.', 'New motif for your cloak: The snowdrop. Quick abilities do more damage.');
   }
   await tell(N, f.vera === 1 ? 'V. That is the first one. It looks like two people leaning on each other.' : f.field ? 'I still sweep all of them. The others would be hurt if I stopped.' : 'Now yours. Go on. I will hold the paper, if there is wind.');

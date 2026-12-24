@@ -4,8 +4,8 @@ type Obj = { n: string; x: number; y: number; k: number; f: number; a?: number; 
 export type Spot = { id: string; x: number; y: number; r: number; verb: 'talk' | 'letter' | 'horns' | 'motif'; label: string; name?: string; text: string; done?: boolean };
 const TAU = Math.PI * 2, clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), $ = (i: string) => document.getElementById(i)!;
 const SPOTS: Spot[] = [
-  { id: 'vesna', x: 830, y: 1655, r: 82, verb: 'talk', label: 'Talk', name: 'Vesna', text: 'The white stag came down to the steps again. My mother told me never to follow it. She always knew where it went, though.' },
-  { id: 'radim', x: 1108, y: 1668, r: 82, verb: 'talk', label: 'Talk', name: 'Old Radim', text: 'Every autumn a rich man walks this valley and leaves a letter. One year he went up to the falls, and came back dry. They also say that a Rohati captain lies in the purple field. I never saw him myself.' },
+  { id: 'vesna', x: 830, y: 1655, r: 82, verb: 'talk', label: 'Talk', name: 'Vesna', text: 'The white stag was down by the steps again. Never follow it, my mother used to say. And then she would tell me exactly where it goes.' },
+  { id: 'radim', x: 1108, y: 1668, r: 82, verb: 'talk', label: 'Talk', name: 'Old Radim', text: 'Sit still by a river, and everything comes past. Every autumn a rich man comes past, with a letter. One year he went up to the falls, and came back dry. And a Rohati captain lies in the purple field. That one I only heard. I never saw him myself.' },
   { id: 'guard', x: 1158, y: 1564, r: 80, verb: 'talk', label: 'Talk', text: '' },
   { id: 'petr', x: 1080, y: 1588, r: 58, verb: 'talk', label: 'Talk', text: '' },
   { id: 'zorka', x: 572, y: 1590, r: 78, verb: 'talk', label: 'Talk', text: '' },
@@ -18,7 +18,7 @@ const SPOTS: Spot[] = [
   { id: 'agata', x: 590, y: 912, r: 74, verb: 'talk', label: 'Talk', text: '' },
   { id: 'noon', x: 310, y: 902, r: 92, verb: 'talk', label: 'Look', text: '' },
   { id: 'tur', x: 1960, y: 1768, r: 84, verb: 'talk', label: 'Talk', text: '' },
-  { id: 'miller', x: 1846, y: 1476, r: 82, verb: 'talk', label: 'Talk', name: 'The miller', text: 'They buried somebody out in the purple field with his horns still on. My father dug the hole. White gloves, he said, and a ring. He has been knocking since the new moon.' },
+  { id: 'miller', x: 1846, y: 1476, r: 82, verb: 'talk', label: 'Talk', name: 'The miller', text: 'Eh? Speak up! The knocking? Since the new moon. They buried a man out in the purple field, and he had horns. My father dug the hole. White gloves, he told me, and a ring on his finger. A heavy one!' },
   { id: 'l1', x: 1503, y: 1068, r: 68, verb: 'letter', label: 'Read', name: 'The fourth autumn', text: 'I came behind the water so that nobody would hear me say your name. I lit two candles. I do not know who keeps them burning.' },
   { id: 'crack', x: 1414, y: 1068, r: 46, verb: 'talk', label: 'Look', name: '', text: '' },
   { id: 'l2', x: 262, y: 684, r: 68, verb: 'letter', label: 'Read', name: 'The seventh autumn', text: 'They say the white stag keeps the horned children. I came to ask it for one of them back.' },
@@ -111,6 +111,8 @@ export class Valley {
     for (const s of SPOTS) if (s.verb === 'motif' && !this.motifs.has(s.id) && !this.flags['sold_' + s.id] && this.a(s.y) < 1.4) L.push([s.y - 8, () => { const x = this.sx(s.x), y = this.sy(s.y - 8), k = 2.1, f = Math.sin(this.t * 1.8) * .06; at(x, y - 20, f, () => { shape([[-19, -19, 1], [19, -19, 1], [20, 18, 1], [8, 21, 1], [-18, 19, 1]], '#f3e3b8', 2.2); c.fillStyle = MOTIFS[s.id].col; for (const [i, j] of cells(s.id)) c.fillRect(-13.6 + i * k, -12 + j * k, k - .35, k - .35); }); for (const q of [-1, 0, 1]) nib([[x + q * 13, y - 46], [x + q * 19, y - 55 - 2 * Math.sin(this.t * 4)]], 2.6, .1, .6, '#f8e8b4'); }]);
     L.sort((p, q) => p[0] - q[0]); for (const i of L) i[1](); for (const q of this.smokes) this.smoke(q.x, q.y); this.weather(W);
   }
+  /** Everybody in sight, for the names above their heads. */
+  heads() { return this.objs.filter(o => MAN.test(o.n) && this.a(o.y) < 1.45 && this.img[o.n]).map(o => ({ n: o.n, x: this.sx(o.x), y: this.sy(o.y) - this.img[o.n].ay * o.k * .7, d: Math.hypot(this.px - o.x, (this.py - o.y) * 1.25) })); }
   private lift(px = this.px, py = this.py) { for (const b of D.bridges) { const t = (px - b[0]) / b[2]; if (t > 0 && t < 1 && py > b[1] - 3 && py < b[1] + 34) return Math.sin(t * Math.PI) * 15 - b[3] * t; } return 0; }
   private shadow(x: number, y: number, w: number) { for (let i = 0; i < 4; i++) nib([[x - w * .55 + i * 3, y - 2 + i * 1.9], [x + w * .3, y - 3 + i * 1.9], [x + w * 1.5 - i * 4, y - 3.5 + i * 1.9]], 2, .15, .6, '#4a2a3c'); }
   private obj(o: Obj) {

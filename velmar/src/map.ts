@@ -54,7 +54,7 @@ export function chart(L: Valley, k: Known): Promise<string> {
   return new Promise(ok => {
     const shut = (id: string) => { S.ui(); box.classList.remove('on'); $('mapx').onclick = null; setTimeout(() => into.replaceChildren(), 220); ok(id); };
     const notes = scraps(k).map(({ id, at }) => { const b = document.createElement('button'), t = document.createElement('span'); t.textContent = at[0]; b.append(t); b.onclick = () => shut(id); put(b, at[1], at[2] + 100); return b; });
-    into.replaceChildren(cv, ...tags); box.classList.add('on'); S.open(); $('mapx').onclick = () => shut('');
+    into.replaceChildren(cv, ...tags); box.classList.add('on'); S.leaf(); $('mapx').onclick = () => shut('');
     // names and notes give way to one another, and stay on the paper
     const m = into.getBoundingClientRect(), /* Sava's own pin first */ taken: DOMRect[] = [new DOMRect(m.left + (L.px - 40) * s, m.top + (L.py - 124) * s, 80 * s, 130 * s)]; for (const e of [...tags].sort((a, b) => +notes.includes(a as HTMLButtonElement) - +notes.includes(b as HTMLButtonElement))) { const f = () => (e.firstElementChild ?? e).getBoundingClientRect(); let r = f(); const dx = Math.max(0, m.left + 8 - r.left) - Math.max(0, r.right - m.right + 8); if (dx) e.style.left = parseFloat(e.style.left) + dx + 'px'; const y0 = parseFloat(e.style.top); r = f(); /* the nearest free height, above or below */ for (let i = 0; i < 40; i++) { const d = Math.ceil(i / 2) * (i % 2 ? 6 : -6); if (r.top + d > m.top + 4 && r.bottom + d < m.bottom - 6 && !taken.some(q => r.left < q.right + 4 && r.right > q.left - 4 && r.top + d < q.bottom + 3 && r.bottom + d > q.top - 3)) { e.style.top = y0 + d + 'px'; break; } } taken.push(f()); }
     box.scrollTop = L.py * s - box.clientHeight / 2; });

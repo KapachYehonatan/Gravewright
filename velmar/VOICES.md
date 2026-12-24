@@ -1,0 +1,37 @@
+# How people speak in Velmar
+
+The world is about the year 1400. Nobody has a clock, a machine, an office or a newspaper. Everybody speaks plain English, without "thee" and "thou".
+
+## Rules for every line
+- People measure time by bells, candles, harvests, feasts and winters. They never say "minutes", "seconds", "October" or "the weekend".
+- People ride, walk, lead horses, or take a cart. Nobody drives.
+- Work, food, weather, faith and animals are what people compare things to.
+- A line must make sense to somebody who has only seen the game so far. If it is a joke or a hint, the plain meaning must still be there.
+- When somebody lies, the lie is a clear statement, and one thing in the scene shows that it cannot be true.
+- `node dev/words.mjs` looks for words that do not belong.
+
+## The people
+| Who | How they speak | What they want | Never |
+|---|---|---|---|
+| **Sava** | Short. Talks about roads, seals, boots, weight. Answers the question before the one that hurts. | To finish the errand, and not to be looked at. | Never explains a feeling. Never says "my mother". |
+| **Tur** | Courteous and slow, a guest in a foreign language. Counts things. "Where I come from..." Snow, hooves, trees. | To bring a dead kinsman home, and to be the man his daughter remembers. | Never mocks the dead. Never swears. Never says "you people". |
+| **Milena** | Direct, tired, practical. Says the name of the thing. | The child, alive. | Never begs. |
+| **Kazimir** | Well bred. Starts sentences and gives up on them. | To be braver than he is. | Never gives an order. |
+| **Baba Orsha** | Orders, few words. Calls every woman "girl". | To be gone before somebody counts. | Never comforts anybody. |
+| **Bozena** | Everything is food, ovens, crockery. Bossy, warm, hides fear under scolding. | To feed whoever is left. | Never says the dangerous word if there is another. |
+| **Steward Vuk** | A ledger. Polite, exact, says "one" and "the house". Entries, sums, debts. | Order, with nothing left over. | Never raises his voice. Never says "I feel". |
+| **Sergeant Goran** | A tired soldier. Orders, then grumbling. Swears by saints. | A quiet watch and a warm supper. | Never admits to being kind. |
+| **Petr** | Breathless, corrects himself. Farm boy. | His mother not to worry. | Never boasts. |
+| **The miller** | Loud, half deaf. Scales, stones, weights. Says "Eh?" | Not to know. | Never whispers. |
+| **Hana** | Quiet and exact. Numbers, stitches, names. | Every name saved. | Never raises her voice. |
+| **Ondra** | Horses first, people second. Bad liar. | Hana to look up. | Never says a hard word about an animal. |
+| **Stana** | Broom, frost, fingers. Speaks of the dead as neighbours. | To find one stone. | Never asks for pity. |
+| **Vesna** | "My mother said". Spoons, bread, the well. | To pass on what she was told not to say. | Never says where she heard it. |
+| **Old Radim** | A fisherman. Water, nets, patience, gossip. | An audience. | Never says "I do not know". |
+| **Zorka** | Quick, teasing, angry when frightened. | A house without secrets, starting tomorrow. | Never cries in front of people. |
+| **Danek** | Nervous. Says too much, then nothing. | To be forgiven. | Never tells a good lie. |
+| **The postmaster** | Careful, correct, like a letter read aloud. | To be somebody's family. | Never misspells. |
+| **Bohdan** | Geese. Slow, sees more than he says. | Company on Fridays. | Never hurries. |
+| **Lidka** | A child's logic, told as law. | For grown people to say it straight. | Never pretends. |
+| **Agata** | One day, forty years long. | To carry the water to the right person. | Never excuses herself. |
+| **The pedlar** | Patter, prices, a proverb for each thing sold. | The next sale. | Never gives a thing away without a reason. |

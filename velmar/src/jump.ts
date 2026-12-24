@@ -4,7 +4,7 @@ import type { Valley } from './valley'; import type { Foe } from './fight'; impo
 /** `at`: where Sava stands. `run`: what starts at once. `cards`: the tips that are shown again, because this part introduces them. */
 export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'night' | 'arrive' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
 export const JUMPS: Jump[] = [
-  { id: 'journal', group: 'Story', name: 'The journal and the map', note: 'Halfway through, with much still open', far: 3, at: [900, 1700], flags: { rasked: 1, rtold: 1, masked: 1, mail: 1, smet: 1, hall0: 1, list: 1, mill0: 1 }, cards: ['journal', 'map'], fresh: true },
+  { id: 'journal', group: 'Story', name: 'The journal and the map', note: 'Halfway through, with much still open', far: 3, at: [900, 1700], flags: { rasked: 1, rtold: 1, masked: 1, mail: 1, smet: 1, hall0: 1, list: 1, mill0: 1 }, cards: ['journal', 'map'] },
   { id: 'night', group: 'Story', name: 'The night of the feast', note: 'The very beginning, as Milena', far: 0, at: [716, 2030], run: 'night', cards: ['star', 'light', 'stir', 'walk', 'act', 'book'] },
   { id: 'arrival', group: 'Story', name: 'Into the valley', note: 'Sava\u2019s first steps', far: 0, at: [716, 2030], run: 'arrive', cards: ['walk', 'book', 'journal', 'map', 'cloak'] },
   { id: 'bridge', group: 'Story', name: 'The guarded bridge', note: 'Three ways across', far: 0, at: [1090, 1640] },
@@ -18,7 +18,7 @@ export const JUMPS: Jump[] = [
   { id: 'scarecrow', group: 'Side quests', name: 'The Extra Man', note: 'A scarecrow who wants to be a soldier', far: 2, at: [330, 1946], cards: ['echo', 'order'] },
   { id: 'noon', group: 'Side quests', name: 'Where It Is Always Noon', note: 'Lady Midday is thirsty', far: 2, at: [636, 904], cards: ['shadow', 'water'] },
   { id: 'falls', group: 'Side quests', name: 'The Hall under the Falls', note: 'Lanterns and broken pictures', far: 3, at: [1420, 1076], cards: ['shade', 'candles', 'gloom'] },
-  { id: 'mill', group: 'Side quests', name: 'The mystery at the mill', note: 'Three people, and all of them lie', far: 3, at: [1840, 1524], cards: ['weigh'] },
+  { id: 'mill', group: 'Side quests', name: 'The mystery at the mill', note: 'Three people, and all of them lie', far: 3, at: [1840, 1524], cards: ['weigh'], fresh: true },
   { id: 'fight-unburied', group: 'Battles', name: 'The Unburied', note: 'With every truth from the valley', far: 2, at: [2010, 1866], run: 'lord', cards: ['turns', 'strike', 'parry', 'stances', 'next', 'wary', 'answer', 'wise', 'repeat', 'hem', 'satchel'] },
   { id: 'fight-extra-man', group: 'Battles', name: 'The Extra Man', note: 'He copies your attacks', far: 2, at: [330, 1946], run: 'straw', flags: { smet: 1 }, cards: ['echo', 'order'] },
   { id: 'fight-midday', group: 'Battles', name: 'Lady Midday', note: 'Three bodies, one shadow', far: 2, at: [360, 950], run: 'noon', flags: { jug: 1 }, cards: ['shadow', 'water'] },
