@@ -35,3 +35,7 @@ The world is about the year 1400. Nobody has a clock, a machine, an office or a 
 | **Lidka** | A child's logic, told as law. | For grown people to say it straight. | Never pretends. |
 | **Agata** | One day, forty years long. | To carry the water to the right person. | Never excuses herself. |
 | **The pedlar** | Patter, prices, a proverb for each thing sold. | The next sale. | Never gives a thing away without a reason. |
+
+**Ignat** (lives in the rock): a deserter who has had nobody to talk to for eight winters. Dry jokes first, the terrible thing second. Talks about soup, a cat that is a hat, and graves in the same voice. Calls himself a coward before anybody else can. Never boasts, never curses the lord whose stone he carried.
+
+**The Collector**: polite, tired and careful, like a clerk who has to refuse you. Praises the letter and the courier while he is about to kill one of them. Asks people not to come closer and not to say their names. Never threatens, never raises his voice, never says "kill".

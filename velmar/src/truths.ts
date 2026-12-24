@@ -38,6 +38,6 @@ export const SIPS: Ask[] = [
   { ask: 'I only sat down for a moment.', key: '', answer: 'Then I can stop now.' }];
 /** What the Collector still holds between himself and them. Each is taken from him, one after the other. */
 export const HELD: Ask[] = [
-  { key: '', ask: 'Stay where you are. It is easier.', answer: 'His second string snaps' },
-  { key: '', ask: 'Do not tell me your name.', answer: 'His arrows fall into the snow' },
+  { key: '', ask: 'Stay where you are. It is easier.', answer: 'His bolts fall into the snow' },
+  { key: '', ask: 'Do not tell me your name.', answer: 'His bowstring snaps' },
   { key: '', ask: 'Please. Not so close.', answer: 'You pull back his hood' }];
