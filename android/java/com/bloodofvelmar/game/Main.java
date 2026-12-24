@@ -1,4 +1,4 @@
-package com.gravewright.game;
+package com.bloodofvelmar.game;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -14,14 +14,14 @@ import java.io.IOException;
 
 /** Full-screen landscape shell. The game files are packed in assets and served from a private in-app address; nothing goes online. */
 public class Main extends Activity {
-    private static final String HOST = "game.gravewright.invalid";
+    private static final String HOST = "game.bloodofvelmar.invalid";
     private WebView web;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
-        web.setBackgroundColor(0xff17100d);
+        web.setBackgroundColor(0xff1a0d12);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -37,7 +37,8 @@ public class Main extends Activity {
                 }
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
             }
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+            /* API 24; the packaged compile jar is API 23, so no @Override here */
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
         });
         setContentView(web);
         web.loadUrl("https://" + HOST + "/index.html");
@@ -47,6 +48,7 @@ public class Main extends Activity {
         if (p.endsWith(".js")) return "text/javascript";
         if (p.endsWith(".css")) return "text/css";
         if (p.endsWith(".json")) return "application/json";
+        if (p.endsWith(".svg")) return "image/svg+xml";
         if (p.endsWith(".webp")) return "image/webp";
         if (p.endsWith(".woff2")) return "font/woff2";
         return "application/octet-stream";
@@ -58,5 +60,9 @@ public class Main extends Activity {
     }
     @Override protected void onPause() { super.onPause(); web.onPause(); web.pauseTimers(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); web.resumeTimers(); }
-    @Override public void onBackPressed() { web.evaluateJavascript("document.getElementById('menuB').click()", null); }
+    /** Back closes the page that is open. With nothing open it puts the game away, without ending it. */
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("(function(){var p=[['teach','teachok'],['book','bshut'],['cloak','shut']];for(var i=0;i<p.length;i++)if(document.getElementById(p[i][0]).classList.contains('on')){document.getElementById(p[i][1]).click();return 1}return 0})()",
+            new android.webkit.ValueCallback<String>() { @Override public void onReceiveValue(String v) { if (!"1".equals(v)) moveTaskToBack(true); } });
+    }
 }
