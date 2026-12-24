@@ -1,0 +1,9 @@
+// Films one enemy blow and one feint frame by frame, and checks that the honest signs appear only for real blows.
+import {pg,step,shot,end} from './harness.mjs'; await pg.click('#spar'); await step(.3); await pg.keyboard.down('ArrowRight'); for(let i=0;i<60&&await pg.evaluate(()=>GW.state==='walk');i++)await step(.1); await pg.keyboard.up('ArrowRight');
+await pg.evaluate(()=>{window.want=1;window.bad=0;window.leads=[];window.bot=()=>{const B=GW.B,m=document.getElementById('menu'),t=document.getElementById('talk');if(t.classList.contains('on'))t.click();if(B.phase==='menu'&&m.classList.contains('on')&&!window.hold)m.querySelector('.abl').click()}; GW.B.next=function(p){return p[window.want]}});
+const until=async(f,m=20)=>{for(let i=0;i<m*20;i++){if(await pg.evaluate(f))return true;await pg.evaluate(()=>bot());await step(.05,.025)}return false};
+await pg.evaluate(()=>{hold=true}); await until(()=>GW.B.phase==='menu'&&document.getElementById('menu').classList.contains('on')); await step(.6); await pg.waitForTimeout(300); await shot('t0menu');
+await pg.evaluate(()=>{hold=false;want=0}); await until(()=>GW.B.phase==='defend'&&GW.B.incoming-GW.w.time<.36&&GW.B.incoming>GW.w.time);
+for(let i=0;i<6;i++){await shot('t1_'+i);console.log('blow',await pg.evaluate(()=>JSON.stringify([+(GW.B.incoming-GW.w.time).toFixed(2),+GW.w.lean.toFixed(2),!!GW.B.us.find(u=>u.side==='foe').a.trail])));await step(.06,.02)}
+await step(.1); await until(()=>GW.B.phase==='none'||GW.B.phase==='menu'); await pg.evaluate(()=>{want=3}); await until(()=>GW.B.phase==='defend'&&GW.B.incoming>GW.w.time);
+let lies=0,n=0; for(;await pg.evaluate(()=>GW.B.incoming-GW.w.time>.34);n++){ if(await pg.evaluate(()=>GW.w.lean>.3||!!GW.B.us.find(u=>u.side==='foe').a.trail))lies++; if(n===9)await shot('t2feint'); await step(.05,.025)} console.log('feint steps',n,'false signs',lies); await end();

@@ -1,14 +1,14 @@
 // Shared world state: clock, camera, actors, layers, particles, lights and the frame draw.
 import { GL, Tex } from './gl';
 export type Frame = [number, number, number, number, number, number]; // x y w h, offset from anchor
-export type Sheet = { img: HTMLImageElement; tex: Tex; ppm: number; anims: Record<string, Frame[]> };
+export type Sheet = { img: HTMLImageElement; tex: Tex; ppm: number; anims: Record<string, Frame[]>; tips?: Record<string, number[][]> };
 type Tile = { tex: Tex; src: number[]; wx: number; wy: number };
 type Layer = { w: number; h: number; tiles: Tile[]; mask: Tex };
 export const PPM = 120, WORLD = 6480;
 export const pathH = (x: number) => .10 * Math.sin(x * .35) + .55 * Math.exp(-(((x - 22) / 2.6) ** 2)) + .35 * Math.exp(-(((x - 33.5) / 5) ** 2));
 export const groundY = (px: number) => 824 - 118 * pathH(px / PPM);
 export class Actor {
-  anim = 'idle'; t = 0; dur = 1; loop = true; u: number | null = null; ox = 0; oy = 0; flash = 0; dissolve = 0; alpha = 1; depth = 0; flip = false; scale = 1; tint = [1, 1, 1];
+  anim = 'idle'; t = 0; dur = 1; loop = true; u: number | null = null; ox = 0; oy = 0; flash = 0; dissolve = 0; alpha = 1; depth = 0; flip = false; scale = 1; tint = [1, 1, 1]; trail: { a: string; from: number; to: number; k: number; col: number[] } | null = null;
   constructor(public kind: string, public x: number) {}
   play(a: string, dur: number, loop = false) { this.anim = a; this.t = 0; this.dur = dur; this.loop = loop; this.u = null; }
   set(a: string, u: number) { this.anim = a; this.u = u; }
@@ -21,14 +21,14 @@ const WARM = [1, .5, .16], COLD = [.25, .6, 1];
 export class World {
   gl: GL; sheets: Record<string, Sheet> = {}; layers: Record<string, Layer> = {}; art: Record<string, Tex> = {};
   time = 0; slow = 1; stop = 0; actors: Actor[] = []; parts: P[] = [];
-  cam = { x: 0, z: 1.05, fy: 790 }; to = { x: 0, z: 1.05, fy: 790, k: 3 }; shake = 0; cold = 0; dark = 0; still = false; W = 1920; sleepers: { t: number; f: () => void }[] = []; tweens: { t: number; d: number; f: (u: number) => void; r: () => void }[] = []; leafAcc = 0;
+  cam = { x: 0, z: 1.05, fy: 790 }; to = { x: 0, z: 1.05, fy: 790, k: 3 }; shake = 0; /** How far the camera leans into a real blow, 0 to 1. */ lean = 0; leanX = 0; private kick = [0, 1]; cold = 0; dark = 0; still = false; W = 1920; sleepers: { t: number; f: () => void }[] = []; tweens: { t: number; d: number; f: (u: number) => void; r: () => void }[] = []; leafAcc = 0;
   constructor(cv: HTMLCanvasElement) { this.gl = new GL(cv); }
   async load(progress: (f: number) => void) {
     const meta = await (await fetch('a/meta.json')).json(); let n = 0; const files: string[] = [...meta.files]; const im: Record<string, HTMLImageElement> = {};
     await Promise.all(files.map(async f => { const i = new Image(); i.src = 'a/' + f; await i.decode(); im[f] = i; progress(++n / files.length); }));
     const cache: Record<string, Tex> = {}; const T = (f: string) => cache[f] ??= this.gl.tex(im[f]);
     for (const k in meta.layers) { const L = meta.layers[k]; this.layers[k] = { w: L.w, h: L.h, mask: L.mask ? T(L.mask) : this.gl.tex(blank()), tiles: L.tiles.map((t: any) => ({ tex: T(t.f), src: t.src, wx: t.wx, wy: t.wy })) }; }
-    for (const k in meta.sheets) this.sheets[k] = { img: im[meta.sheets[k].f], tex: T(meta.sheets[k].f), ppm: meta.sheets[k].ppm, anims: meta.sheets[k].anims };
+    for (const k in meta.sheets) this.sheets[k] = { img: im[meta.sheets[k].f], tex: T(meta.sheets[k].f), ppm: meta.sheets[k].ppm, anims: meta.sheets[k].anims, tips: meta.sheets[k].tips };
     for (const k in meta.art) this.art[k] = T(meta.art[k]);
     light(2.6, 1.35, 1.6, 330, WARM, .1); light(5.3, 1.35, 1.6, 330, WARM, .1); light(8.55, 2.2, -.3, 260, WARM, .2); light(14.9, 1.9, .2, 300, WARM, .35); light(14.9, .6, 0, 170, WARM, .35); light(48.5, 1.1, 1.4, 520, COLD, .12); light(48.8, 2.6, 2.7, 620, [.1, .25, .5], .1);
   }
@@ -41,7 +41,7 @@ export class World {
   update(raw: number) {
     if (this.stop > 0) { this.stop -= raw; this.camera(raw); return; }
     const dt = raw * this.slow; this.time += dt; this.gl.time = this.time;
-    for (const a of this.actors) { a.t += dt; a.flash = Math.max(0, a.flash - dt * 5); }
+    for (const a of this.actors) { a.t += dt; a.flash = Math.max(0, a.flash - dt * 5); if (a.trail && (a.trail.k -= dt * 5) <= 0) a.trail = null; }
     for (const t of [...this.tweens]) { const u = Math.min(1, (this.time - t.t) / t.d); t.f(u); if (u >= 1) { this.tweens.splice(this.tweens.indexOf(t), 1); t.r(); } }
     for (const s of [...this.sleepers]) if (this.time >= s.t) { this.sleepers.splice(this.sleepers.indexOf(s), 1); s.f(); }
     for (const p of this.parts) { p.life -= dt; const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy = p.vy * d + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; if (p.kind === 'leaf') p.x += Math.sin(this.time * 2.2 + p.max * 9) * 38 * dt; }
@@ -50,7 +50,7 @@ export class World {
     if (Math.random() < dt * 7) { const x = this.cam.x + Math.random() * this.W; this.parts.push({ x, y: 560 + Math.random() * 380, vx: (Math.random() - .5) * 24, vy: -8 - Math.random() * 14, g: 0, drag: 0, life: 5, max: 5, size: 5 + Math.random() * 5, col: x > 5300 ? [.4, .8, 1, 0] : [1, .75, .35, 0], rot: 0, vr: 0, kind: 'dot' }); }
     this.camera(raw);
   }
-  private camera(dt: number) { const c = this.cam, t = this.to, k = 1 - Math.exp(-dt * t.k); c.x += (t.x - c.x) * k; c.z += (t.z - c.z) * k; c.fy += (t.fy - c.fy) * k; this.shake *= Math.exp(-dt * 9); const m = this.W / 2 - this.W / 2 / c.z; c.x = Math.max(-m, Math.min(WORLD - this.W + m, c.x)); }
+  private camera(dt: number) { const c = this.cam, t = this.to, k = 1 - Math.exp(-dt * t.k); c.x -= this.kick[0]; c.z /= this.kick[1]; c.x += (t.x - c.x) * k; c.z += (t.z - c.z) * k; c.fy += (t.fy - c.fy) * k; this.shake *= Math.exp(-dt * 9); const m = this.W / 2 - this.W / 2 / c.z; c.x = Math.max(-m, Math.min(WORLD - this.W + m, c.x)); this.lean *= Math.exp(-dt * 5); this.kick = [this.leanX * this.lean, 1 + .075 * this.lean]; c.x += this.kick[0]; c.z *= this.kick[1]; }
   burst(x: number, y: number, n: number, col: number[], sp = 420, kind: P['kind'] = 'streak', g = 500) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = sp * (.3 + Math.random()); this.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * .2, g, drag: 2.4, life: .25 + Math.random() * .5, max: .7, size: kind === 'dot' ? 10 + Math.random() * 18 : 4 + Math.random() * 4, col, rot: 0, vr: 0, kind }); } }
   private layer(k: string, p: number, amp: number, dy = 0, tint = [1, 1, 1, 1]) {
     const L = this.layers[k], c = this.cam, z = 1 + (c.z - 1) * (.35 + .65 * p), sh = this.shk; const over = (L.w - this.W) / (WORLD - this.W), q = p === 1 ? 1 : Math.min(p, over);
@@ -76,9 +76,14 @@ export class World {
   private actor(a: Actor, sx: number, sy: number) {
     if (a.alpha <= 0 || a.dissolve >= 1) return; const S = this.sheets[a.kind], f = this.frame(a), s = PPM / S.ppm * this.cam.z * a.scale * 1.1, [x, y] = this.toScreen(a.x + a.ox, a.y), k = a.alpha * (1 - this.dark * .25), w = f[2] * s * (a.flip ? -1 : 1);
     this.gl.sprite(S.tex, x + f[4] * s * (a.flip ? -1 : 1) + sx, y + f[5] * s + sy, w, f[3] * s, [a.tint[0] * k, a.tint[1] * k, a.tint[2] * k, a.alpha], f as unknown as number[], 0, [a.flash, a.dissolve, a.x * .01, 0]);
+    const tr = a.trail, tips = tr && S.tips?.[tr.a]; if (tr && tips) { // the path the striking edge has just travelled
+      const at = (u: number) => { const q = Math.max(0, Math.min(tips.length - 1, u * tips.length - .5)), i = Math.floor(q), j = Math.min(tips.length - 1, i + 1), f = q - i; return tips[i].map((v, n) => (v + (tips[j][n] - v) * f) * this.sheetK(a) * s + (n % 2 ? y + sy : x + sx)); }, N = 18; let p = at(tr.from);
+      for (let i = 1; i <= N; i++) { const q = at(tr.from + (tr.to - tr.from) * i / N), e = (i / N) ** 1.8 * Math.min(1, tr.k) * .55, m = (r: number[]) => [r[0] + (r[2] - r[0]) * .72, r[1] + (r[3] - r[1]) * .72], C = tr.col.map(v => v * e), D = C.map(v => v * .38), A = m(p), B = m(q); this.gl.poly([p[0], p[1], A[0], A[1], B[0], B[1], q[0], q[1]], [...D, 0]); this.gl.poly([A[0], A[1], p[2], p[3], q[2], q[3], B[0], B[1]], [...C, 0]); p = q; } }
     if (a.kind === 'hero') { const R = 190 * this.cam.z, n = .17 + .025 * Math.sin(this.time * 8); this.gl.sprite(this.gl.dot, x - R - 10, y - 95 * this.cam.z - R, R * 2, R * 2, [n, n * .5, n * .17, 0]); }
     if (a.kind === 'candle') { const R = 170 * this.cam.z, n = .17 + .03 * Math.sin(this.time * 7 + 2); this.gl.sprite(this.gl.dot, x - R, y - 215 * this.cam.z - R, R * 2, R * 2, [n, n * .55, n * .2, 0]); }
   }
+  /** Blade paths are stored at render size; the boss atlas is packed smaller. */
+  private sheetK(a: Actor) { return a.kind === 'warden' ? .8 : 1; }
   private smoke() { const L = this.layers.mid, c = this.cam, z = 1 + (c.z - 1) * .64, q = Math.min(.45, (L.w - this.W) / (WORLD - this.W)); for (const [ax, ay] of this.chimneys) for (let i = 0; i < 9; i++) { const u = (this.time * .07 + i / 9) % 1, x = (ax + u * 60 + Math.sin(u * 7 + ax) * 9 * u - c.x * q - this.W / 2) * z + this.W / 2, y = (ay - u * 130 - c.fy) * z + c.fy, s = 7 + u * 26, a = .16 * (1 - u) * Math.min(1, u * 6); this.gl.sprite(this.gl.dot, x - s, y - s, s * 2, s * 2, [a * .95, a * .8, a * .75, a]); }
     const [mx, my] = this.mill; for (let i = 0; i < 4; i++) { const a = this.time * .35 + i * 1.5708, x = (mx - c.x * q - this.W / 2) * z + this.W / 2, y = (my - c.fy) * z + c.fy, dx = Math.cos(a), dy = Math.sin(a), l = this.sail * z, w = l * .17; this.gl.poly([x, y, x + dx * l, y + dy * l, x + dx * l - dy * w, y + dy * l + dx * w, x + dx * l * .16 - dy * w, y + dy * l * .16 + dx * w], [.40, .27, .2, .92]); } }
   chimneys: [number, number][] = []; mill = [0, 0]; sail = 100;

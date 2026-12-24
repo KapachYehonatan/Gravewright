@@ -37,7 +37,9 @@ function tick() {
 }
 export const S = {
   step: () => A && puff(A.currentTime, 700, 260, .09, .22), ui: () => A && lute(74, A.currentTime, .2), open: () => { if (A) { lute(62, A.currentTime, .3); lute(69, A.currentTime + .09, .3); } },
-  whoosh: () => A && puff(A.currentTime, 500, 2600, .2, .8), windup: () => A && puff(A.currentTime, 180, 420, .4, .5), hit: () => { if (A) { drum(A.currentTime, 62, .95, sfx); puff(A.currentTime, 1800, 300, .16, 1.2); } },
+  whoosh: () => A && puff(A.currentTime, 500, 2600, .2, .8), /** A blow on its way: the air rises until the moment it lands. */
+  incoming: (d: number) => { if (!A) return; const t = A.currentTime, s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = noiseB; f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(3000, t + d); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(1.3, t + d * .95); g.gain.exponentialRampToValueAtTime(.001, t + d + .06); s.connect(f).connect(g).connect(sfx); s.start(t, Math.random() * 2, d + .1); },
+  windup: () => A && puff(A.currentTime, 180, 420, .4, .5), hit: () => { if (A) { drum(A.currentTime, 62, .95, sfx); puff(A.currentTime, 1800, 300, .16, 1.2); } },
   slash: () => { if (A) { puff(A.currentTime, 3200, 700, .15, 1.3); drum(A.currentTime, 85, .55, sfx); } }, parry: () => { if (A) { const t = A.currentTime; metal(t, 880, .34, 1.1); puff(t, 5200, 2600, .06, 1.2); drum(t, 95, .5, sfx); } },
   dodge: () => A && puff(A.currentTime, 1500, 380, .22, .8), glint: () => A && metal(A.currentTime, 2350, .045, .28), fire: () => { if (A) { puff(A.currentTime, 320, 1400, .5, 1.4, .7); drum(A.currentTime + .05, 48, .55, sfx); } },
   heal: () => { if (A) [62, 69, 74, 78].forEach((m, i) => lute(m, A!.currentTime + i * .08, .3)); }, bell: () => A && metal(A.currentTime, 196, .3, 4.5), perfect: () => { if (A) { lute(81, A.currentTime, .4); lute(86, A.currentTime + .05, .4); } }, sting: () => { if (A) { bow(38, A.currentTime, 2.2, .2, 900); bow(39, A.currentTime, 2.2, .12, 900); drum(A.currentTime, 44, .9, sfx); } },

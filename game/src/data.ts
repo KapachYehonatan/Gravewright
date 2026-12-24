@@ -21,29 +21,32 @@ export const HEROES: Record<HeroId, { name: string; hp: number; skills: Skill[] 
     { id: 'nine', name: 'Nine candles', cost: 5, power: 38, hits: 3, kind: 'cast', beats: [[.75, .30], [.34, .22], [.80, .42]], text: 'Three waves of fire, three timings.' } ] },
 };
 // A swing, in seconds: wind-up, hold at the top, then the strike itself. A feint starts to fall, stops, and winds up again.
+// Fair-play rule: a strike is never shorter than FAIR, so its start can always be seen and answered.
 export type Swing = { a: 'atkA' | 'atkB'; w: number; h: number; s: number; dmg: number; feint?: number };
+export const FAIR = .27;
 export const swingTime = (q: Swing) => q.w + (q.feint ? q.feint + .22 : 0) + q.h + q.s;
 export type Move = { name: string; swings: Swing[]; all?: boolean };
 export type FoeId = 'mourner' | 'warden';
 export const FOES: Record<FoeId, { name: string; hp: number; moves: Move[]; rage?: Move[] }> = {
   mourner: { name: 'Mourner', hp: 175, moves: [
-    { name: 'Reach, and reach again', swings: [{ a: 'atkA', w: .7, h: .08, s: .16, dmg: 17 }, { a: 'atkA', w: .3, h: .0, s: .13, dmg: 17 }] },
-    { name: 'Slow grief', swings: [{ a: 'atkA', w: .95, h: .75, s: .11, dmg: 27 }] },
-    { name: 'The hand that stops', swings: [{ a: 'atkA', w: .55, h: .3, s: .14, feint: .24, dmg: 24 }] },
-    { name: 'Snatch', swings: [{ a: 'atkA', w: .34, h: 0, s: .12, dmg: 15 }] } ] },
+    { name: 'One hand', swings: [{ a: 'atkA', w: .75, h: .12, s: .36, dmg: 18 }] },
+    { name: 'Reach, and reach again', swings: [{ a: 'atkA', w: .7, h: .08, s: .34, dmg: 17 }, { a: 'atkA', w: .34, h: .0, s: .28, dmg: 17 }] },
+    { name: 'Slow grief', swings: [{ a: 'atkA', w: .95, h: .75, s: .30, dmg: 27 }] },
+    { name: 'The hand that stops', swings: [{ a: 'atkA', w: .55, h: .3, s: .32, feint: .24, dmg: 24 }] },
+    { name: 'Snatch', swings: [{ a: 'atkA', w: .42, h: 0, s: .27, dmg: 15 }] } ] },
   warden: { name: 'The Antlered Warden', hp: 760, moves: [
-    { name: 'Lid-breaker', swings: [{ a: 'atkA', w: .85, h: .5, s: .13, dmg: 34 }] },
-    { name: 'Two for the road', swings: [{ a: 'atkB', w: .6, h: .02, s: .17, dmg: 20 }, { a: 'atkA', w: .42, h: .28, s: .13, dmg: 24 }] },
-    { name: 'Harrow', all: true, swings: [{ a: 'atkB', w: 1.0, h: .12, s: .30, dmg: 24 }] },
-    { name: 'Half a blow', swings: [{ a: 'atkA', w: .6, h: .42, s: .12, feint: .26, dmg: 30 }] } ],
+    { name: 'Lid-breaker', swings: [{ a: 'atkA', w: .85, h: .5, s: .34, dmg: 34 }] },
+    { name: 'Two for the road', swings: [{ a: 'atkB', w: .6, h: .02, s: .36, dmg: 20 }, { a: 'atkA', w: .42, h: .28, s: .30, dmg: 24 }] },
+    { name: 'Harrow', all: true, swings: [{ a: 'atkB', w: 1.0, h: .12, s: .52, dmg: 24 }] },
+    { name: 'Half a blow', swings: [{ a: 'atkA', w: .6, h: .42, s: .30, feint: .26, dmg: 30 }] } ],
     rage: [
-    { name: 'Three nails', swings: [{ a: 'atkB', w: .42, h: 0, s: .13, dmg: 18 }, { a: 'atkB', w: .30, h: 0, s: .13, dmg: 18 }, { a: 'atkA', w: .5, h: .62, s: .11, dmg: 34 }] },
-    { name: 'The long breath', swings: [{ a: 'atkA', w: .6, h: 1.25, s: .10, dmg: 42 }] },
-    { name: 'Harrow the field', all: true, swings: [{ a: 'atkB', w: .5, h: .05, s: .28, dmg: 20 }, { a: 'atkB', w: .4, h: .36, s: .14, dmg: 24 }] },
-    { name: 'Two lies and a blow', swings: [{ a: 'atkB', w: .4, h: .05, s: .14, feint: .2, dmg: 22 }, { a: 'atkA', w: .45, h: .18, s: .12, feint: .3, dmg: 34 }] } ] },
+    { name: 'Three nails', swings: [{ a: 'atkB', w: .42, h: 0, s: .28, dmg: 18 }, { a: 'atkB', w: .32, h: 0, s: .28, dmg: 18 }, { a: 'atkA', w: .5, h: .62, s: .27, dmg: 34 }] },
+    { name: 'The long breath', swings: [{ a: 'atkA', w: .6, h: 1.25, s: .27, dmg: 42 }] },
+    { name: 'Harrow the field', all: true, swings: [{ a: 'atkB', w: .5, h: .05, s: .48, dmg: 20 }, { a: 'atkB', w: .4, h: .36, s: .29, dmg: 24 }] },
+    { name: 'Two lies and a blow', swings: [{ a: 'atkB', w: .4, h: .05, s: .30, feint: .2, dmg: 22 }, { a: 'atkA', w: .45, h: .18, s: .28, feint: .3, dmg: 34 }] } ] },
 };
 // Fraction of each attack animation: end of wind-up, moment of contact.
-export const CONTACT: Record<string, [number, number]> = { 'mourner:atkA': [.42, .58], 'warden:atkA': [.6, .71], 'warden:atkB': [.45, .61] };
+export const CONTACT: Record<string, [number, number]> = { 'mourner:atkA': [8.5 / 25, 18.5 / 25], 'warden:atkA': [9.5 / 26, 19.5 / 26], 'warden:atkB': [9.5 / 26, 19.5 / 26] };
 const G = 'Gravewright', T = 'Tamsin Wick', D = 'Voice behind the shutter';
 export const TALK: Record<string, Line[]> = {
   intro: [{ text: 'Amberweald, the ninth day of falling leaves.' }, { text: 'There is work here for someone who buries things twice.' }],
@@ -63,4 +66,4 @@ export const TALK: Record<string, Line[]> = {
   open: [{ text: 'You leave the slab where it fell and hold the lantern over the dark. There are stairs. They go down a long way.' }, { who: T, text: 'We are not being paid for this.' }, { who: G, text: 'No.' }, { text: 'Below, the singing stops, as if someone has turned to listen.' }],
 };
 // The player's melee animation: end of wind-up, moment of contact.
-export const STRIKE: [number, number] = [.36, .62];
+export const STRIKE: [number, number] = [7.5 / 23, 16.5 / 23];
