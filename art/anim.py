@@ -19,7 +19,16 @@ CB=dict(hand=(.32,-.2,1.05),wa=1.45,off=(.26,.18,1.2),sway=.12)
 C0=dict(hand=(.30,-.2,1.05),wa=1.45)
 WB=dict(hand=(.34,-.12,.92),wa=.75,fr=(.34,0),fl=(-.32,0),pz=-.08,lean=.1,sway=.16)
 MB_=dict(hand=(.40,-.2,1.12),wa=-.35,off=(.36,.25,1.0),float=.22,sway=.2,bil=.1)
+IB=dict(hand=(.36,-.24,1.0),wa=.75,fr=(.2,0),fl=(-.2,0),lean=.1)
+I0=dict(hand=(.10,-.27,.80),wa=-1.25,lean=.05)
+N0=dict(hand=(.22,-.16,.96),wa=1.2,off=(.24,.10,.98),lean=.03,sway=.1)
 A=dict(
+ ilse=dict(idle=idle(IB),stand=idle(I0,8,.012),walk=walk(I0,12,.2),
+  atk=seq([(0,D(IB)),(.35,D(IB,hand=(-.05,-.3,1.5),wa=2.3,lean=-.12,ph=1)),(.6,D(IB,hand=(.55,-.18,1.1),wa=-.1,lean=.32,px=.18,ph=3)),(.75,D(IB,hand=(.5,-.15,.95),wa=-.5,lean=.3,px=.18,ph=3.6)),(1,D(IB,ph=6.28))],10),
+  parry=seq([(0,D(IB)),(.35,D(IB,hand=(.44,-.2,1.28),wa=1.9,lean=-.05,ph=.7)),(.6,D(IB,hand=(.5,-.2,1.32),wa=2.05,lean=.05,px=.04,glow=3,ph=1.5)),(1,D(IB,ph=2))],7),
+  hit=seq([(0,D(IB)),(.35,D(IB,px=-.16,lean=-.25,head=-.1,hand=(.25,-.25,.9),wa=.4,ph=1)),(1,D(IB,ph=2))],6),
+  dodge=seq([(0,D(IB)),(.4,D(IB,px=-.5,lean=-.16,ph=2)),(.65,D(IB,px=-.5,lean=-.02,ph=3)),(1,D(IB,ph=4))],7)),
+ corvin=dict(stand=idle(N0,8,.012)), old=dict(stand=idle(H0,8,.012)),
  hero=dict(
   idle=idle(HB), stand=idle(H0,8,.012), walk=walk(H0),
   atk=seq([(0,D(HB)),(.35,D(HB,hand=(-.08,-.2,1.42),wa=2.5,lean=-.12,px=-.08,sway=.1,ph=1)),(.5,D(HB,hand=(.2,-.2,1.62),wa=1.5,lean=.15,px=.12,fr=(.55,.05),sway=.3,bil=.2,ph=2)),(.62,D(HB,hand=(.58,-.15,.95),wa=-.35,lean=.42,px=.25,fr=(.72,0),pz=-.2,sway=.5,bil=.45,ph=3)),(.75,D(HB,hand=(.5,-.15,.85),wa=-.6,lean=.42,px=.25,fr=(.72,0),pz=-.2,sway=.4,bil=.2,ph=3.6)),(1,D(HB,ph=tau))],10),
@@ -43,8 +52,8 @@ A=dict(
   hit=seq([(0,D(MB_)),(.35,D(MB_,px=-.18,lean=-.3,head=-.3,glow=.4,ph=1)),(1,D(MB_,ph=2))],6)))
 if __name__=='__main__':
     kind=sys.argv[1]; spp=int(sys.argv[2]) if len(sys.argv)>2 else 14; only=sys.argv[3:] 
-    big=kind=='warden'; M=setup(704 if big else 512,4.7 if big else 3.2,1.75 if big else 1.32)
-    yaw=math.pi-YAW if kind in('warden','mourner') else YAW; os.makedirs('out/fr',exist_ok=True)
+    big=kind=='warden'; M=setup(704 if big else 512,4.7 if big else 3.2,1.75 if big else 1.32,kind in('ilse','corvin','old'))
+    yaw=math.pi-YAW if kind in('warden','mourner','corvin','old') else YAW; os.makedirs('out/fr',exist_ok=True)
     for a,fs in A[kind].items():
         for i,p in enumerate(fs):
             fn='out/fr/%s_%s_%02d.exr'%(kind,a,i)

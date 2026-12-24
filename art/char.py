@@ -61,7 +61,17 @@ def build(kind,p,M,yaw,loc=(0,0,0)):
     v,f=loft(rows); C.add(v,f,shade(v,K['tunic'],g,dirt=.35))
     if K.get('trim'): v,f=loft([r*1.0+V(0,0,-.0) for r in [rows[-1]*V(1.01,1.02,1),rows[-1]*V(1.01,1.02,1)+V(0,0,.05)]]); C.add(v,f,K['trim'])
     v,f=loft([ell(pel+up*.14,.142*bw,.175*bw),ell(pel+up*.07,.15*bw,.182*bw)]); L.add(v,f,(.08,.04,.02)); E.add(*box(pel+up*.105+fw*.15*bw,(.03,.08,.08)),(.5,.38,.16))
+    if K.get('apron'):
+        n=12; an=np.linspace(-.85,.85,n); A=[]
+        for r in rows[4:]: 
+            c=r.mean(0); rx=(r[:,0].max()-r[:,0].min())/2+.012; ry=(r[:,1].max()-r[:,1].min())/2+.012; A.append(np.c_[c[0]+np.cos(an)*rx,c[1]+np.sin(an)*ry,np.full(n,c[2])])
+        v,f=strip(A[:-1]); C.add(v,f,shade(v,(.60,.56,.49),g,dirt=.2))
     # weapon + arms
+    if K.get('baby') and not p.get('nobaby'):
+        bc=chest+fw*.2+up*.03+Y*.05; R3=rotm('y',-.5)@rotm('z',.9); v,f=blob(bc,(.17,.085,.085),R3); C.add(v,f,shade(v,(.66,.58,.44),g)); v,f=blob(bc+R3@V(.135,0,.02),(.045,.045,.045)); X.add(v,f,(.62,.44,.32))
+        for sy in(-1,1): v,f=blob(bc+R3@V(.175,sy*.016,.03),(.006,.007,.006),n=6); G.add(v,f,V(1,.7,.15)*.5)
+        for sy in(-1,1): v,f=tube([bc+R3@V(.14,sy*.022,.055),bc+R3@V(.145,sy*.034,.085)],[.011,.004],5); X.add(v,f,(.36,.26,.17))
+        p=dict(p,off=tuple(bc+Y*-.0+V(.05,.02,-.07)-V(p['px'],0,p['pz']+p['float'])))
     hd=V(*p['hand'])+V(p['px'],0,p['pz']+p['float']); wd=V(math.cos(p['wa'])*math.cos(p['wy']),math.sin(p['wy']),math.sin(p['wa'])*math.cos(p['wy']))
     offp=hd-wd*K.get('grip',.5) if p['off'] is None else V(*p['off'])+V(p['px'],0,p['pz']+p['float'])
     for sd,t in((-1,hd),(1,offp)):
@@ -114,7 +124,11 @@ def w_staff(h,d,E,L,G,X,K,p):
     E.add(*tube([c-d*math.cos(a)*.17+n*math.sin(a)*.17 for a in t],.014,7),(.6,.42,.16)); G.add(*blob(c,(.06,.06,.075)),V(1,.52,.14)*p['glow'])
 def w_claw(h,d,E,L,G,X,K,p):
     for k in(-1,0,1): n=side(d); E.add(*tube([h+n*.03*k,h+d*.15+n*.07*k,h+d*.34+n*.05*k],[.016,.012,.002],6),(.12,.1,.1))
-WEAP=dict(spade=w_spade,great=w_great,staff=w_staff,claw=w_claw)
+def w_none(h,d,E,L,G,X,K,p): pass
+def w_iron(h,d,E,L,G,X,K,p):
+    E.add(*tube([h-d*.12,h+d*.7],[.016,.012],7),(.16,.14,.14)); E.add(*blob(h-d*.14,(.028,.028,.028)),(.5,.36,.15)); n=side(d); E.add(*tube([h+d*.56,h+d*.62-n*.07,h+d*.54-n*.11],[.012,.01,.004],6),(.16,.14,.14))
+    G.add(*tube([h+d*.6,h+d*.72],[.013,.006],6),V(1,.3,.06)*p['glow']*.6)
+WEAP=dict(none=w_none,iron=w_iron,spade=w_spade,great=w_great,staff=w_staff,claw=w_claw)
 # ---- heads (H maps local head space, +x forward) ----
 def h_hood(H,C,L,E,G,X,K,g,p):
     v,f=blob(V(.0,0,0),(.1,.085,.125)); L.add(H(v),f,(.02,.015,.015))
@@ -140,15 +154,30 @@ def h_candle(H,C,L,E,G,X,K,g,p):
 def h_shroud(H,C,L,E,G,X,K,g,p):
     v,f=loft([ell(V(.02,0,.22),.02,.02),ell(V(0,0,.17),.09,.08),ell(V(0,0,.04),.13,.11,fold=.03),ell(V(.02,0,-.12),.12,.11,fold=.06),ell(V(.05,0,-.42),.15,.16,fold=.12,ph=p['ph']),ell(V(.02,0,-.7),.2,.22,fold=.16,ph=p['ph'])]); v=H(v); C.add(v,f,shade(v,K['hood'],g))
     for sy in(-1,1): v,f=blob(V(.108,sy*.04,.03),(.024,.02,.03),n=10); G.add(H(v),f,V(.35,.8,.9)*p['glow'])
-HEAD=dict(hood=h_hood,helm=h_helm,candle=h_candle,shroud=h_shroud)
+def face(H,X,skin):
+    v,f=blob(V(.0,0,-.01),(.088,.074,.112)); X.add(H(v),f,skin); v,f=blob(V(.083,0,-.02),(.018,.013,.022),n=8); X.add(H(v),f,skin); v,f=tube([V(-.02,0,-.1),V(-.03,0,-.2)],.045,8); X.add(H(v),f,skin)
+    for sy in(-1,1): v,f=blob(V(.077,sy*.03,.012),(.01,.013,.008),n=8); X.add(H(v),f,(.03,.02,.02))
+def h_maid(H,C,L,E,G,X,K,g,p):
+    face(H,X,(.62,.42,.31)); v,f=blob(V(-.022,0,.03),(.097,.086,.108)); L.add(H(v),f,(.10,.045,.02))   # auburn hair
+    v,f=loft([ell(V(.045,0,.07),.075,.098),ell(V(.0,0,.112),.1,.1,fold=.03),ell(V(-.06,0,.10),.075,.08,fold=.05),ell(V(-.12,0,.05),.02,.02)]); C.add(H(v),f,(.62,.58,.52))
+    n=22; an=np.linspace(math.radians(62),math.radians(298),n); rows=[np.c_[np.cos(an)*rx+cx,np.sin(an)*ry,np.full(n,z)+.02*np.cos(an)] for rx,ry,cx,z in((.03,.03,-.05,.165),(.105,.105,-.02,.13),(.125,.122,-.02,.04),(.12,.12,-.03,-.09),(.15,.16,-.03,-.2),(.2,.24,-.02,-.29))]
+    v,f=strip(rows); v=H(v); C.add(v,f,shade(v,K['hood'],g))
+def h_lord(H,C,L,E,G,X,K,g,p):
+    face(H,X,(.60,.41,.31)); v,f=blob(V(-.025,0,.035),(.1,.088,.108)); L.add(H(v),f,(.05,.03,.02)); v,f=tube([V(-.09,0,.0),V(-.13,0,-.08),V(-.12,0,-.2)],[.05,.045,.012],8); L.add(H(v),f,(.05,.03,.02)); v,f=blob(V(.06,0,-.085),(.035,.045,.03)); L.add(H(v),f,(.05,.03,.02))
+HEAD=dict(maid=h_maid,lord=h_lord,hood=h_hood,helm=h_helm,candle=h_candle,shroud=h_shroud)
 STY=dict(
+ ilse=dict(head='maid',weapon='iron',robe=1,grip=.0,leg=(0,0,0),boot=(0,0,0),tunic=(.085,.10,.15),arm=(.085,.10,.15),glove=(.60,.40,.30),mantle=(.20,.17,.15),hood=(.20,.17,.15),hem=.05,flare=.17,s=.95,bw=.88,apron=1,baby=1,light=lambda p,pel,h,d,hc:(hc+V(.6,-.7,-.1),(1,.72,.45),5)),
+ corvin=dict(head='lord',weapon='none',leg=(.05,.045,.05),boot=(.05,.035,.03),tunic=(.045,.10,.075),arm=(.045,.10,.075),glove=(.05,.035,.03),mantle=(.16,.12,.09),cape=(.035,.07,.06),hem=.5,capehem=.1,trim=(.6,.42,.14),bw=1.02,light=lambda p,pel,h,d,hc:(hc+V(.6,-.7,-.1),(1,.72,.45),5)),
+ old=dict(head='hood',weapon='spade',grip=.5,leg=(.07,.06,.05),boot=(.06,.04,.03),tunic=(.13,.11,.09),arm=(.15,.13,.10),mantle=(.13,.12,.11),hood=(.13,.12,.11),mask=(.45,.42,.38),cape=(.11,.10,.09),hem=.45,lantern=1,s=.97,light=lambda p,pel,h,d,hc:(pel+V(.1,-.4,-.15),(1,.5,.18),9*p['glow'])),
  hero=dict(head='hood',weapon='spade',grip=.5,leg=(.07,.055,.045),boot=(.09,.05,.03),tunic=(.16,.10,.06),arm=(.20,.13,.08),mantle=(.25,.045,.03),hood=(.25,.045,.03),cape=(.21,.035,.028),hem=.55,lantern=1,trim=(.45,.3,.1),light=lambda p,pel,h,d,hc:(pel+V(.1,-.4,-.15),(1,.5,.18),9*p['glow'])),
  candle=dict(head='candle',weapon='staff',robe=1,grip=.45,leg=(0,0,0),boot=(0,0,0),tunic=(.42,.36,.27),arm=(.36,.30,.23),mantle=(.10,.12,.17),hood=(.50,.44,.35),cape=(.09,.11,.16),hem=.02,flare=.2,sleeve=.05,s=.95,bw=.9,trim=(.6,.42,.14),light=lambda p,pel,h,d,hc:(h+d*.86+V(.05,-.2,0),(1,.55,.2),14*p['glow'])),
  warden=dict(head='helm',weapon='great',plate=1,pauld=1,grip=.25,leg=(.05,.045,.05),boot=(.2,.16,.14),tunic=(.09,.11,.12),arm=(.2,.16,.14),metal=(.24,.19,.165),cape=(.07,.09,.10),hem=.42,rag=1.2,capehem=.3,bw=1.3,s=1.28,light=lambda p,pel,h,d,hc:(hc+V(.3,-.15,-.05),(.25,.6,1),16*p['glow'])),
  mourner=dict(head='shroud',weapon='claw',robe=1,leg=(0,0,0),boot=(0,0,0),tunic=(.30,.32,.33),arm=(.27,.29,.30),hood=(.42,.43,.42),glove=(.12,.10,.10),cape=(.24,.26,.28),hem=.12,capehem=.0,flare=.1,sleeve=.09,rag=1.2,bw=.85,s=1.08,light=lambda p,pel,h,d,hc:(hc+V(.3,-.2,.02),(.35,.8,.9),12*p['glow'])))
 YAW=math.radians(-32)
-def setup(px=512,m=3.2,cz=1.25):
-    s=reset(); M=Mats(); world((.42,.45,.72),.75); sun(58,24,(1,.68,.40),6.5); sun(-60,38,(.95,.80,.70),1.5,12); ortho(0,cz,m,px,px,8,30); return M
+def setup(px=512,m=3.2,cz=1.25,night=False):
+    s=reset(); M=Mats()
+    if night: world((.24,.32,.58),.95); sun(62,34,(.62,.78,1),4.2); sun(-120,24,(1,.62,.34),1.5,14); ortho(0,cz,m,px,px,8,30); return M
+    world((.42,.45,.72),.75); sun(58,24,(1,.68,.40),6.5); sun(-60,38,(.95,.80,.70),1.5,12); ortho(0,cz,m,px,px,8,30); return M
 def shoot(objs,path,spp=20):
     render(path,spp,100,bounces=3)
     for o in objs: bpy.data.objects.remove(o)
