@@ -51,6 +51,14 @@ export const drowned = (f: Record<string, number>): Truth[] => [
   ...(f.v_stefan ? [{ id: 'rang', note: 'Simas heard the ferry\u2019s bell from the wall. It rang very fast, and then it stopped. The captain told him that he had been asleep.' }] : []),
   ...(f.bell0 || f.v_picket ? [{ id: 'cut', note: 'The ferry\u2019s bell hangs in the soldiers\u2019 stable. Its rope has been cut.' }] : []),
   ...(f.v_oskar ? [{ id: 'sold', note: 'Kestas says that Keltas stole the grain. He has it from the captain.' }] : [])];
+/** The Tally knows every child by its year, and nobody by name. */
+export const YEARS: Ask[] = [
+  { ask: 'Year one. Who?', key: 'zenbar', answer: 'Zenbar. So that is what they called him.', say: 'Zenbar. He holds the keys to this house.', half: ['A child of the Odolars.', 'That is written on the box. Who?'], wrong: ['Two hundred and forty-nine.', 'Year one. Nothing else.'] },
+  { ask: 'Year twenty. Who?', key: 'aritz', answer: 'Aritz. He cried until it was light.', say: 'Aritz. He writes a letter every autumn.', half: ['Somebody\u2019s father.', 'Somebody\u2019s. Yes. That is not a name.'], wrong: ['It was a fever.', 'Blessed at home.'] },
+  { ask: 'Year forty-one. Who?', key: 'izen', answer: 'Izen. You are here. Then nobody is missing.', say: 'Izen. That is me.', half: ['A courier.', 'Couriers are not kept here. Who?'], wrong: ['Year forty-one.', 'Nobody.'] }];
+/** What the boxes under the chapel have told Izen. */
+export const boxes = (f: Record<string, number>): Truth[] => [
+  ...(f.b23_y1 ? [{ id: 'zenbar', note: 'The box from the first year belongs to Steward Zenbar.' }] : []), ...(f.b23_y20 ? [{ id: 'aritz', note: 'Your father Aritz lies in the box from year twenty. That is, his cap does.' }] : []), ...(f.b23_y41 ? [{ id: 'izen', note: 'The box from year forty-one is your own.' }] : [])];
 export const DRILL: Ask[] = [
   { ask: 'He is watching your hands.', key: 'Ground arms!', answer: 'He puts the fork down. He looks at his hands.' },
   { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },
