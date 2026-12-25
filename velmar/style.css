@@ -233,3 +233,7 @@
 @media (max-height:325px){#desk .dpaper h3{display:none}}
 /* the smallest phones: the button to skip stays beside the picture, and the longest call of an enemy fits */
 @media (max-width:640px){#talef{height:min(60vh,33vw)}#ask{font-size:13px;left:calc(var(--l) + min(300px,38vw) - 6px)}}
+/* motifs stay in one line when a name needs two */
+#patches{align-items:flex-start}#patches button{align-self:flex-start;min-width:0}@media (max-width:640px){#patches span{font-size:11.5px}}
+/* title on the smallest phones: the buttons stand in two columns under the name */
+@media (max-height:325px){#title{flex-flow:row wrap;align-content:center;align-items:center;justify-content:flex-start}#title h1{width:100%;font-size:32px}#title .rib{margin-right:calc(100% - 260px)}#title .ln{min-width:0}}
