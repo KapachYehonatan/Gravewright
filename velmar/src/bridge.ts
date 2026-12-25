@@ -38,7 +38,7 @@ export class Bridge extends Night {
   gone(n: string) { this.objs = this.objs.filter(o => o.n !== n); this.looks = this.looks.filter(s => s.id !== n); }
   put(x: number, y: number, f: number) { this.px = x; this.py = y; this.cx = x; this.walker.flip = f; this.walker.back = false; this.near = null; this.prints = []; }
   update(dt: number) {
-    let any = false; for (const k of ['t', 'h'] as const) { const d = this.aim[k] - this.push[k]; if (Math.abs(d) > .2) { this.push[k] += Math.sign(d) * Math.min(Math.abs(d), 44 * dt); any = true; } } if (any) this.stand();
+    let any = false; for (const k of ['t', 'h'] as const) { const d = this.aim[k] - this.push[k]; if (Math.abs(d) > .2) { const s = Math.sign(d) * Math.min(Math.abs(d), 44 * dt); this.push[k] += s; any = true; /* Izen is carried along when a crowd moves around her */ const x = this.px + (k === 't' ? s : -s); if (!this.dusk && (k === 't' ? this.px < 640 : this.px > 1330) && x > 80 && x < land.W - 80) this.px = x; } } if (any) this.stand();
     for (const w of this.walks) { const o = this.who(w.n); if (!o) continue; const d = Math.hypot(w.x - o.x, w.y - o.y); if (d < 2) { w.n = ''; continue; } o.x += (w.x - o.x) / d * Math.min(d, 90 * dt); o.y += (w.y - o.y) / d * Math.min(d, 90 * dt); any = true; } this.walks = this.walks.filter(w => w.n); if (any) this.objs.sort((a, b) => a.y - b.y);
     super.update(dt); this.cy = 296;
   }
