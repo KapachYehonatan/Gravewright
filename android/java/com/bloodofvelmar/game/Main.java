@@ -20,6 +20,8 @@ public class Main extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        /* a screen that can show 120 pictures a second is asked for an even 60: steadier, and the phone stays cool */
+        WindowManager.LayoutParams look = getWindow().getAttributes(); look.preferredRefreshRate = 60f; getWindow().setAttributes(look);
         web = new WebView(this);
         web.setBackgroundColor(0xff1a0d12);
         WebSettings s = web.getSettings();

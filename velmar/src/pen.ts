@@ -26,16 +26,37 @@ export const dot = (x: number, y: number, r: number, col: string) => { c.fillSty
 export const at = (x: number, y: number, r: number, f: () => void, sx = 1, sy = sx) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(sx, sy); f(); c.restore(); };
 /** Two bones from a to b. `bend` picks the side the joint folds to. */
 export function ik(a: Pt, b: Pt, l1: number, l2: number, bend: number): Pt { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(l1 + l2 - .5, Math.max(Math.abs(l1 - l2) + 1, Math.hypot(dx, dy))), k = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))), t = Math.atan2(dy, dx) + bend * k; return [a[0] + Math.cos(t) * l1, a[1] + Math.sin(t) * l1]; }
+/** Pixels per unit of the picture. The view sets it whenever its size changes. */
+let grain = 2, sheet: HTMLCanvasElement | null = null, ink: C2, sx = 0, sy = 0, row = 0; const places = new Map<string, [number, number, number, number]>(), SHEET = 1024;
+export const setGrain = (u: number) => { if (u !== grain) { grain = u; sheet = null; } };
+/** A small mark that is drawn once and then printed again and again: a shadow, a leaf, a drop. A phone prints hundreds of pictures more easily than it works out twenty shapes. The box is [left, top, width, height] around the origin. */
+export function stamp(key: string, box: readonly [number, number, number, number], paint: () => void) {
+  if (!sheet) { sheet = document.createElement('canvas'); sheet.width = sheet.height = SHEET; ink = sheet.getContext('2d')!; places.clear(); sx = sy = row = 0; }
+  let p = places.get(key); if (!p) {
+    const w = Math.ceil(box[2] * grain), h = Math.ceil(box[3] * grain); if (sx + w + 2 > SHEET) { sx = 0; sy += row + 2; row = 0; } if (sy + h > SHEET) { ink.setTransform(1, 0, 0, 1, 0, 0); ink.clearRect(0, 0, SHEET, SHEET); places.clear(); sx = sy = row = 0; }
+    places.set(key, p = [sx, sy, w, h]); sx += w + 2; row = Math.max(row, h); const was = c; use(ink); ink.save(); ink.setTransform(1, 0, 0, 1, 0, 0); ink.beginPath(); ink.rect(p[0], p[1], w, h); ink.clip(); ink.setTransform(grain, 0, 0, grain, p[0] - box[0] * grain, p[1] - box[1] * grain); paint(); ink.restore(); use(was); }
+  c.drawImage(sheet, p[0], p[1], p[2], p[3], box[0], box[1], p[2] / grain, p[3] / grain);
+}
+/** A figure that moves: it is drawn anew only a few times a second, like hand animation, and printed in between. */
+export class Cel {
+  private q: HTMLCanvasElement | null = null; private g!: C2; private last = 0; private key = '';
+  show(to: C2, box: readonly [number, number, number, number], t: number, fps: number, key: string, paint: (c: C2) => void) {
+    const w = Math.ceil(box[2] * grain), h = Math.ceil(box[3] * grain); let old = key !== this.key || t < this.last || t - this.last >= 1 / fps - .001;
+    if (!this.q) { this.q = document.createElement('canvas'); this.g = this.q.getContext('2d')!; } if (this.q.width !== w || this.q.height !== h) { this.q.width = w; this.q.height = h; old = true; }
+    if (old) { this.last = t; this.key = key; const was = c, g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.setTransform(grain, 0, 0, grain, -box[0] * grain, -box[1] * grain); use(g); paint(g); use(was); }
+    to.drawImage(this.q, box[0], box[1], w / grain, h / grain);
+  }
+}
 const panes: HTMLCanvasElement[] = [];
-/** Something tall stands in front of Izen. It stays whole and solid. Where it hides Izen, only the outline of the figure is drawn on it, like a chalk line. `k` runs from 0, hidden, to 1. */
+/** Something tall stands in front of Izen. It stays whole and solid. `paint` draws everything that hides Izen, however many things there are. Where they do, only the outline of the figure is drawn on it, like a chalk line. `k` runs from 0, hidden, to 1. */
 export function outline(c: CanvasRenderingContext2D, U: number, x: number, y: number, k: number, paint: (c: CanvasRenderingContext2D) => void, man: (c: CanvasRenderingContext2D) => void) {
-  paint(c); if (k < .03) return; const m = 96, s = Math.ceil(m * 2 * U);
+  if (k < .03) return; const m = 96, s = Math.ceil(m * 2 * U);
   const sheet = (n: number) => { const q = panes[n] ??= document.createElement('canvas'); if (q.width < s || q.height < s) q.width = q.height = s; const g = q.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, q.width, q.height); g.setTransform(U, 0, 0, U, (m - x) * U, (m - y) * U); return g; };
   const flat = (g: CanvasRenderingContext2D, how: GlobalCompositeOperation, col: string) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = how; g.fillStyle = col; g.fillRect(0, 0, s, s); };
   const body = sheet(0); man(body); flat(body, 'source-in', INK);
   const thing = sheet(1); paint(thing);
   // an ink line outside a pale one, so that it can be seen on dark leaves and on snow
-  const line = sheet(2), round = (r: number) => { for (let i = 0; i < 12; i++) line.drawImage(panes[0], 0, 0, s, s, Math.cos(i * .5236) * r * U, Math.sin(i * .5236) * r * U, s, s); }; line.setTransform(1, 0, 0, 1, 0, 0);
+  const line = sheet(2), round = (r: number) => { for (let i = 0; i < 8; i++) line.drawImage(panes[0], 0, 0, s, s, Math.cos(i * .7854) * r * U, Math.sin(i * .7854) * r * U, s, s); }; line.setTransform(1, 0, 0, 1, 0, 0);
   round(2.6); flat(line, 'source-in', '#fbf0d3'); line.globalCompositeOperation = 'destination-over'; round(4.2);
   line.globalCompositeOperation = 'destination-out'; line.drawImage(panes[0], 0, 0); line.globalCompositeOperation = 'source-over'; line.globalAlpha = .62; line.drawImage(panes[0], 0, 0); line.globalAlpha = 1;
   line.globalCompositeOperation = 'destination-in'; line.drawImage(panes[1], 0, 0);

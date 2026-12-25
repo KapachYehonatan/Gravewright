@@ -1,5 +1,5 @@
 // Camera, painted layers, actors and effects. World units: 540 tall, ground line at y = GY.
-import { C2, Pt, use, shape, nib, smooth, lozenge, at, INK, lerp } from './pen'; import { Rig, Pose, Key, Img, track, mix } from './rig'; import { art } from './assets';
+import { setGrain, stamp, C2, Pt, use, shape, nib, smooth, lozenge, at, INK, lerp } from './pen'; import { Rig, Pose, Key, Img, track, mix } from './rig'; import { art } from './assets';
 export const GY = 442, SX = 800; const eo = (t: number) => 1 - (1 - t) ** 3;
 type Move = { a: string; u0: number | null; u1: number; t: number; d: number; p: number };
 export class Actor {
@@ -20,7 +20,7 @@ export class Actor {
     if (this.loopd) { const u = .5 - .5 * Math.cos(m.t / this.loopd * 6.283); p = track(K, u); } else p = track(K, m.u0 === null ? m.u1 : lerp(m.u0, m.u1, q ** m.p)); const b = Math.min(1, this.bt / this.bd); if (b < 1) p = mix(this.from, p, Math.sin(b * 1.5708)); this.pose = p;
     if (this.trail > 0) { this.trail -= dt; const [i, o] = this.rig.tip(p); this.hist.push([[i[0] + this.wx, i[1] + this.wy], [o[0] + this.wx, o[1] + this.wy]]); if (this.hist.length > 10) this.hist.shift(); } else this.hist.splice(0, 3);
     // Drawn on twos when calm, on ones when it matters, like hand animation.
-    this.acc += dt; const st = this.loopd ? (m.a === 'run' ? 1 / 30 : 1 / 16) : m.t < m.d + .1 ? 1 / 60 : 1 / 16; if (this.acc < st) return; const el = Math.min(.08, this.acc); this.acc = 0;
+    this.acc += dt; const st = this.loopd ? (m.a === 'run' ? 1 / 30 : 1 / 16) : m.t < m.d + .1 ? 1 / 60 : 1 / 16; if (this.acc < st) return; const el = Math.min(.08, this.acc); /* the fighters do not all fall due in the same picture */ this.acc = this.acc > 5 ? Math.random() * .05 : 0;
     const an = this.rig.anchor(p); this.rig.chains.forEach((c, i) => c.step(an[i][0] , an[i][1], el, gust)); this.redraw();
   }
   redraw() { const c = this.cv.getContext('2d')!, b = this.rig.box; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.cv.width, this.cv.height); c.setTransform(this.px, 0, 0, this.px, -b[0] * this.px, -b[1] * this.px); this.rig.draw(c, this.pose, this.t); }
@@ -38,12 +38,12 @@ export class View {
   cam = { x: 600, y: 270, z: 1, r: 0 }; to = { x: 600, y: 270, z: 1, r: 0, k: 3 }; /** For scenes that are not battles: every step, behind the actors, and in front of everything. */ each: (() => void) | null = null; behind: (() => void) | null = null; over: (() => void) | null = null; sleepers: { t: number; f: () => void }[] = []; tweens: { t: number; d: number; f: (u: number) => void; r: () => void }[] = []; private tmp = document.createElement('canvas');
   constructor(public cv: HTMLCanvasElement) { this.c = cv.getContext('2d', { alpha: false })!; this.size(); }
   /** The most lines the picture is drawn with. A computer window can be much larger than a phone. */
-  most = matchMedia('(pointer: coarse)').matches ? 1080 : 1440; cap = this.most;
+  most = matchMedia('(pointer: coarse)').matches ? 900 : 1440; cap = this.most;
   /** Pixels per unit for the drawings themselves: as sharp as this screen could ever need, so that a larger window or full screen never stretches them. */
   get A() { return Math.max(this.U, Math.min(this.most, Math.min(screen.width, screen.height) * Math.min(3, devicePixelRatio || 1)) / 540); }
   /** The same for wide floors, which cost the most memory. */
   get G() { return Math.min(this.A, this.most > 1080 ? 2.67 : 2); }
-  size() { const b = this.cv.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), h = Math.min(this.cap, b.height * d); this.dpr = h / b.height; this.cv.height = Math.round(h); this.cv.width = Math.round(b.width * this.dpr); this.U = this.cv.height / 540; this.W = this.cv.width / this.U; }
+  size() { const b = this.cv.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), h = Math.min(this.cap, b.height * d); this.dpr = h / b.height; this.cv.height = Math.round(h); this.cv.width = Math.round(b.width * this.dpr); this.U = this.cv.height / 540; setGrain(this.U); this.W = this.cv.width / this.U; }
   async load(p: Pal) { const k = this.A; const [sky, cloud, hills, ground, front] = await Promise.all([art('sky_' + p, 1800, 540, k * 1.02), art('cloud_' + p, 450, 100, k * 1.1), art('hills_' + p, 1800, 270, k * 1.15), art('ground_' + p, 1800, 440, k * 1.25), art('front_' + p, 2160, 310, k * .9)]); this.layers[p] = { sky, cloud, hills, ground, front }; if (p === 'moon' || p === 'snow') this.layers[p]!.oak = await art('oak_' + p, 560, 410, k * 1.25); }
   /** Keep only the skies of the fight that is about to start. A phone has little memory. */
   only(...p: Pal[]) { for (const k of Object.keys(this.layers) as Pal[]) if (!p.includes(k)) delete this.layers[k]; }

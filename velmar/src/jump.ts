@@ -1,5 +1,6 @@
 // For playtests only: start from any quest, fight or part of the story. Built when TEST is true (see build.mjs), and absent from the final game.
 // Every jump plays on a save of its own, so the real one is never touched.
+import { showing, toggleSpeed } from './speed';
 import type { Valley } from './valley'; import type { Foe } from './fight'; import { TRUTHS } from './truths'; import { fresh } from './kit';
 /** `at`: where Izen stands. `run`: what starts at once. `cards`: the tips that are shown again, because this part introduces them. */
 export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'thaw' | 'yard' | 'attic' | 'vault' | 'supper' | 'night' | 'pass' | 'village' | 'front' | 'lhotka' | 'roll' | 'marsh' | 'gift' | 'arrive' | 'job' | 'beasts' | 'crag' | 'city' | 'hill' | 'bridge' | 'seam' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
@@ -76,4 +77,5 @@ export const choose = (last: string) => new Promise<Jump | 'last' | null>(ok => 
   const e = $('jump'), done = (x: Jump | 'last' | null) => { e.classList.remove('on'); ok(x); }, box = $('jumps'), was = JUMPS.find(j => j.id === last); box.replaceChildren();
   const add = (name: string, note: string, f: () => void, cls = '') => { const b = document.createElement('button'), s = document.createElement('small'); b.textContent = name; s.textContent = note; b.append(s); b.className = cls; b.onclick = f; return b; }; if (was) { const d = document.createElement('div'); d.append(add('Carry on', `Where you stopped after \u201c${was.name}\u201d`, () => done('last'))); box.append(d); }
   const fresh = JUMPS.filter(j => j.fresh); for (const [g, all] of [['New in this version', fresh], ...(['Story', 'Side quests', 'Battles'] as const).map(g => [g, JUMPS.filter(j => j.group === g)] as const)] as [string, Jump[]][]) { if (!all.length) continue; const h = document.createElement('h3'), d = document.createElement('div'); h.textContent = g; d.append(...all.map(j => add(j.name, j.note, () => done(j), g[0] === 'N' ? 'new' : ''))); box.append(h, d); }
+  { const h = document.createElement('h3'), d = document.createElement('div'), say = () => showing() ? 'On. Press to hide it' : 'Off. Press to show it', b = add('Speed display', say(), () => { toggleSpeed(); b.lastElementChild!.textContent = say(); }); h.textContent = 'For testing'; d.append(b); box.append(h, d); }
   $('jumpx').onclick = () => done(null); box.scrollTop = 0; e.classList.add('on'); });
