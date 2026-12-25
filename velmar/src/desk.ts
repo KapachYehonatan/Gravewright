@@ -40,6 +40,12 @@ export const desk = (f: F) => new Promise<{ who: Who28; n: number }[]>(ok => {
   };
   list(); box.className = 'on';
 });
+/** One face, large, with a few lines beside it. */
+export const picture = async (id: string, name: string, lines: string[]) => {
+  const box = $('desk'), pic = el('div', 'dbig'), right = el('div', 'dtale'); pic.append(face(id)); right.append(el('h3', '', name)); box.className = 'on far'; box.replaceChildren(pic, right); S.leaf();
+  for (const t of lines) { right.append(el('p', '', t)); await new Promise<void>(r => { const born = performance.now(); box.onclick = () => { if (performance.now() - born > 260) r(); }; }); }
+  box.onclick = null; box.className = '';
+};
 /** Each letter arrives somewhere. Resolves when the last one has been read. */
 export const arrivals = async (sent: { who: Who28; n: number }[], f: F) => {
   const box = $('desk'); box.className = 'on far'; for (const { who, n } of sent) {
