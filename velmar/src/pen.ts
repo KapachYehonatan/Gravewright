@@ -37,7 +37,7 @@ export function outline(c: CanvasRenderingContext2D, U: number, x: number, y: nu
   // an ink line outside a pale one, so that it can be seen on dark leaves and on snow
   const line = sheet(2), round = (r: number) => { for (let i = 0; i < 12; i++) line.drawImage(panes[0], 0, 0, s, s, Math.cos(i * .5236) * r * U, Math.sin(i * .5236) * r * U, s, s); }; line.setTransform(1, 0, 0, 1, 0, 0);
   round(2.6); flat(line, 'source-in', '#fbf0d3'); line.globalCompositeOperation = 'destination-over'; round(4.2);
-  line.globalCompositeOperation = 'destination-out'; line.drawImage(panes[0], 0, 0); line.globalCompositeOperation = 'source-over'; line.globalAlpha = .3; line.drawImage(panes[0], 0, 0); line.globalAlpha = 1;
+  line.globalCompositeOperation = 'destination-out'; line.drawImage(panes[0], 0, 0); line.globalCompositeOperation = 'source-over'; line.globalAlpha = .62; line.drawImage(panes[0], 0, 0); line.globalAlpha = 1;
   line.globalCompositeOperation = 'destination-in'; line.drawImage(panes[1], 0, 0);
   c.save(); c.globalAlpha *= Math.min(1, k); c.drawImage(panes[2], 0, 0, s, s, x - m, y - m, s / U, s / U); c.restore();
 }
