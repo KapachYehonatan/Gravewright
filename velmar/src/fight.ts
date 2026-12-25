@@ -426,7 +426,7 @@ export class Fight {
   /** Both fists in the ground, and the earth runs at them. It takes exactly as long as a blow would. */
   /** Drawn all through the battle. A great blow shows as a few sparks already while the player chooses. */
   private omen() {
-    const v = this.v, F = this.us[2]; if (!F || F.hp <= 0) return; const f = this.teller ?? this.foe, P = (x: number, y: number): Pt => [f.wx + x, GY + f.dy + y], tip = () => { const q = f.rig.tip(f.pose)[1]; return P(q[0], q[1]); };
+    const v = this.v, F = this.us[2]; if (!F || F.hp <= 0) return; const f = this.teller ?? this.foe, P = (x: number, y: number): Pt => [f.wx + x, GY + f.dy + y], tip = () => { const q = f.rig.tip(f.pose)[1]; const w = P(q[0], q[1]); return [w[0], Math.max(GY - 340, w[1])] as Pt; /* the giant's hand goes above the picture */ };
     if (this.phase === 'menu' && this.plan?.mv.great) { const g = this.foe; return gather([g.wx - 20, GY + g.dy - (this.kind.mid ?? 160) - 60], .3, v.time); }
     if (this.phase !== 'defend' || this.tell === 'cut') return; const n = Math.max(0, Math.min(1, (v.time - this.told0) / (this.toldW * .7))), left = this.incoming - v.time; if (left < 0) return;
     if (this.tell === 'great') { gather(tip(), .4 + .6 * n, v.time); const p = f.pose; /* once more, over the darkness */ if (this.sews && p.held > .6) marker(f.wx + p.ax + 8, GY + f.dy + p.ay - 40, .3 + p.lean, 1.3); } if (this.tell === 'grab') { const p = f.pose; snare(P(p.ax, p.ay), P(p.bx, p.by), n, v.time); }

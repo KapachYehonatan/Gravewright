@@ -23,7 +23,7 @@ const K = 'stroke="#1f1613" stroke-width="2.4" stroke-linejoin="round" stroke-li
   cut: `<path d="M5 27C8 14 16 6 28 4 23 13 17 22 5 27Z" fill="#f58a6c" ${K}/>`,
   grab: `<path d="M7 9 25 23M7 23 25 9M7 9Q16 14 25 9M7 23Q16 28 25 23" fill="none" stroke="#1f1613" stroke-width="5" stroke-linecap="round"/><path d="M7 9 25 23M7 23 25 9M7 9Q16 14 25 9M7 23Q16 28 25 23" fill="none" stroke="#e0543a" stroke-width="2" stroke-linecap="round"/><path d="M1.500 14 3 8 9 5 9.500 9 7 13 9.500 20 9 26 3 23ZM30.500 14 29 8 23 5 22.500 9 25 13 22.500 20 23 26 29 23Z" fill="#efe6cd" ${K}/>`,
   wave: `<path d="M1 27 8 24 12 28 18 24 24 28 31 25" fill="none" stroke="#1f1613" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18 6 13 11 15 11 20 6 21ZM13 9 18 4 23 8 21 14 15 14ZM22 20 25 16 30 18 28 23 24 23Z" fill="#c77b4a" ${K}/>`,
-  great: `<path d="M16 1 20 11 31 16 20 21 16 31 12 21 1 16 12 11Z" fill="#e0543a" ${K}/><path d="M16 10 22 16 16 22 10 16Z" fill="#f7ecd2"/>` };
+  great: `<path d="M16 2 18.500 4 16.500 11 13.500 4ZM30 16 28 18.500 21 16.500 28 13.500ZM16 30 13.500 28 15.500 21 18.500 28ZM2 16 4 13.500 11 15.500 4 18.500Z" fill="#f9d560" ${K}/><path d="M16 11 21 16 16 21 11 16Z" fill="#e0543a" ${K}/>` };
 export const blow = (k: Blow5) => `<svg class="sg" viewBox="0 0 32 32" aria-hidden="true">${B[k]}</svg>`;
 // ---- what the player sees of it
 const GOLD = '<svg class="sg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="#f6cf62" stroke="#1f1613" stroke-width="2.6" stroke-linejoin="round"/></svg>';

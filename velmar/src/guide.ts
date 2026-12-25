@@ -70,7 +70,7 @@ export const LESSONS: Record<string, Lesson> = {
   answer: { title: 'Speaking to the dead', pic: PIC.speak, text: ['This dead man asks questions about himself. Press Speak to answer.', 'Each right answer makes him easier to fight. Answer them all to win the battle.'], more: [
     { title: 'Clues', pic: PIC.speak, text: ['The answers are in what you saw and heard on the way, but some of it was only rumour.', 'If you are not sure, wait. He will ask again.'] },
     { title: 'Wrong answers', pic: PIC.speak, text: ['A wrong answer hurts you, makes him stronger and puts out a candle. With no candles left, he stops listening, and you have to fight.'] }] },
-  next: { title: 'Great blows', pic: '<div class="gnext"><span><i class="gr"></i></span></div>', text: ['A great blow does far more damage than other attacks, and leaves the enemy off balance.', 'Bidaro\u2019s Shoulder halves its damage.'] },
+  next: { title: 'Great blows', pic: blows(['great']), text: ['A great blow does far more damage than other attacks, and leaves the enemy off balance.', 'Bidaro\u2019s Shoulder halves its damage.'] },
   wise: { title: 'A suggested move', pic: `<div class="abl wise" style="width:58%;max-width:none"><div class="ic">${icon('sweep')}</div></div>`, text: ['A golden ring marks a suggested ability. Hold it to read why.', 'You can turn suggestions off in the settings, on the cloak screen.'] },
   repeat: { title: 'Repeating an ability', pic: PIC.repeat, text: ['The eye marks the ability you used last turn. Used again now, it does a third less damage.'] },
   hem: { title: 'Your motifs in battle', pic: PIC.hem, text: ['The largest patch is the motif that works this turn. Press a patch to read what it does.'] },
