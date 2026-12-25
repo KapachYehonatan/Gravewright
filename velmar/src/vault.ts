@@ -1,6 +1,6 @@
 // The room under the chapel. It is dark, and every candle that Izen puts down lights half a cupboard for good.
 import { Night, Look } from './night'; import { Pt, at, dot, shape } from './pen'; import type { View } from './view'; import { Walker } from './walker'; import land from './vault.json'; import { S, buzz } from './sound';
-import { BOX, NEED, lights } from './talk23';
+import { Tally, TALLY } from './tally'; import { track } from './rig'; import { BOX, NEED, lights } from './talk23';
 const $ = (i: string) => document.getElementById(i)!, look = (id: string, x: number, y: number, r: number, label: string): Look => ({ id, x, y, r, label, name: '', text: '' });
 /** How far a candle reaches: on the wall, and in Izen's hand. */
 const WALL = 116, HAND = 84;
@@ -16,7 +16,10 @@ export class Vault extends Night {
   /** The courtyard. Whoever opens the door is standing beside it. */
   court() { const s = this.f.sup; this.above = true; this.folk = [['turh', land.DOOR - 92, 412, 1], ...(s === 3 ? [['irati', land.DOOR + 62, 406, -1]] : s === 1 ? [['vuk', land.DOOR + 62, 402, -1]] : [])] as [string, number, number, number][]; this.people(); this.looks = [look('door', land.DOOR, 396, 60, s === 4 ? 'Climb in' : 'Go down'), look('turh', land.DOOR - 92, 418, 46, 'Talk'), look('away', land.IN + 90, 440, 70, 'Go back')]; }
   /** Before dawn. Afterwards six cupboards stand in the snow, and people have come out. */
-  dawn(after = false) { const f = this.f, D = land.DOOR; this.above = this.dim = true; this.folk = [['turh', D - 150, 402, 1], ['irati_c', D - 40, 408, 1], ...(f.child === 3 ? [['vuk', D + 345, 404, -1]] : []), ...(after ? [f.esku === 1 || f.esku === 3 ? ['orsha', D + 70, 414, -1] : ['gabija', D + 70, 414, -1], ...(f.esku === 3 ? [['garazi', D + 122, 404, -1]] : []), ['v_boxes', D + 190, 416, 1]] : [])] as [string, number, number, number][]; this.people(); this.looks = []; }
+  dawn(after = false) { this.up = 0; const f = this.f, D = land.DOOR; this.above = this.dim = true; this.folk = [['turh', D - 150, 402, 1], ['irati_c', D - 40, 408, 1], ...(f.child === 3 ? [['vuk', D + 345, 404, -1]] : []), ...(after ? [f.esku === 1 || f.esku === 3 ? ['orsha', D + 70, 414, -1] : ['gabija', D + 70, 414, -1], ...(f.esku === 3 ? [['garazi', D + 122, 404, -1]] : []), ['v_boxes', D + 190, 416, 1]] : [])] as [string, number, number, number][]; this.people(); this.looks = []; }
+  /** The cupboards, on their feet: 0 behind the chapel door, 1 out in the yard. */
+  private up = 0; private giant: Tally | null = null;
+  async rise() { S.sting(); for (let i = 1; i <= 50; i++) { this.up = i / 50; if (i % 16 === 0) S.knock(); await new Promise(r => setTimeout(r, 26)); } }
   /** The talks before dawn are long, so the view sits lower and leaves room for them. */
   private dim = false;
   below() { this.above = this.dim = false; this.left = lights(this.f); this.lit23 = []; this.folk = []; this.people(); this.looks = [look('rule', 206, 330, 46, 'Look'), look('stairs', 66, 330, 52, 'Look'), ...HALVES.map(h => look(h.id, h.x, 336, 52, 'Light'))]; }
@@ -34,6 +37,7 @@ export class Vault extends Night {
     const fl = this.flakes, was = this.day; if (!this.above) this.flakes = []; else this.day = false; super.draw(); this.flakes = fl; this.day = was; const { v } = this, c = v.c, U = v.U, X = this.cx - v.W / 2, Y = this.cy - 270, t = this.t; c.setTransform(U, 0, 0, U, -X * U, -Y * U);
     const flame = (x: number, y: number, k = 1) => { const q = Math.sin(t * 7 + x) * 1.6; shape([[x - 5 * k, y], [x + q, y - 17 * k - Math.sin(t * 9 + x) * 2, 1], [x + 5 * k, y], [x, y + 3]], '#e8812f', 1.6); shape([[x - 2.4 * k, y], [x + q * .5, y - 8 * k, 1], [x + 2.4 * k, y], [x, y + 2]], '#fbe9a6', 0); };
     // the drawing of the courtyard ends at 640. Below it the snow goes on, up to a drift in front
+    if (this.above && this.up) { const r = this.giant ??= new Tally(), p = track(TALLY.idle, .5 + .5 * Math.sin(t * 1.4)), e = 1 - (1 - this.up) ** 3; r.anchor(p).forEach(([x, y], j) => r.chains[j].step(x, y, 1 / 60, 0)); c.save(); c.globalAlpha = Math.min(1, this.up * 4); c.translate(land.DOOR + 40 + 190 * e, 396 + 34 * e); c.scale(.26 + .16 * e, .26 + .16 * e); r.draw(c, p, t); c.restore(); }
     if (this.above) { if (this.dim) { c.fillStyle = '#c9d2ea'; c.fillRect(land.IN, 639, land.W - land.IN, 120); const p: Pt[] = [[land.IN - 20, 760]]; for (let i = 0; i <= 12; i++) p.push([land.IN - 20 + i * 104, 672 + Math.sin(i * 1.7) * 9]); p.push([land.W + 20, 760]); shape(p, '#a5b1d6', 2.4); } return; }
     const spots: [number, number, number][] = this.lit23.map(id => [HALVES.find(h => h.id === id)!.x, 226, WALL]); if (this.objs.some(o => o.n === 'orsha')) spots.push([300, 316, 134]);
     // the dark is one sheet of ink with holes in it. The edges are cut, not blurred
