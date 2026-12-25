@@ -23,7 +23,7 @@ export const lay = (have: Strip[]) => new Promise<'right' | 'clash' | 'wrong' | 
     for (let i = 0; i < 9; i++) { const s = of(Math.floor(i / 3)); if (!s) continue; const x = X(i, g), y = Y(s.m[i % 3], g), on = beat === i ? 1.35 : 1, clash = bad(i); if (i % 3) line([[X(i - 1, g) + 8, Y(s.m[i % 3 - 1], g)], [x - 8, y]], 2, 0, 0, hue(s)); if (clash) { dot(x, y, 15 + Math.sin(now / 130) * 1.5, INK); dot(x, y, 12.5, '#d8362f'); } dot(x, y, 9.6 * on, INK); dot(x, y, 7.4 * on, hue(s)); if (clash) lozenge(x, y, 5, 0, '#f5b04a', '#f5b04a'); }
   };
   cv.onpointerdown = e => { const g = G(), x = e.clientX / (box.clientHeight / 300); let b = -1; for (let j = 0; j < 3; j++) if (x > X(j * 3, g) - 34 && x < X(j * 3 + 2, g) + 34) b = j; if (b < 0) return; stop(); if (laid[b]) { laid[b] = null; S.leaf(); } hot = b; refresh(); };
-  const shut = (r: 'right' | 'clash' | 'wrong' | 'later') => { cancelAnimationFrame(raf); unsize(); box.className = 'dim'; ok(r); };
+  const shut = (r: 'right' | 'clash' | 'wrong' | 'later') => { cancelAnimationFrame(raf); unsize(); box.className = 'dim'; rest(); ok(r); };
   $('ropel').onclick = () => { if (beat >= 0) return stop(); beat = -1; t0 = performance.now(); beat = 0; S.toll(FIRST[0], .3); const s = of(0); if (s) S.toll(s.m[0], .42); $('ropel').textContent = 'Stop'; }; $('ropeb').onclick = () => { S.ui(); shut('later'); };
   $('ropex').onclick = () => { if (laid.includes(null)) { tell(have.length < 3 ? 'You do not have enough strips yet. There are three empty places.' : 'One place is still empty.'); return; } if (RIGHT.every((id, i) => laid[i] === id)) return shut('right'); shut(Array.from({ length: 9 }, (_, i) => bad(i)).some(Boolean) ? 'clash' : 'wrong'); };
   tell(have.length ? 'Gold is what Tekla rings. Tap a strip to lay it down.' : 'Gold is what Tekla rings. The other voice is still missing.'); refresh(); raf = requestAnimationFrame(paint);
@@ -36,7 +36,7 @@ export const ring = (song: number[], last: boolean) => new Promise<number>(ok =>
     raf = requestAnimationFrame(paint); const dt = Math.min(.05, (now - was) / 1000); was = now; t += dt; box.dataset.t = t.toFixed(2); const g = G(); if (!cv.width) return;
     while (rang < N && t >= at0(rang)) { S.toll(FIRST[rang], .4); hers[BELLS.indexOf(FIRST[rang])] = t; rang++; }
     state.forEach((s, i) => { if (!s && t > at0(i) + .34) { state[i] = -1; when[i] = t; apart = Math.min(1, apart + .22); S.dodge(); } });
-    if (!done && t > at0(N - 1) + 2.2) { done = true; cancelAnimationFrame(raf); unsize(); cv.onpointerdown = null; removeEventListener('keydown', key); box.className = 'dim'; ok(hits); return; }
+    if (!done && t > at0(N - 1) + 2.2) { done = true; cancelAnimationFrame(raf); unsize(); cv.onpointerdown = null; removeEventListener('keydown', key); box.className = 'dim'; rest(); ok(hits); return; }
     use(c); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#2a1d55'; c.fillRect(0, 0, cv.width, cv.height); c.setTransform(g.k, 0, 0, g.k, 0, 0); const HY = 218;
     // both armies, singing on their walls. The better the bells agree, the closer they lean together
     for (const q of [-1, 1]) for (let i = 0; i < 6; i++) { const lean = (.5 - apart) * 22 * -q, x = g.W / 2 + q * (g.W / 2 - 16 - i * 13), y = 276 - (i % 2) * 7 + Math.sin(t * 2.4 + i) * 2.5; shape([[x - 11, y + 34, 1], [x - 8 + lean * .5, y - 8], [x + lean, y - 17], [x + 8 + lean * .5, y - 8], [x + 11, y + 34, 1]], q < 0 ? '#2f7f77' : '#8e2f55', 2.2); dot(x + lean, y - 23, 7.4, INK); dot(x + lean, y - 23, 5.4, '#f0d3ae'); if (q < 0) for (const z of [-1, 1]) { line([[x + lean + z * 3, y - 29], [x + lean + z * 9, y - 37], [x + lean + z * 7, y - 45]], 3.6, 0, .3); line([[x + lean + z * 3, y - 29], [x + lean + z * 9, y - 37], [x + lean + z * 7, y - 45]], 1.9, 0, .3, '#f6ecd6'); } const o = Math.max(0, 1 - (t - Math.max(...pull)) * 2); dot(x + lean, y - 20, 1.4 + o * 2, INK); }
@@ -48,4 +48,18 @@ export const ring = (song: number[], last: boolean) => new Promise<number>(ok =>
   const strike = (x: number | null) => { const g = G(); let b = -1; for (let i = 0; i < N; i++) if (!state[i] && Math.abs(at0(i) - t) < .42) { b = i; break; } if (b < 0) return; if (x !== null && Math.abs(x - X(song[b], g)) > g.m * .95) return; const d = Math.abs(at0(b) - t); if (d > .34) return; const best = d < .14; state[b] = best ? 2 : 1; when[b] = t; hits++; apart = Math.max(0, apart - (best ? .16 : .1)); pull[BELLS.indexOf(song[b])] = t; S.toll(song[b], .6); buzz(best ? 'right' : 'tap'); };
   const key = (e: KeyboardEvent) => { if (e.key === ' ' || e.key === 'Enter') strike(null); }; addEventListener('keydown', key); cv.onpointerdown = e => strike(e.clientX / (box.clientHeight / 300)); raf = requestAnimationFrame(paint);
 });
-export const tower = (on: boolean) => { $('ropes').className = on ? 'dim' : ''; };
+/** The tower at rest, behind the talk: seven bells, seven ropes, and one lantern on the floor. Runs while the sheet is dim. */
+let resting = 0;
+const rest = () => {
+  cancelAnimationFrame(resting); const box = $('ropes'), cv = $('ropec') as HTMLCanvasElement, c = cv.getContext('2d')!, unsize = sheet(cv, box);
+  const paint = (now: number) => {
+    if (box.className !== 'dim') { unsize(); return; } resting = requestAnimationFrame(paint); if (!cv.width) return; const k = cv.height / 300, W = cv.width / k, m = Math.min(66, (W - 150) / 7), t = now / 1000;
+    use(c); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#2a1d55'; c.fillRect(0, 0, cv.width, cv.height); c.setTransform(k, 0, 0, k, 0, 0);
+    for (let y = 40; y < 300; y += 26) for (let x = (y / 26 % 2 < 1 ? 14 : 46); x < W; x += 128) line([[x, y], [x + 34, y + 1]], 2, .2, .2, '#3c2d70');
+    const lx = W - 74; shape([[lx - 74, 300, 1], [lx - 52, 226], [lx, 196], [lx + 52, 226], [lx + 74, 300, 1]], '#4a3472', 0); shape([[lx - 13, 282, 1], [lx - 13, 256, 1], [lx, 244, 1], [lx + 13, 256, 1], [lx + 13, 282, 1]], '#fbe39a', 2.6); shape([[lx - 5, 278], [lx, 256 + Math.sin(t * 7) * 1.6], [lx + 5, 278]], '#ee7d38', 1.6);
+    shape([[-10, -10, 1], [W + 10, -10, 1], [W + 10, 14, 1], [-10, 14, 1]], '#6d4560', 2.6);
+    for (const [i] of BELLS.entries()) { const x = W / 2 + (i - 3) * m, sw = Math.sin(t * .9 + i * .8); line([[x, 46], [x + sw * 2, 130], [x + sw * 3, 206]], 3.6, 0, 0); line([[x, 46], [x + sw * 2, 130], [x + sw * 3, 206]], 1.8, 0, 0, '#cfc4ea'); bell(x, 32, 1.24 - i * .07, '#f5b04a'); shape([[x + sw * 3 - 13, 200, 1], [x + sw * 3 + 13, 200, 1], [x + sw * 3 + 13, 214, 1], [x + sw * 3 - 13, 214, 1]], '#f6ecd6', 2.4); }
+  };
+  resting = requestAnimationFrame(paint);
+};
+export const tower = (on: boolean) => { $('ropes').className = on ? 'dim' : ''; if (on) rest(); };
