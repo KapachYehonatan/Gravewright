@@ -13,7 +13,7 @@
 //   Katamo: "Ekia sleeps at Igara's"                  -> Igara: "She sleeps at home", and her daughter's bowl is empty every morning -> she sleeps in neither
 // hid 1 seeking / 2 only Ekia is missing / 3 Ekia is found / 4 over. h33_<who> found; a33_<who> asked; miss33 snowballs; hend 1 told / 2 her father finds her / 3 her secret
 import type { Stage } from './talk';
-type F = Record<string, number>; const S = 'Izen', T = 'Bidaro', R = 'Oreina', K = 'Katamo', E = 'Ekia', I = 'Igara';
+type F = Record<string, number>; const S = 'Izen', R = 'Oreina', K = 'Katamo', E = 'Ekia', I = 'Igara';
 export const hideOpen = (f: F) => !!f.after17 && !f.hid;
 export async function begin33({ tell, ask, L }: Stage) {
   const f = L.flags;
@@ -41,6 +41,7 @@ export async function three33({ tell, ask, L }: Stage) {
   await tell(R, 'Oh, Ekia. Nobody ever finds her. She comes out by herself when it is dark.'); await ask(R, 'We always stop after three.', ['You said that there is a law.', 'And if she is waiting?']); await tell('', 'The children look at each other. It seems that nobody has thought of that.');
   await tell(R, 'She has not left any tracks. She never does. You can ask Katamo, he is her father. Or Igara, who lives beside them.'); f.hid = 2;
 }
+export const TUR33 = ['I was the best at this game. I once hid for a whole day. In the evening it turned out that they had gone to eat at noon.'];
 /** Whom one can ask about her. */
 export const ASK33: Record<string, (s: Stage) => Promise<void>> = {
   rys: async ({ tell, L }) => { await tell(K, 'Ekia? She will be at Igara\u2019s. She has slept there since autumn. Igara has a bed too many, and Ekia is seven. She likes it when somebody sings.'); await tell(S, 'You do not go and fetch her?'); await tell(K, 'I stand guard on the pass at night. So that nobody gets her.'); L.flags.a33_rys = 1; },
@@ -48,7 +49,6 @@ export const ASK33: Record<string, (s: Stage) => Promise<void>> = {
   bobr: async ({ tell, L }) => { await tell('Kastor', 'If you are looking for somebody small: my goat feet are gone. Carved ones, to tie under your boots. We wear them at the winter dance, and stamp.'); await tell('Kastor', 'And somebody is taking logs from my woodpile. Not from the top, like a decent person. From the middle.'); L.flags.a33_bobr = 1; },
   sova: async ({ tell }) => { await tell('Hontza', 'At night something small goes past my door. On two feet, but they are a goat\u2019s. I have wished it a good night. It said \u201cgood night\u201d too.'); },
   zubr: async ({ tell }) => { await tell('Zahar', 'Katamo\u2019s girl? She is a good child. One never hears her. I used to think that this was the same thing.'); },
-  turb: async ({ tell }) => { await tell(T, 'I was the best at this game. I once hid for a whole day. In the evening it turned out that they had gone to eat at noon.'); },
   bench: async ({ tell }) => { await tell(R, 'We are not helping you. That is the law as well.'); await tell('Vakaris', 'The goat is tied up, did you know that? I only mean it.'); await tell(R, 'Vakaris!'); },
 };
 /** At the woodpile. True: she lets Izen in. */
