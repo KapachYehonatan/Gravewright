@@ -19,6 +19,10 @@ function rosette(x,y,r,{ground='#6e2140',c=BONE,ring=true,notch=16,w=1.6}={}){le
  for(let i=0;i<6;i++)o+=`<path transform="rotate(${i*60+30})" d="M0 0Q${f(p*.5)} ${f(-p*.29)} ${f(p)} 0Q${f(p*.5)} ${f(p*.29)} 0 0Z" fill="${c}"/>`;return`<g transform="translate(${f(x)} ${f(y)})">${o}</g>`}
 const carved=(path,w,{ground='#6e2140',c=BONE}={})=>band(path,w*1.12,ground)+along(path,w*1.05,(x,y,a)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${f(w/24)})"><path d="M-12 11A12 12 0 0 1 12 11Z" fill="${c}"/><path d="M-7.500 11A7.500 7.500 0 0 1 7.500 11Z" fill="${ground}"/><circle cx="0" cy="8" r="2.600" fill="${c}"/><circle cx="-12.500" cy="-6" r="2.200" fill="${c}"/></g>`);
 
+// the one cloth that belongs to both families: a red border with a row of small birds, each under a carved arch.
+// It is on the baby's blanket and on the inside of Izen's scarf, and nowhere else.
+const birds=(path,w)=>band(path,w*1.12,RED)+along(path,w*1.08,(x,y,a)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${f(w/24)})"><path d="M-10.500 10.500V1A10.500 10.500 0 0 1 10.500 1V10.500" fill="none" stroke="${GOLD}" stroke-width="1.800"/><path d="M-9 1.500L-4 2Q-1 -2 2 -2.500Q2.500 -6 5.500 -5.500L8.500 -4L6 -2.800Q6 4 1 5.500Q-3 6 -5 4.200Z" fill="${CREAM}"/><path d="M0 5.500V9.500M2.500 5V9.500" stroke="${CREAM}" stroke-width="1.300"/></g>`);
+
 // ---------- faces, turned a little to the right. Chin to brow is about 200 units; the bridge of the nose is near 30,-16.
 function face(p={}){const{skin='#f0d3ae',ss='#a5533a',w=1,jaw=1,chin=0,cheek=0,eye={},brow={},nose={},mouth={},age=0,freckles=0,shadow=1}=p;const E={c:'#4c7a4a',w:15,h:6,tilt:0,look:3,lid:.0,y:0,...eye},B={c:'#6d2411',t:6,tilt:0,arch:7,y:0,...brow},N={l:0,d:0,b:0,w:0,...nose},M={x:0,w:19,c:'#b4553f',curve:0,full:4,y:0,...mouth};
  const c=[[-46*w,-88],[-63*w,-48],[-66*w,0],[-56*w*jaw,48],[-32*jaw,82+chin*.6],[4,102+chin],[24,101+chin],[43*jaw,80+chin*.7],[57*w+cheek,30],[53*w,-6],[60*w,-32],[54*w,-74],[6,-108]];
@@ -72,7 +76,7 @@ CAST.izen={bg:['#e9a94a','#d98a35'],zoom:[262,96,290],draw(){srand(3);let o='';c
  h+=line('-40,30 -30,52 -34,66',2.4,{col:'#a5533a'});
  h+=S('4,-84! -20,-70 -44,-38 -56,8! -54,44 -64,66! -78,30 -80,-30 -64,-84',hr,2.6,strands('0,-84 -34,-54 -60,40','-50,-92 -76,-30 -70,46',9,1.4,{col:hs}))+S('20,-88! 48,-72 60,-34 56,-14! 66,-30 68,-66 48,-94',hr,2.2,strands('26,-86 50,-66 58,-28','46,-92 64,-60 60,-24',4,1.3,{col:hs}))+ear(-60,16,sk)+dot(-66,40,4.4,GOLD);
  // the scarf is wound over the two filed stubs; two small rises give them away
- h=S('-74,-92 -120,-96 -166,-70 -206,-82! -190,-48 -150,-34 -104,-56 -70,-62',shade(RED,-.12),2.8,ln('-80,-80 -130,-78 -190,-62',1.8)+along('-194,-78 -196,-58',10,(x,y)=>dot(x,y,3,GOLD)))+S('-76,-76 -116,-50 -130,0 -158,34! -112,40 -88,6 -64,-50','#b9c6dd',2.8,carved('-72,-62 -104,-26 -112,8 -140,40',22,{ground:'#7c8fb5',c:'#eef1f3'}))+h;
+ h=S('-74,-92 -120,-96 -166,-70 -206,-82! -190,-48 -150,-34 -104,-56 -70,-62',shade(RED,-.12),2.8,ln('-80,-80 -130,-78 -190,-62',1.8)+along('-194,-78 -196,-58',10,(x,y)=>dot(x,y,3,GOLD)))+S('-76,-76 -116,-50 -130,0 -158,34! -112,40 -88,6 -64,-50',RED,2.8,lines(['-80,-60 -106,-24 -120,10'],1.8))+S('-129,-8! -88,6! -96,22 -112,40 -158,34! -142,16','#b9c6dd',2.6,birds('-158,22 -122,24 -86,14',19))+h;
  h+=S('-80,-52! -86,-92 -68,-120 -50,-134 -36,-144 -20,-142 -8,-133 8,-133 22,-142 38,-140 50,-126 64,-110 70,-84 66,-60! 40,-82 0,-88 -40,-76',RED,3,flat('-90,-52 -86,-100 -50,-130 -30,-96 -50,-70',shade(RED,-.2))+lines(['-76,-66 -40,-100 10,-112 64,-92','-80,-84 -44,-118 0,-124 50,-112','-60,-60 -20,-86 30,-90 66,-74','-46,-134 -34,-128 -20,-134','12,-135 24,-129 42,-132'],1.8))+along('-74,-60 -40,-83 0,-95 40,-89 65,-68',17,(x,y,a)=>`<path transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})" d="M-6 0L0 -6L6 0L0 6Z" fill="${GOLD}"/>`)+S('-84,-50 -72,-66 -58,-58 -62,-42 -78,-38',RED,2.4);
  return o+headAt(398,240,.74,h)}};
 
@@ -139,8 +143,8 @@ CAST.daina={bg:['#7f93c4','#6379ae'],zoom:[262,152,290],draw(){srand(6);let o=''
  o+=S('326,612! 488,612! 492,644! 324,644!',RED,2.4,weave('322,628 494,628',28))+S('344,640! 372,640! 366,740 372,826! 340,826! 342,740',RED,2.4,weave('357,640 354,740 356,830',26))+lines(['344,826 342,846','352,826 351,848','360,826 361,848','368,826 370,846'],2.6,{col:RED});
  // arms and child
  o+=S('458,440 506,480 536,548 524,596 470,624! 440,590! 474,556 466,510',CREAM,2.7,lines(['490,500 512,556','474,520 494,570'],1.7));
- // the blanket carries the carved pattern of the great house
- const kid=()=>{let o='';o+=S('392,470 440,452 480,478 500,530 476,590 420,634 366,622 350,574','#b9c6dd',2.9,lines(['404,480 384,540 400,600','450,470 440,540 430,620','484,510 460,560'],1.7)+carved('362,604 420,570 474,500',24,{ground:'#7c8fb5',c:'#eef1f3'}));
+ // the blanket has the border with the birds
+ const kid=()=>{let o='';o+=S('392,470 440,452 480,478 500,530 476,590 420,634 366,622 350,574','#b9c6dd',2.9,lines(['404,480 384,540 400,600','450,470 440,540 430,620','484,510 460,560'],1.7)+birds('366,606 424,568 478,498',27));
  o+=g(432,494,.34,face({skin:'#f5cfae',w:1.05,jaw:1.15,chin:-14,eye:{w:14,h:5,lid:1.7},brow:{c:'#c98a4a',t:4,arch:5},nose:{l:-8,d:-6},mouth:{w:11,full:4},shadow:0}),1,24)+S('392,480! 398,454 424,440 456,446 470,470! 440,462 414,466','#b9c6dd',2.4)+S('424,450! 420,436 428,426! 434,446!','#e6d3a6',2.2)+S('446,450! 449,434 459,428! 457,452!','#e6d3a6',2.2);return o};o+=g(-2,26,1,kid());
  o+=S('346,452 304,500 292,566 320,618 400,640! 412,604! 358,576 352,530 370,490',CREAM,2.8,lines(['322,520 324,570','336,560 372,604'],1.7)+weave('396,646 410,596',16))+g(404,620,.95,hand.palm(sk),1,-14);
  // shawl
@@ -252,5 +256,5 @@ function plate(n,box=[0,0,W,H],full=true){L.setWM(1);const c=CAST[n],[a,b]=c.bg;
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">${o}${c.draw()}</svg>`}
 const zoom=n=>{const[x,y,w]=CAST[n].zoom;return plate(n,[x,y,w,w])};
 const figure=n=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${CAST[n].draw()}</svg>`;
-module.exports={CAST,CARVED,plate,zoom,figure,rosette,carved,weave,along};
+module.exports={birds,CAST,CARVED,plate,zoom,figure,rosette,carved,weave,along};
 if(require.main===module){const out=process.argv[2]||'art/ink/out/cast';fs.mkdirSync(out,{recursive:true});for(const n in CAST){fs.writeFileSync(`${out}/${n}.svg`,plate(n));fs.writeFileSync(`${out}/${n}-face.svg`,zoom(n));fs.writeFileSync(`${out}/${n}-figure.svg`,figure(n))}console.log(Object.keys(CAST).join(' '))}
