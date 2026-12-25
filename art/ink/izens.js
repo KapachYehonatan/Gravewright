@@ -10,7 +10,7 @@ function young(p={}){const{skin='#b97b4d',ss='#7a3d22',sh=shade(skin,-.17),lip='
  const c=[[-50,-86],[-62,-40],[-62,2],[-55,34],[-38,63],[-11,87],[8,93],[25,89],[41,66],[51,40],[56,18],[51,-2],[56,-24],[51,-70],[4,-106]];
  // one flat shadow: side of the face, under the hair and beside the jaw
  let o=S(c,skin,3,flat([[-80,-90,1],[-34,-90],[-44,-40],[-42,4],[-40,34],[-20,62],[8,84],[30,86],[30,110,1],[-80,110,1]],sh)+flat([[-40,-100,1],[60,-100,1],[60,-46],[20,-42],[-40,-36]],sh));
- const ey=(x,w,far)=>{const y=4,h=E.h*(far?.96:1),top=y-h+E.lid*h,sg=far?-1:1;const a=[x-w,y+(far?1.5:-E.tilt)],b=[x+w,y+(far?-E.tilt:2.5)];const id='y'+(++n);
+ const ey=(x,w,far)=>{if(E.shut)return S([[x-w-3,1,1],[x-w*.4,8],[x+w*.4,8],[x+w,3,1],[x+w*.4,12],[x-w*.5,12]],INK,.4)+ln([[x-w*.8,-6],[x,-2],[x+w*.8,-5]],1.6,{col:ss})+ln([[x-w*.5,17],[x+w*.5,16]],1.4,{col:ss});const y=4,h=E.h*(far?.96:1),top=y-h+E.lid*h,sg=far?-1:1;const a=[x-w,y+(far?1.5:-E.tilt)],b=[x+w,y+(far?-E.tilt:2.5)];const id='y'+(++n);
   const path=[[...a,1],[x-w*.5,top+1.5],[x+w*.12,top-.5],[x+w*.68,top+3],[...b,1],[x+w*.45,y+h*.62],[x-w*.3,y+h*.72]];
   return flat(path,'#fdf5e2')+`<clipPath id="${id}"><path d="${L.dpath(smooth(path,true))}"/></clipPath><g clip-path="url(#${id})">`+dot(x+E.look*(far?.55:1),y-1.5,h*.86,shade(E.c,-.42))+dot(x+E.look*(far?.55:1),y-1.5,h*.7,E.c)+dot(x+E.look*(far?.55:1),y-1.5,h*.4,'#150f0d')+dot(x+E.look*(far?.55:1)-h*.28,y-h*.5,h*.22,'#fff')+flat([[x-w-2,top-4,1],[x+w+2,top-4,1],[x+w+2,top+3.5],[x,top+3],[x-w-2,top+4]],'#4a2a1c',.35)+'</g>'
   +(far?S([[a[0]+.5,a[1]+1,1],[x-w*.5,top+1],[x+w*.12,top-2.5],[x+w*.7,top-.5],[b[0]+4.5,b[1]-5,1],[b[0],b[1]+1],[x+w*.6,top+4],[x,top+1.8]],INK,.4):S([[a[0]-6,a[1]-6,1],[x-w*.55,top-2],[x+w*.12,top-3.5],[x+w*.7,top+.5],[b[0]+1,b[1]+1,1],[x+w*.6,top+4],[x,top+1.8],[x-w*.55,top+4],[a[0],a[1]+2]],INK,.4))
@@ -20,7 +20,7 @@ function young(p={}){const{skin='#b97b4d',ss='#7a3d22',sh=shade(skin,-.17),lip='
  // nose: a shadow plane, the tip and one nostril
  o+=flat([[17,2,1],[22,14],[21,28],[14,35],[22,39],[30,40],[28,26]],sh)+ln([[31,8],[35,20],[39,30],[36,37],[29,39]],2.5,{taper:[.5,.2]})+ln([[17,31],[14.5,36],[19,40]],2,{taper:[.3,.3]})+ln([[22,40.5],[26,39.5],[29,41]],1.8,{taper:[.3,.3]});
  // mouth
- const mx=22,my=60,k=M.curve,q=M.smirk;o+=flat([[mx-M.w,my+k-q*.3,1],[mx-4,my-5],[mx+2,my-3.4],[mx+7,my-5],[mx+M.w*.86,my+k-q,1],[mx+5,my+8.5],[mx-6,my+8.5]],lip)+flat([[mx-M.w+2,my+k-q*.3,1],[mx-4,my-5],[mx+2,my-3.4],[mx+7,my-5],[mx+M.w*.86,my+k-q,1],[mx+3,my+1.5]],shade(lip,-.22))+ln([[mx-M.w-3,my+k-1-q*.3],[mx-6,my+1.4],[mx+2,my+.4],[mx+8,my+1.2],[mx+M.w*.86+3,my+k-1.5-q]],2.4,{taper:[.2,.2]})+ln([[mx-7,my+13],[mx,my+14.5],[mx+7,my+12.5]],1.4,{col:ss});
+ const mx=22,my=60,k=M.curve,q=M.smirk;if(M.open)o+=S(M.open>0?[[mx-17,my-3,1],[mx-6,my-8],[mx+6,my-8],[mx+15,my-5,1],[mx+10,my+12],[mx-6,my+13]]:[[mx-14,my+3,1],[mx-4,my-6],[mx+5,my-6],[mx+13,my+3,1],[mx+6,my+9],[mx-6,my+9]],'#4a1613',2.4,flat([[mx-20,my-9,1],[mx+18,my-9,1],[mx+14,my-1],[mx-14,my]],'#fbf2de')+flat([[mx-8,my+14],[mx-2,my+6],[mx+8,my+7],[mx+10,my+14]],'#b04a37'));else o+=flat([[mx-M.w,my+k-q*.3,1],[mx-4,my-5],[mx+2,my-3.4],[mx+7,my-5],[mx+M.w*.86,my+k-q,1],[mx+5,my+8.5],[mx-6,my+8.5]],lip)+flat([[mx-M.w+2,my+k-q*.3,1],[mx-4,my-5],[mx+2,my-3.4],[mx+7,my-5],[mx+M.w*.86,my+k-q,1],[mx+3,my+1.5]],shade(lip,-.22))+ln([[mx-M.w-3,my+k-1-q*.3],[mx-6,my+1.4],[mx+2,my+.4],[mx+8,my+1.2],[mx+M.w*.86+3,my+k-1.5-q]],2.4,{taper:[.2,.2]})+ln([[mx-7,my+13],[mx,my+14.5],[mx+7,my+12.5]],1.4,{col:ss});
  return o+scar}
 module.exports={young};
 

@@ -1,6 +1,6 @@
 // The autumn valley: ground, horizon and everything that stands on it. node valley.js <outdir>
 // Writes the drawings as SVG and the layout (positions, paths, walls) as valley.json, so the game walks on exactly what is drawn.
-const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava'),V=require('./regions');const fs=require('fs');const out=process.argv[2]||'out/valley';fs.mkdirSync(out,{recursive:true});
+const{small}=require('./heads');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava'),V=require('./regions');const fs=require('fs');const out=process.argv[2]||'out/valley';fs.mkdirSync(out,{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick,nibline,smooth,setInk,setWM,f}=L;const{shade,ring,poly,puff,at}=P;const{strands,lozenge}=S;const INK='#1f1613';setInk(INK);setWM(1);
 const W=2400,H=2200;const save=(n,x,y,w,h,b)=>{fs.writeFileSync(`${out}/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`);return[w,h,-x,-y]};const box={};
 const near=V.near,inside=(p,x,y)=>{let k=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])k=!k}return k};
@@ -90,7 +90,7 @@ B('post',-22,-120,44,126,poly([[-6,0],[-5,-84],[5,-84],[6,0]],'#7a5a44',2)+shape
 B('goose',-18,-36,44,46,V.goose());B('crow0',-22,-26,48,34,V.crow(0));B('crow1',-22,-16,48,30,V.crow(1));
 const PP=(n,o)=>B(n,-32,-140,64,150,P.person(o));PP('woman',{skirt:'#8e2f1a',coat:'#f1e6cb',head:'kerchief',item:'basket',walk:0});PP('elder',{coat:'#5f7b86',beard:'#e9e0cc',head:'hat',item:'staff',walk:0});PP('miller',{coat:'#7a5238',head:'hat',hat:'#93311c',beard:'#5a3524',walk:0});
 PP('guard',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:'#e3b04b',walk:0,seed:3});PP('petr',{coat:'#a8453f',head:'helm',hair:'#d9a24a',trim:'#e3b04b',walk:0,seed:4});for(const[n,step]of[['tur',0],['tur1',1],['tur2',-1]])role(B,n,'bidaro',{hood:1,step});
-B('hd',-16,-110,32,42,P.sava({only:'head'}));
+B('hd',-16,-110,32,42,small('izen'));
 // a white stag. Four legs are drawn live, so only its body and head are here
 {srand(6);B('stag',-60,-130,130,110,shape([[-44,-62],[-46,-46],[-34,-34],[0,-36],[22,-32],[30,-46],[34,-66],[44,-82],[58,-78,1],[60,-86],[48,-96],[36,-94],[26,-82],[16,-66],[-10,-68],[-34,-68]],'#f7f0dc',{w:2,inside:strands([[-42,-56],[-10,-48],[24,-50]],[[-34,-38],[0,-40],[24,-38]],4,1)+hatch(20,-50,32,-70,6,5,4,.9)})+shape([[-45,-62],[-54,-58],[-50,-48],[-44,-52]],'#fffaf0',{w:1.4})+shape([[36,-92],[28,-100],[24,-94],[33,-88]],'#f7f0dc',{w:1.3})+dot(47,-87,1.6,INK)+line([[38,-96],[24,-110],[26,-126]],3.4,{taper:[0,.6]})+line([[30,-104],[14,-108],[8,-120]],2.8,{taper:[0,.6]})+line([[42,-96],[48,-112],[42,-126]],3.4,{taper:[0,.6]})+line([[47,-108],[60,-114],[64,-126]],2.8,{taper:[0,.6]})+shape([[22,-108],[30,-104],[28,-90],[22,-94]],'#bf3423',{w:1.2}))}
 B('letter',-16,-22,32,26,poly([[-13,-18],[13,-18],[13,0],[-13,0]],'#f3e3b8',1.7,line([[-13,-18],[0,-8],[13,-18]],1.4))+dot(0,-7,3.6,'#bf3423'));

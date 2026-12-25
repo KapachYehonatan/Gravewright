@@ -3,11 +3,9 @@ const L=require('./lib'),P=require('./parts'),S=require('./sava'),B=require('./b
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick,nibline,smooth,setWM,setInk}=L;const{strands,lozenge,C}=S;const{ring,poly,puff,shade}=P;
 const save=(n,x,y,w,h,b)=>fs.writeFileSync(`${out}/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`);const INK='#1f1613';
 const head=(n,o)=>{setInk(INK);setWM(2.1);save(n,60,-90,300,470,g(0,0,1,S.portrait({head:1,...o})));setWM(1)};const TU={horns:1,tur:1,nobraid:1,col:{hair:'#2e211d',hairS:'#8a7868',skin:'#cf9a6c',skinS:'#7c3f27'}};
-head('sava0',{});head('sava1',{mood:'fury'});head('sava2',{mood:'pain'});head('tur0',TU);head('tur1',{...TU,mood:'fury'});head('tur2',{...TU,mood:'pain'});
-// the same face for as long as he keeps his hood up: the rig draws the hood
+// Izen and Bidaro have heads of their own: heads.js
 // Mila. The rig ties the kerchief.
 ['', 'fury', 'pain'].forEach((m,i)=>head('mila'+i,{nobraid:1,col:{hair:'#e9dfc6',hairS:'#a8946e',skin:'#f0d3ae'},...(m?{mood:m}:{})}));
-['', 'fury', 'pain'].forEach((m,i)=>head('turh'+i,{...TU,horns:0,...(m?{mood:m}:{})}));
 // Sava's blood showing: antlers drawn in gold, only for one blow
 {setWM(1);let o='';for(const k of[-1,1])o+=shape([[k*8,-70,1],[k*30,-104],[k*52,-150],[k*46,-204,1],[k*62,-150],[k*42,-100],[k*18,-68,1]],'#f6cf62',{w:2})+shape([[k*40,-118,1],[k*72,-132],[k*88,-168,1],[k*66,-126],[k*36,-108,1]],'#f6cf62',{w:1.8})+shape([[k*50,-150,1],[k*76,-176],[k*74,-212,1],[k*64,-176],[k*52,-160,1]],'#f6cf62',{w:1.6})+shape([[k*30,-106,1],[k*24,-134],[k*12,-160,1],[k*32,-134],[k*38,-112,1]],'#f6cf62',{w:1.6});save('antler',-110,-230,220,180,o)}
 // the dead lord's head: skull, antlers and a separate jaw. Neck joint at 0,0

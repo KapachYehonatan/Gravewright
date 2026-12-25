@@ -1,6 +1,6 @@
 // The walled field in the first snow: fifteen small stones, one gap, and a wall that keeps the wind off them.
 // node field.js <velmar/public> [proof]   Writes public/f/*.svg, public/v/lych.svg and src/field.json, so the game walks on exactly what is drawn.
-const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/field';fs.mkdirSync(out+'/f',{recursive:true});fs.mkdirSync(out+'/v',{recursive:true});
+const{small}=require('./heads');const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/field';fs.mkdirSync(out+'/f',{recursive:true});fs.mkdirSync(out+'/v',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,srand}=L;const{poly,puff,tuft}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1400,H=1080,box={},C='#f7ecd2',G='#e3b04b',RED='#bf3423',TEAL='#2b6e73',SNOW='#eef1ee',SNOW2='#c3cfe0',WALL='#8f8a9c',WALL2='#6d6880',EARTH='#b98d4a',EARTH2='#96692f',WOOD='#7d4a2a';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -62,7 +62,7 @@ B('f_candle',-8,-20,16,24,shape([[-4,2,1],[-4,-12,1],[4,-12,1],[4,2,1]],'#f3e3b8
 B('f_fire',-34,-30,68,38,shape([[-26,-14,1],[26,-14,1],[20,4],[-20,4]],'#3a3357',{w:2.6})+line([[-18,3],[-22,8]],3.4)+line([[18,3],[22,8]],3.4)+[-14,-4,6,15].map((x,i)=>dot(x,-15,5,'#1f1613')+dot(x,-15,3.6,i%2?'#e8812f':RED)).join(''));
 B('f_bench',-50,-32,100,38,poly([[-40,4],[-32,4],[-32,-16],[-40,-16]],WOOD,2)+poly([[32,4],[40,4],[40,-16],[32,-16]],WOOD,2)+poly([[-46,-16],[46,-16],[46,-23],[-46,-23]],'#a5683a',2.2)+shape([[-46,-22],[-24,-29],[10,-27],[30,-23],[0,-20]],SNOW,{w:1.4}));
 const PP=(n,o)=>B(n,-34,-140,68,150,P.person({walk:0,...o}));
-role(B,'stana','sweeper');role(B,'tur','bidaro',{hood:1});B('mhd',-16,-110,32,42,P.sava({only:'head'}));
+role(B,'stana','sweeper');role(B,'tur','bidaro',{hood:1});B('mhd',-16,-110,32,42,small('izen'));
 // ---------- the way in, as it stands in the valley
 fs.writeFileSync(`${out}/v/lych.svg`,svg(-110,-160,220,172,wall(-104,-52,2,50,8)+wall(52,104,2,50,9)+lych().replace(/$/,'')));
 const obj=[['f_rowan1',196,430],['f_rowan2',1200,436],['f_rowan1',1160,560],['f_hut',1186,800],['f_fire',1120,880],['f_bench',210,560],['f_wallw',X0,Y1+22],['f_walle',DOOR+60,Y1+22],['f_gate',DOOR,Y1+20]].map(([n,x,y])=>({n,x,y})).concat(stones.filter(s=>s!==gap).map(s=>({n:'f_st'+s.v,x:s.x,y:s.y})));obj.sort((a,b)=>a.y-b.y);

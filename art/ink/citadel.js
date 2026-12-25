@@ -1,6 +1,6 @@
 // The citadel of Rekava after dark: the soldiers' yard, the officers' yard, and the terrace where the washing hangs.
 // node citadel.js <velmar/public> [proof]   Writes public/k/*.svg and src/citadel.json, so the game walks on exactly what is drawn.
-const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/citadel';fs.mkdirSync(out+'/k',{recursive:true});
+const{small}=require('./heads');const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/citadel';fs.mkdirSync(out+'/k',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,srand}=L;const{poly,puff}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1500,H=1560,box={},C='#f7ecd2',G='#e3b04b',RED='#bf3423',SEA='#3f8a8c',SEA2='#2b6e73',SNOW='#c3c6ea',SNOW2='#8f92c8',LIT='#fbe7a8',GR='#7d80ba',GR2='#6669a6',GR3='#575896',WALL='#5b4a86',WALL2='#47386e',WALL3='#7a66a6',DARK='#2a2150',WOOD='#6b4438',WOOD2='#94604a',FIRE='#f08a34';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -80,7 +80,7 @@ PP('sewer',{coat:'#a83a34',head:'hat',hat:'#5a3a6c',beard:'#4a2f25',trim:G,seed:
 PP('havel',{coat:'#35477a',cloak:'#8e2233',head:'hair',hair:'#c9783a',beard:'#c9783a',fur:true,trim:G,item:'staff',seed:63});
 PP('serg',{coat:'#a83a34',head:'helm',beard:'#8d8a80',trim:G,item:'spear',seed:64});
 role(B,'kaz','aritz',{item:'lantern'});
-B('mhd',-16,-110,32,42,P.sava({only:'head'}));
+B('mhd',-16,-110,32,42,small('izen'));
 obj.sort((a,b)=>a.y-b.y);
 fs.writeFileSync(`${out}/../src/citadel.json`,JSON.stringify({W,H,K:{x0:0,y0:0,x1:0,y1:0,d0:0,d1:0},box,obj,solid,round,wins:[],A,T}));
 if(process.argv[3]=='proof'){fs.mkdirSync('/tmp/kv',{recursive:true});const inl=n=>fs.readFileSync(`${out}/k/${n}.svg`,'utf8').replace(/<svg[^>]*viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"[^>]*>/,(m,x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">`);

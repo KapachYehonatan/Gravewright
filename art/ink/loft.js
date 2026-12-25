@@ -21,8 +21,9 @@ const save=(n,w,h,b)=>fs.writeFileSync(`${out}/${n}.svg`,`<svg xmlns="http://www
  // the ladder
  o+=poly([[1010,300],[1024,300],[1034,560],[1018,560]],'#7a4a2f',2.4)+poly([[1120,300],[1134,300],[1130,560],[1114,560]],'#7a4a2f',2.4)+[330,384,438,492].map(y=>poly([[1012,y],[1130,y-3],[1130,y+9],[1012,y+12]],'#a5703f',2)).join('');
  save('back',1200,540,o)}
-save('izen',420,560,g(410,0,1,S.portrait(),-1));
-save('bare',420,560,g(410,0,1,S.portrait({bare:1,col:{cloak:'#7d8a70',cloakS:'#5a6650',tunic:'#e6d9b8',strap:'#e6d9b8',fur:'#cdb98c'}}),-1));
+// Izen in the looks of izens2.js. Her box starts 60 to the left of and 30 above the place where she stands. loft.ts draws the antlers she files.
+const izen=(n,o)=>fs.writeFileSync(`${out}/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -30 590 590" width="590" height="590">${L.apart(1,()=>g(200-402*1.37,22-123*1.37,1.37,require('./izens2').IZ.night.draw(o)))}</svg>`);
+izen('izen',{});izen('bare',{bare:1,stubs:0});
 // Vilte, the postwoman: broad and warm, sixty winters, a mustard kerchief, a post horn, and soup
 {const sk='#eabf94',ss='#a5533a';let o=S.portrait({bust:1,bare:1,col:{cloak:'#7a3f4c',cloakS:'#562a36',tunic:'#40604a',scarf:'#e3b04b',fur:'#b98a5a',strap:'#3a2a24',skin:sk,skinS:ss}});srand(21);
  // the kerchief behind the head

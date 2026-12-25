@@ -20,7 +20,7 @@ export class Night {
   constructor(public v: View, land: unknown = night) { this.D = land as Land; this.people(); for (let i = 0; i < 110; i++) this.flakes.push([Math.random() * 1500, Math.random() * 560, 1.4 + Math.random() * 2.4, Math.random() * 6]); }
   protected people() { this.objs = (this.D.obj as Obj[]).map(o => ({ ...o, a: 1 })); for (const [n, x, y, f] of this.folk) this.objs.push({ n, x, y, f, a: 1 }); this.objs.sort((a, b) => a.y - b.y); }
   protected names() { return ['man', 'man1', 'man2', 'old', 'old1', 'old2', 'mhd']; }
-  protected walk() { return new Walker(this.img.mhd, { coat: '#6f86ad', cloak: '#6b4a4f', dark: '#4e3238', red: '#8e2233', boot: '#4a2c22', boot2: '#5a3524', skin: '#f0d3ae', fur: '#efe3c4', hair: '#e9dfc6', hairS: '#a8946e', gold: '#c9a06a' }, true); }
+  protected walk() { return new Walker(this.img.mhd, { coat: '#54709e', cloak: '#7a4a34', dark: '#4e2d20', red: '#c42f2a', boot: '#8a6a4c', boot2: '#a07c58', skin: '#f2d8b8', fur: '#f3e3bd', hair: '#f3e3bd', hairS: '#a8946e', gold: '#c9a06a' }, true); }
   async load() { const U = this.v.U, names = [...new Set(this.objs.map(o => o.n)), ...this.names()]; this.gs = Math.min(U, 2);
     await Promise.all([(async () => { this.ground = await floor(this.dir + '/' + this.floor, this.D.W, this.D.H, this.gs); })(), ...names.map(async n => { const b = this.D.box[n]; this.img[n] = await art((this.from[n] ?? this.dir) + '/' + n, b[0], b[1], n === 'n_house' ? Math.min(U, 2) : U * 1.1, b[2], b[3]); })]);
     this.walker = this.walk(); this.walker.flip = 1; }

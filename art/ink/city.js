@@ -1,6 +1,6 @@
 // The river city, Rekava, on a pink winter morning: painted houses, a line for bread, washing over the street, and a frozen river.
 // node city.js <velmar/public> [proof]   Writes public/r/*.svg and src/city.json, so the game walks on exactly what is drawn.
-const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/city';fs.mkdirSync(out+'/r',{recursive:true});
+const{small}=require('./heads');const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/city';fs.mkdirSync(out+'/r',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,srand,pick}=L;const{poly,puff}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1900,H=1300,box={},C='#f7ecd2',G='#e3b04b',RED='#bf3423',TEAL='#2b6e73',ROSE='#d97b72',OCHRE='#e2a548',SEA='#4d9a98',MOSS='#7f9f5c',SKYB='#6b8fba',PLUM='#7a4a72',SNOW='#fbf1ea',SNOW2='#e2c3cc',PAVE='#d9b3ae',PAVE2='#b98d94',WOOD='#7d4a2a',WOOD2='#a5683a',ICE='#a9d3d2',ICE2='#7fb5bb';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -121,7 +121,7 @@ PP('picket',{coat:'#7a2f3a',head:'helm',trim:G,seed:40,item:'spear'});
 // the night on the ice: soldiers under bed sheets, and what is under the sheets
 PP('ghost',{coat:'#eef0fa',cloak:'#f7f8fd',head:'hood',kc:'#f7f8fd',trim:'#c3c6ea',item:'spear',seed:70});PP('ghost2',{coat:'#eef0fa',cloak:'#f7f8fd',head:'hood',kc:'#f7f8fd',trim:'#c3c6ea',beard:'#6b3a22',item:'spear',seed:71});
 PP('jakub',{coat:'#a83a34',head:'helm',trim:SEA,hair:'#d9a13c',beard:'#d9a13c',seed:61});PP('bared',{coat:'#a83a34',head:'helm',trim:G,beard:'#5a3524',seed:72});PP('havel',{coat:'#35477a',cloak:'#8e2233',head:'hair',hair:'#c9783a',beard:'#c9783a',fur:true,trim:G,item:'staff',seed:63});
-role(B,'tur','bidaro',{hood:1});B('mhd',-16,-110,32,42,P.sava({only:'head'}));
+role(B,'tur','bidaro',{hood:1});B('mhd',-16,-110,32,42,small('izen'));
 obj.sort((a,b)=>a.y-b.y);
 fs.writeFileSync(`${out}/../src/city.json`,JSON.stringify({W,H,K:{x0:0,y0:0,x1:0,y1:0,d0:0,d1:0},box,obj,solid,round,wins:[],quay:QUAY,glow}));
 if(process.argv[3]=='proof'){fs.mkdirSync('/tmp/cv',{recursive:true});const inl=n=>fs.readFileSync(`${out}/r/${n}.svg`,'utf8').replace(/<svg[^>]*viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"[^>]*>/,(m,x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">`);
