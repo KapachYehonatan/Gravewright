@@ -188,3 +188,5 @@
 @media (max-width:640px){#sewtabs{gap:4px}#sewtabs button:not(.rib){font-size:13.5px;padding:6px 17px 6px 12px}#sewgo{padding-left:20px;padding-right:20px}#sewm button{font-size:13.5px;white-space:nowrap}#sewk span{font-size:12px}#sewk button{width:51px}}
 #teachr{gap:12px}#teachr .rib{white-space:nowrap;flex:none}#teachn{flex:none}
 @media (max-width:620px){#teachr{gap:8px}#teachr .rib{padding:10px 30px 10px 22px}#teachn{gap:6px}#teachn i{width:7px;height:7px}}
+#foe .st,#foe .nx{padding:0 10px;white-space:nowrap}#foe .st.no{color:#b9ab97}#foe .st.no .sg{opacity:.6}#foe .nx.gr{background:#a3251a;color:#fff6e0}#hem .mo em{right:-6px;top:-6px;bottom:auto;width:auto;min-width:20px;padding:0 4px;border-radius:10px;font-style:normal}.u.mute .ap{opacity:.3}.u.mute b:after{content:" \00b7 silenced";color:#f58a6c;font-size:.86em}
+#foe small{flex-wrap:wrap;max-width:calc(100vw - var(--l) - var(--r) - 172px)}

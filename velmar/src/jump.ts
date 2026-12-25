@@ -49,7 +49,7 @@ export const JUMPS: Jump[] = [
   { id: 'fight-boardback', group: 'Battles', name: 'The Boardback', note: 'A shell with a name on it', far: 2, at: [1700, 1360], run: 'board', cards: ['spell', 'finds'] },
   { id: 'fight-jays', group: 'Battles', name: 'Pocket Jays', note: 'Two thieves', far: 2, at: [2150, 1980], run: 'jays', cards: ['thief', 'finds'] },
   { id: 'fight-heron', group: 'Battles', name: 'The Ladle Heron', note: 'Three ladles of water', far: 2, at: [1180, 1360], run: 'heron', cards: ['bucket', 'finds'] },
-  { id: 'seam', group: 'Battles', name: 'The Seam', note: 'A trial of the new battles: sew patterns, and wake the animals on your cloak', far: 2, at: [2010, 1866], run: 'seam', cards: ['stances', 'seam', 'asleep', 'ripped', 'nextblow', 'golden', 'twice', 'b_grab', 'b_wave', 'b_great', 'b_trick'] },
+  { id: 'seam', group: 'Battles', name: 'The Seam', note: 'A trial of the new battles: sew patterns, and wake the animals on your cloak', far: 2, at: [2010, 1866], run: 'seam', cards: ['types', 'stances', 'seam', 'asleep', 'match', 'ripped', 'golden', 'twice', 'b_grab', 'b_wave', 'b_great'] },
   { id: 'fight-unburied', group: 'Battles', name: 'The Unburied', note: 'With every truth from the valley', far: 2, at: [2010, 1866], run: 'lord', cards: ['turns', 'strike', 'parry', 'stances', 'next', 'wary', 'answer', 'wise', 'repeat', 'hem', 'satchel'] },
   { id: 'fight-extra-man', group: 'Battles', name: 'The Extra Man', note: 'He copies your attacks', far: 2, at: [330, 1946], run: 'straw', flags: { smet: 1 }, cards: ['echo', 'order'] },
   { id: 'fight-midday', group: 'Battles', name: 'Mistress Thirst', note: 'Three bodies, one shadow', far: 2, at: [360, 950], run: 'noon', flags: { jug: 1 }, cards: ['shadow', 'water'] },

@@ -3,28 +3,27 @@
 import { MOTIFS, cells, patch } from './hem'; import { Sort, sign, SORT } from './glyph'; import { Pt, shape, line, lozenge, at, INK, ctx } from './pen'; import type { Kit, Hero, Arm } from './kit'; import { ARMS, WHERE } from './kit'; import { S } from './sound';
 /** One stitch. A golden one, earned with the truth, counts as any sign. */
 export type Stitch = Sort | 'gold';
-export type Waking = { pat: [Sort, Sort, Sort]; dmg: number; text: string };
+export type Waking = { pat: [Sort, Sort, Sort]; text: string };
+/** What an awake motif gives. None of them does damage of its own: they change what comes after. */
 export const WAKE: Record<string, Waking> = {
-  wolf: { pat: ['quick', 'heavy', 'quick'], dmg: 190, text: 'The wolf bites the enemy. If the enemy is off balance, the wolf bites a second time.' },
-  antler: { pat: ['wile', 'heavy', 'quick'], dmg: 200, text: 'The antler strikes the enemy hard, and knocks the enemy off balance.' },
-  cradle: { pat: ['quick', 'wile', 'quick'], dmg: 90, text: 'The cradle gives Izen and Bidaro 55 health each. If one of them has fallen, that one gets up again.' },
-  thorn: { pat: ['heavy', 'wile', 'heavy'], dmg: 190, text: 'The thorn stings the enemy. During the enemy\u2019s next attack, every blow you parry does 70 damage to the enemy.' },
-  owl: { pat: ['wile', 'quick', 'wile'], dmg: 190, text: 'The owl strikes the enemy. During the enemy\u2019s next attack there are no tricks, and you have much more time to parry.' },
-  hare: { pat: ['quick', 'quick', 'quick'], dmg: 170, text: 'The hare kicks the enemy. Whoever sewed the last stitch has another turn at once.' } };
+  wolf: { pat: ['quick', 'heavy', 'quick'], text: 'The next ability that hits does double damage.' },
+  antler: { pat: ['wile', 'heavy', 'quick'], text: 'Heavy abilities do 25% more damage for the rest of the battle. Adds up to 75%.' },
+  cradle: { pat: ['quick', 'wile', 'quick'], text: 'Heals Izen and Bidaro by 45, and revives a fallen hero.' },
+  thorn: { pat: ['heavy', 'wile', 'heavy'], text: 'The enemy does 15% less damage for the rest of the battle. Adds up to 45%.' },
+  owl: { pat: ['wile', 'quick', 'wile'], text: 'In the enemy\u2019s next attack, you have much more time to parry, and there are no false starts.' },
+  hare: { pat: ['quick', 'quick', 'quick'], text: 'Whoever uses the last ability of the pattern gets another turn at once.' } };
 const fits = (seam: Stitch[], pat: Sort[]) => seam.length <= pat.length && seam.every((s, i) => s === 'gold' || s === pat[i]);
 /** The motif that this seam wakes, if it is complete. When a golden stitch fits several, the first one on the hem wakes. */
 export const woken = (hem: string[], seam: Stitch[]) => seam.length < 3 ? '' : hem.find(m => m in WAKE && fits(seam, WAKE[m].pat)) ?? '';
 /** Whether the seam can still become this motif. */
 export const open = (m: string, seam: Stitch[]) => m in WAKE && fits(seam, WAKE[m].pat);
-// ---- the five kinds of blow
-export type Blow5 = 'cut' | 'grab' | 'wave' | 'great' | 'trick';
-export const BLOW: Record<Blow5, string> = { cut: 'Cut', grab: 'Grab', wave: 'Wave', great: 'Great blow', trick: 'Trick' };
+// ---- normal blows, and the three special ones
+export type Blow5 = 'cut' | 'grab' | 'wave' | 'great';
 const K = 'stroke="#1f1613" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"', B: Record<Blow5, string> = {
   cut: `<path d="M5 27C8 14 16 6 28 4 23 13 17 22 5 27Z" fill="#f58a6c" ${K}/>`,
   grab: `<path d="M8 29 5 17C4 13 8 12 9 15L10 18 9 7C9 3 13 3 13.5 7L14.5 15 15 4.500C15 1 19 1 19 5L19 15 21 7C22 4 26 5 25 9L23.500 18 26 15C28 13 31 15 29 18L23 29Z" fill="#c79bd6" ${K}/>`,
   wave: `<path d="M2 27C6 27 5 8 17 6 26 5 29 13 24 16 25 12 20 11 18 14 15 19 20 26 30 27Z" fill="#7fb6dc" ${K}/>`,
-  great: `<path d="M16 1 20 11 31 16 20 21 16 31 12 21 1 16 12 11Z" fill="#e0543a" ${K}/><path d="M16 10 22 16 16 22 10 16Z" fill="#f7ecd2"/>`,
-  trick: `<path d="M5 27C8 14 16 6 28 4 23 13 17 22 5 27Z" fill="#1f1613" stroke="#f6cf62" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="4 3.4"/>` };
+  great: `<path d="M16 1 20 11 31 16 20 21 16 31 12 21 1 16 12 11Z" fill="#e0543a" ${K}/><path d="M16 10 22 16 16 22 10 16Z" fill="#f7ecd2"/>` };
 export const blow = (k: Blow5) => `<svg class="sg" viewBox="0 0 32 32" aria-hidden="true">${B[k]}</svg>`;
 // ---- what the player sees of it
 const GOLD = '<svg class="sg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="#f6cf62" stroke="#1f1613" stroke-width="2.6" stroke-linejoin="round"/></svg>';
