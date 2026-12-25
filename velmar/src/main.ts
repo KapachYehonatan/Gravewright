@@ -360,17 +360,19 @@ async function toChurch() {
   card('What the Snow Covers'); await pause(1900); await scene(start29); if (wanted('witness')) await teach('witness'); void nextQuestion();
 }
 let asked: Ask29 | null = null;
+/** The question stays in sight until it is answered, with the candles that are left. */
+function showAsk() { const box = $('quest'), row = document.createElement('span'), text = document.createElement('span'); row.className = 'cn'; for (let i = 0; i < 4; i++) { const e = document.createElement('i'); if (i >= Ch!.lights) e.className = 'x'; row.append(e); } text.textContent = asked!.text; box.replaceChildren(text, row); box.classList.add('on'); }
 /** Somebody on the benches asks. Then Izen looks for the one who knows, or has to answer alone. */
 async function nextQuestion() {
   const c = Ch!, f = L.flags, room = room29(f), q = ASKS29.find(e => !f['a29_' + e.id]); c.frozen = true; if (!q) { $('quest').classList.remove('on'); c.asking = ''; await scene(rise29); return void toThawed(); }
   asked = q; c.asking = Object.entries(CALL29).find(([, n]) => n === q.by)![0]; const o = c.who(c.asking); c.face(o.x); S.rap(); await scene(s => s.tell(q.by, q.text)); if (!room.some(w => q.right[w] && !Object.values(CALLED29(f)).includes(w))) { await scene(s => none29(s, q)); f['a29_' + q.id] = 99; c.asking = ''; return void nextQuestion(); }
-  $('quest').textContent = q.text; $('quest').classList.add('on'); c.frozen = false;
+  showAsk(); c.frozen = false;
 }
 /** The person who answered a question sits down again and is not asked twice. */
 const CALLED29 = (f: Record<string, number>) => Object.fromEntries(ASKS29.filter(q => f['a29_' + q.id] && f['a29_' + q.id] < 99).map(q => [q.id, room29(f)[f['a29_' + q.id] - 1]]));
 function churchAct(id: string) {
   const c = Ch!, f = L.flags, q = asked; if (!q || c.frozen) return true; const name = id === 'varpa' ? 'Varpa' : id === 'bidaro' ? 'Bidaro' : WHO28.find(w => w.id === id)!.name; c.face(c.who(BODY[id]).x); if (Object.values(CALLED29(f)).includes(id)) { void scene(s => s.tell(name, 'I have said what I know. Now it is somebody else\u2019s turn.')); return true; }
-  let how = 0; $('quest').classList.remove('on'); void scene(async s => { if (await s.ask('Izen', q.text, [`Ask ${name} to answer.`, 'Somebody else.'])) return; how = q.right[id] ? 1 : 2; if (how === 1) await answer29(s, q, id); else { f.wrong29 = (f.wrong29 ?? 0) + 1; c.snuff(); S.dodge(); buzz('wrong'); await wrong29(s, id, c.lights); if (!c.lights) { await loud29(s); c.lights = 2; } } }).then(() => { if (how === 1) { S.glint(); buzz('good'); c.asking = ''; void nextQuestion(); } else $('quest').classList.add('on'); }); return true;
+  let how = 0; $('quest').classList.remove('on'); void scene(async s => { if (await s.ask('Izen', q.text, [`Ask ${name} to answer.`, 'Somebody else.'])) return; how = q.right[id] ? 1 : 2; if (how === 1) await answer29(s, q, id); else { f.wrong29 = (f.wrong29 ?? 0) + 1; c.snuff(); S.dodge(); buzz('wrong'); await wrong29(s, id, c.lights); if (!c.lights) { await loud29(s); c.lights = 2; } } }).then(() => { if (how === 1) { S.glint(); buzz('good'); c.asking = ''; void nextQuestion(); } else showAsk(); }); return true;
 }
 /** Out of the door, and into the last battle. */
 async function toThawed() { save(); const w = T.skip.shift(); if (w !== undefined) return void fromThawed(w); S.sting(); void fight('winter'); }
