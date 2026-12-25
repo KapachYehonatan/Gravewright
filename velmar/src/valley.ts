@@ -24,7 +24,7 @@ const SPOTS: Spot[] = [
   { id: 'l2', x: 262, y: 684, r: 68, verb: 'letter', label: 'Read', name: 'The seventh autumn', text: 'They say the white stag keeps the horned children. I came to ask it for one of them back.' },
   { id: 'l3', x: 985, y: 262, r: 68, verb: 'letter', label: 'Read', name: 'The eleventh autumn', text: 'From here I can see my own windows, all of them lit. In eleven years I have never found yours.' },
   { id: 'l4', x: 1942, y: 1338, r: 68, verb: 'letter', label: 'Read', name: 'The second autumn', text: 'The miller asked who I was writing to. I said nobody. It is the worst thing I have ever said.' },
-  { id: 'gate', x: 2010, y: 436, r: 80, verb: 'talk', label: 'Look', name: 'The gate of the Odolars', text: 'Locked from the inside. Nine names are carved along the top. The last was chiselled out, but not well. An R is left at the start, and VAN at the end.' },
+  { id: 'gate', x: 2010, y: 436, r: 80, verb: 'talk', label: 'Look', name: 'The gate of the Odolars', text: 'Locked from the inside. Nine names are carved along the top. The last was chiselled out, but not well. A B is left at the start, and ZAR at the end.' },
   { id: 'lych', x: 2100, y: 572, r: 70, verb: 'talk', label: 'Look', name: '', text: '' },
   { id: 'posts', x: 1856, y: 1686, r: 52, verb: 'talk', label: 'Look', name: 'The skull posts', text: 'The skulls face inward, towards the graves. Nobody put them here to keep us out.' },
   { id: 'river', x: 1316, y: 742, r: 62, verb: 'motif', label: 'Pick up', name: 'The river', text: 'A scrap of linen, caught on a stone above the water. Somebody embroidered it with great patience.' },

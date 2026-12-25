@@ -3,7 +3,7 @@
 export type Truth = { id: string; note: string };
 export const TRUTHS: Record<string, Truth> = {
   miller: { id: 'gloves', note: 'He was buried in white gloves, with a ring on.' },
-  gate: { id: 'name', note: 'A name was cut out of the Odolars\u2019 gate. It began with R and ended in VAN.' },
+  gate: { id: 'name', note: 'A name was cut out of the Odolars\u2019 gate. It began with B and ended in ZAR.' },
   posts: { id: 'posts', note: 'The skulls around the field face inward, towards the graves.' },
   vesna: { id: 'stag', note: 'Liepa says that the white stag always knows where to go.' },
   radim: { id: 'captain', note: 'Ramas has heard that an Adarri captain lies in Knockmoor. He did not see it himself.' } };
@@ -13,7 +13,7 @@ export type Ask = { ask: string; key: string; answer: string; say?: string; half
 export const ASKS: Ask[] = [
   { ask: 'Beast, they said. Bury the beast.', key: 'gloves', answer: 'A lord. Yes. These were hands.', say: 'You were a lord of this valley.', half: ['You were never a beast.', 'No? Then what was I?'], wrong: ['You were a captain of the Adarri.', 'You were the white stag.'] },
   { ask: 'Why will the field not let me go?', key: 'posts', answer: 'Afraid? Of me?', say: 'They were afraid that you would come back.', half: ['There are skulls all around you.', 'I can see them. But why?'], wrong: ['You are being punished for what you did.', 'You are guarding this place from us.'] },
-  { ask: 'Then who is it that lies here?', key: 'name', answer: 'Beltzar. I was Beltzar.', say: 'Beltzar Odolar.', half: ['The ninth of the Odolars.', 'Nine of us. Yes. And my name?'], wrong: ['Roman Odolar.', 'Ratimir Odolar.'] }];
+  { ask: 'Then who is it that lies here?', key: 'name', answer: 'Beltzar. I was Beltzar.', say: 'Beltzar Odolar.', half: ['The ninth of the Odolars.', 'Nine of us. Yes. And my name?'], wrong: ['Bittor Odolar.', 'Baltasar Odolar.'] }];
 /** The giant asks for nothing. It wants to be spoken to kindly, and it can only listen when nothing grows on it. A song does it, and so does the right line of the father's letter. */
 export const CRIES: Ask[] = [
   { ask: 'The giant is crying. Nobody ever called for it.', key: '', answer: 'The giant stops to listen.', say: 'My child', wrong: ['The wheat was good', 'She said that you were dead', 'I did not ask to see you'] },
