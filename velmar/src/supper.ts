@@ -4,7 +4,7 @@ import { COURSES, END, NAME, Said } from './talk22';
 const $ = (i: string) => document.getElementById(i)!, look = (id: string, x: number, y: number, r: number, label: string): Look => ({ id, x, y, r, label, name: '', text: '' });
 const SEAT = land.SEAT as Record<string, number>, PAIRS = [['isil', 'ander'], ['garazi', 'irati'], ['oihan', 'nekane']], GUESTS = PAIRS.flat(), MID = PAIRS.map(([a, b]) => (SEAT[a] + SEAT[b]) / 2);
 /** How far a voice carries, how long one may stand about with a full jug, and how long a guest waits. */
-const COURT = ['k_kostas', 'k_petras', 'k_ramune', 'k_teofil', 'k_grey'], AT = [[1240], [1130, 1262]];
+const COURT = ['k_kostas', 'k_petras', 'k_ramune', 'k_teofil', 'k_grey'], AT = [[1240], [1112, 1262]];
 const EAR = 122, STAY = 13, WAIT = 11, HAND = 62;
 const long = (t: string) => 1.7 + t.length * .056;
 type Talk = { i: number; t: number; near: number; over: boolean };
@@ -33,7 +33,7 @@ export class Supper extends Night {
   private hand() { if (this.py > 520) return ''; return GUESTS.filter(n => Math.abs(this.px - SEAT[n]) < HAND).sort((a, b) => Number(b === this.thirst?.id) - Number(a === this.thirst?.id) || Math.abs(this.px - SEAT[a]) - Math.abs(this.px - SEAT[b])).find(n => n === this.thirst?.id || !this.topped.has(n)) ?? ''; }
   /** Fill the nearest cup. It is also the only good reason to stand there. */
   pour() { const n = this.hand(); if (!n || this.course < 0) return; if (this.thirst?.id === n) this.thirst = null; else this.topped.add(n); const p = PAIRS.findIndex(q => q.includes(n)); this.stay[p] = 0; this.hushed[p] = false; this.pouring = .7; this.walker.back = false; this.walker.flip = Math.sign(SEAT[n] - this.px) || 1; S.pour(); buzz('tap'); }
-  update(dt: number) { super.update(dt); this.prints.length = 0; this.cy = this.king ? 330 : 292; if (this.slide) this.slide.t = Math.min(1, this.slide.t + dt * 1.5); if (this.pouring > 0) this.pouring -= dt; if (this.course >= 0 && !this.talking && !this.frozen) this.meal(Math.min(dt, .05)); else if (this.said) this.hear(-1); }
+  update(dt: number) { super.update(dt); this.prints.length = 0; this.cy = this.king ? 352 : 292; if (this.slide) this.slide.t = Math.min(1, this.slide.t + dt * 1.5); if (this.pouring > 0) this.pouring -= dt; if (this.course >= 0 && !this.talking && !this.frozen) this.meal(Math.min(dt, .05)); else if (this.said) this.hear(-1); }
   private meal(dt: number) {
     const near = this.beside, C = COURSES[this.course]; this.clock += dt;
     for (let p = 0; p < 3; p++) {
@@ -54,8 +54,8 @@ export class Supper extends Night {
   protected places() {
     if (this.course < 0) { super.places(); return; } const n = this.hand(), id = n && 'pour_' + n; if ((this.near?.id ?? '') === id) return; this.near = n ? look(id, SEAT[n], 330, HAND, 'Pour') : null; const b = $('act'); if (n) { (b.firstElementChild as HTMLImageElement).src = 'a/i_jug.svg'; b.lastElementChild!.textContent = 'Pour'; b.classList.add('on'); } else b.classList.remove('on');
   }
-  heads() { return this.course >= 0 ? [] : super.heads(); }
-  protected over() { if (this.king) return void at(this.px, this.py, 1, () => { // a curtain for a robe, and a crown of pastry
+  heads() { return this.king ? this.objs.filter(o => COURT.includes(o.n)).map(o => ({ n: o.n, x: o.x - this.cx + this.v.W / 2, y: o.y - this.cy + 270 - 112, d: 0 })) : this.course >= 0 ? [] : super.heads(); }
+  protected over() { if (this.king) return void at(this.px, this.py, 0, () => { // a curtain for a robe, and a crown of pastry
       shape([[-7, -66], [-19, -58], [-25, -30], [-27, 0, 1], [-9, 0, 1], [-6, -34], [0, -58, 1], [6, -34], [9, 0, 1], [27, 0, 1], [25, -30], [19, -58], [7, -66]], '#b8352c', 2.4); for (const q of [-1, 1]) { line([[q * 10, -52], [q * 17, -28], [q * 19, -3]], 1.4, 0, .4, '#7f1f1c'); dot(q * 13, -47, 2, '#e8b13c'); }
       shape([[-11, -96, 1], [-15, -113, 1], [-7, -106, 1], [0, -119, 1], [7, -106, 1], [15, -113, 1], [11, -96, 1], [0, -93]], '#e3a653', 2.4); for (const x of [-6, 0, 6]) dot(x, -99.5, 1.7, '#6e2449'); }); if (!this.walker.serve) return; // the jug, held out while the wine runs
     const f = this.walker.flip, k = Math.max(0, this.pouring) / .7; at(this.px + f * 15, this.py - 47, f * (k > 0 ? .9 * Math.sin(k * 3.14) : 0), () => { shape([[-6, 11, 1], [-9, 1], [-5, -9], [5, -9], [9, 1], [6, 11, 1]], '#b8352c', 2.2); lozenge(0, 1, 4, 0, '#f6e9c8', '#e8b13c'); });

@@ -6,7 +6,7 @@ const file=`${out}/../src/supper.json`,land=JSON.parse(fs.readFileSync(file)),bo
 const CREAM='#f6e9c8',GOLD='#e8b13c',RED='#b8352c',WOOD='#7a4a2c';
 const B=(n,x,y,w,h,b)=>{fs.writeFileSync(`${out}/su/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`);box[n]=[w,h,-x,-y]};
 const K=1.14,Man=(n,o,extra='')=>B(n,-44,-160,92,170,g(0,0,K,P.person({walk:0,...o})+extra));
-const chalk=[[-5.4,-14],[5,-14]].map(([x,y])=>flat(puff(x,y,3.2,4,7,.12),'#fbf7ea')+dot(x+1,y+7,.9,'#fbf7ea')+dot(x-2,y-7,1,'#fbf7ea')).join('');
+const chalk=[[-5.4,-14],[5,-14]].map(([x,y])=>flat(puff(x,y,2.7,3.2,7,.2),'#fbf7ea')+dot(x+1,y+7,.9,'#fbf7ea')+dot(x-2,y-7,1,'#fbf7ea')).join('');
 Man('k_kostas',{coat:'#4f7a4a',coat2:'#2f5230',hair:'#a8623a',beard:'#a8623a',trim:GOLD,seed:31},chalk);
 Man('k_petras',{coat:'#35477a',coat2:'#232f57',hair:'#a8623a',trim:RED,seed:32});
 Man('k_ramune',{skirt:'#6b4a78',coat:'#8d6a9c',coat2:CREAM,head:'kerchief',kc:CREAM,hair:'#5b2f22',trim:RED,seed:33});
@@ -17,3 +17,5 @@ Man('k_teofil',{coat:'#8f7d5c',coat2:'#6d5d42',hair:'#3a2a24',hat:'fur',trim:'#5
 const glove=[-14,15].map(x=>shape([[x-3.4,-44],[x-3,-37],[x+3,-37],[x+3.4,-44]],'#2f3642',{w:1.2})+shape(puff(x,-45,4.6,2.4,7,.15),CREAM,{w:1})).join('');
 Man('k_grey',{skirt:'#6a7078',coat:'#8a9098',coat2:'#5b6169',head:'kerchief',kc:'#a9adb3',hair:'#7d8791',trim:'#8a9098',seed:12},glove);
 fs.writeFileSync(file,JSON.stringify(land));
+// Gabija also stands beside the road in Medune
+{const m=`${out}/../src/lhotka.json`,l=JSON.parse(fs.readFileSync(m));l.box.gabija=box.gabija;l.from.gabija='su';fs.writeFileSync(m,JSON.stringify(l))}

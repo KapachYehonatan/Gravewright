@@ -11,7 +11,7 @@
 //   The woman in grey: "I wash linen"                    -> gloves indoors, soft hands, "my mountain"      -> Lady Garazi, who was cut in the fifteenth year of the war
 // king31 1 agreed / 2 to 4 before case one to three / 5 all heard / 6 over. used31_<thing> spent. r31_<case> what was decided. kend 1 Gabija / 2 empty chair / 3 as before
 import type { Stage } from './talk';
-type F = Record<string, number>; const S = 'Izen', G = 'Gabija', K = 'Kostas', P = 'Petras', R = 'Ramune', TE = 'Teofil', W = 'A woman in grey', Z = 'Lady Garazi';
+type F = Record<string, number>; const S = 'Izen', G = 'Gabija', K = 'Kostas', P = 'Petras', R = 'Skaiste', TE = 'Teofil', W = 'A woman in grey', Z = 'Lady Garazi';
 export type Thing = 'bread' | 'knife' | 'salt' | 'candle' | 'cup';
 export const THINGS: { id: Thing; name: string; says: string }[] = [
   { id: 'bread', name: 'Bread', says: 'Share' }, { id: 'knife', name: 'Knife', says: 'Divide' }, { id: 'salt', name: 'Salt', says: 'You are lying' },
@@ -78,11 +78,11 @@ const DOOR: Record<string, [number, Rule]> = {
 const BOOTS: Record<string, [number, Rule]> = {
   'bread:k_ramune': [1, async ({ tell }) => { await tell(G, 'The king shares with you. He pays the twenty zor himself.'); await tell('', 'Gabija counts them out of the housekeeping box, very slowly, one by one. Teofil bows, and backs out of the room. He takes small steps, with the left foot always behind.'); await tell(R, 'I thank the king. But I would sooner have known where they are.'); }],
   'bread:k_teofil': [3, async ({ tell }) => { await tell(G, 'The king says: share. She pays ten, and you forget the other ten.'); await tell(TE, 'A wise king.'); await tell(R, 'Half of a wrong thing.'); await tell('', 'She lays ten zor on the table. One of them is a button.'); }],
-  'knife': [3, async ({ tell }) => { await tell(G, 'The king says: divide it. Ten zor each.'); await tell(TE, 'I am to pay as well? For what?'); await tell('', 'He asks it a little too loudly. But nobody follows it up, and Ramune pays for half a pair of boots that she will never see again.'); }],
+  'knife': [3, async ({ tell }) => { await tell(G, 'The king says: divide it. Ten zor each.'); await tell(TE, 'I am to pay as well? For what?'); await tell('', 'He asks it a little too loudly. But nobody follows it up, and Skaiste pays for half a pair of boots that she will never see again.'); }],
   'salt:k_teofil': [2, async s => { await s.tell(G, 'The king says that you are lying.'); await s.tell(TE, 'I? Where? It is all in the list!'); await s.tell(G, 'The king is not looking at your list. He is looking at your feet.'); await boots(s); }],
   'salt:k_ramune': [3, async ({ tell }) => { await tell(G, 'The king says that you are lying.'); await tell('', 'Gabija says it so softly that she has to say it twice.'); await tell(R, 'Then he is a king like the others.'); await tell('', 'She puts the twenty zor on the table, turns round, and goes.'); }],
   'candle:k_teofil': [2, async s => { await s.tell(G, 'The king asks you to step into the light.'); await boots(s); }],
-  'candle:k_ramune': [1, async ({ tell }) => { await tell(G, 'The king asks you to step into the light.'); await tell('', 'Ramune steps forward. Her shoes are made of bark and string. Even the collector looks at them for a long time.'); await tell(TE, 'There may be a mistake in the list. I shall write that they were stolen.'); await tell(R, 'Were they?'); await tell(TE, 'Good night, Your Majesty.'); }],
+  'candle:k_ramune': [1, async ({ tell }) => { await tell(G, 'The king asks you to step into the light.'); await tell('', 'Skaiste steps forward. Her shoes are made of bark and string. Even the collector looks at them for a long time.'); await tell(TE, 'There may be a mistake in the list. I shall write that they were stolen.'); await tell(R, 'Were they?'); await tell(TE, 'Good night, Your Majesty.'); }],
   'cup:k_teofil': [1, async ({ tell }) => { await tell(G, 'The king says that you owe her something.'); await tell(TE, 'The army owes nobody anything.'); await tell(G, 'He did not mean the army.'); await tell('', 'The collector puts down his list, and counts twenty zor into her hand. He is in a great hurry to get out.'); }],
   'cup:k_ramune': [3, async ({ tell }) => { await tell(G, 'The king says that you owe it.'); await tell(R, 'He walked in them for forty days, and then he did not walk any more. That is half a zor a day.'); await tell('', 'She pays. She does not curse anybody, and that is worse.'); }]
 };
