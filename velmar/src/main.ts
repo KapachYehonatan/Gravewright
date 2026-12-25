@@ -558,7 +558,7 @@ async function fiveSeals() {
 async function toVillage() {
   const f = L.flags, first = !f.vil; if (!Vi) { Vi = new Village(V, f); villageReady = Vi.load(); } L.frozen = true; L.joy = [0, 0]; $('walk').classList.remove('on'); if (Pa) Pa.frozen = true;
   await cover(async () => { await villageReady; const c = Vi!; mode = 'village'; Pa = null; passReady = null; M = null; marshReady = null; f.here = 7; c.settle(); if (f.wait) c.put(1530, 722); else c.put(130, 1186); setMusic('village'); $('act').classList.remove('on'); $('walk').classList.add('on'); $('walk').classList.remove('dark'); for (let i = 0; i < 60; i++) c.update(1 / 30); c.frozen = false; });
-  card('Elurbide'); save(); if (first) { const c = Vi!; c.frozen = true; await pause(1700); c.frozen = false; await scene(airing); } else if (f.wait && !f.after17) await scene(verdict); save();
+  card('Elurbide'); save(); if (first) { const c = Vi!; c.frozen = true; await pause(1700); c.frozen = false; await scene(airing); } else if (f.wait && !f.after17) await scene(verdict); else if (f.hid === 1 && f.h33_kid0 && f.h33_rokas && f.h33_srna) { await pause(600); await scene(three33); Vi!.settle(); } else if (f.hid === 3) { await pause(600); await found33(f.hend - 1); } save();
 }
 /** In the round house nothing can be seen. Two cords, and three things to find with one finger. */
 async function roundHouse() {
@@ -590,7 +590,11 @@ function hideAct(id: string) {
   if (f.hid === 2 && ASK33[id]) return tell(ASK33[id]); if (id === 'bench') return tell(s => s.tell('Oreina', 'We are not saying anything. Look at the snow.'.replace('We are', f.h33_srna ? 'I am' : 'They are'))); return false;
 }
 async function ekia33() {
-  const c = Vi!, f = L.flags; let on = false, k = 0; await scene(async s => { on = await knock33(s); }); if (!on) { save(); return; } S.glint(); c.frozen = true; await scene(async s => { k = await inside33(s); if (k === 0) await told33(s); });
+  const c = Vi!; let on = false, k = 0; await scene(async s => { on = await knock33(s); }); if (!on) { save(); return; } S.glint(); c.frozen = true; await scene(async s => { k = await inside33(s); if (k === 0) await told33(s); }); await found33(k);
+}
+/** The end of the game, from the moment when Ekia is found. Also goes on from here if the app was closed in between. */
+async function found33(k: number) {
+  const c = Vi!; c.frozen = true;
   const put = (n: string, x: number, y: number, flip: number) => { c.objs = c.objs.filter(o => o.n !== n); c.objs.push({ n, x, y, f: flip, a: 1 }); c.objs.sort((a, b) => a.y - b.y); }, calm = () => { for (let i = 0; i < 40; i++) c.update(1 / 30); };
   await cover(() => { c.settle(); if (k === 0) { put('ekia', 1588, 742, 1); c.put(1544, 730); } else if (k === 1) { put('rys', 902, 576, -1); c.put(838, 584); } else { put('vydra', 432, 588, -1); c.put(382, 592); } calm(); }); await scene([father33, finds33, secret33][k]);
   await cover(() => { c.settle(); put('srna', 1310, 934, -1); put('kid0', 1268, 908, 1); put('rokas', 1262, 966, 1); put('ekia', 1336, 966, -1); c.put(1394, 972, -1); calm(); }); await scene(s => hide33(s, async n => { await cover(() => { const [x, y, d] = [[1746, 692, -1], [1122, 1100, 1], [1430, 1066, 1]][n]; c.put(x, y, d); c.objs = c.objs.filter(q => !['ekia', 'srna', 'kid0', 'rokas'].includes(q.n)); calm(); }); }, async () => { await cover(() => { for (const [o, a, b] of [['ekia', 44, 8], ['srna', 76, -14], ['kid0', 70, 16], ['rokas', 104, 4]] as [string, number, number][]) put(o, c.px + a, c.py + b, -1); }); }));
