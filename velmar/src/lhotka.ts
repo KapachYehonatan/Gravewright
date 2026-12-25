@@ -1,15 +1,17 @@
 // Medune, in a false spring: eight doors along a wet road. People stand in front of their houses and wait for a bag to be opened.
 import { Night, Look } from './night'; import { Pt, line, dot, lozenge, nib } from './pen'; import type { View } from './view'; import { Walker } from './walker'; import land from './lhotka.json';
 type F = Record<string, number>; const look = (id: string, x: number, y: number, r: number, label: string): Look => ({ id, x, y, r, label, name: '', text: '' });
+const LATER = ['hynek', 'alois', 'beta', 'dora'];
 export class Medune extends Night {
   day = true; soot = '#7d8f52'; dir = 'lh'; floor = 'f_ground'; from = land.from as Record<string, string>; looks: Look[] = []; /** How far the evening has come. */ dusk = 0; falling = false; private bees = Array.from({ length: 9 }, (_, i) => i * 1.7);
   constructor(v: View, public f: F) { super(v, land); this.watch = []; this.title = false; this.flags = { out: 1 }; this.settle(); this.px = 110; this.py = 800; }
   protected names() { return ['mhd', 'turh', 'ludmila', 'simon', 'hynek', 'alois', 'rosa', 'katka', 'beta', 'dora', 'anna', 'vojta']; }
   protected walk() { return new Walker(this.img.mhd); }
   /** After sunset on the last evening, until somebody has answered the company. */ get night() { return !!this.f.after19 && !this.f.after20; }
+  /** Everybody is out on the road. Before that, only those who were outside anyway: a few faces first, and then the rest. */ get crowd() { const f = this.f; return f.after20 || ['ludmila', 'simon', 'rosa', 'katka', 'anna', 'vojta'].filter(n => f['v19_' + n]).length > 1; }
   settle() {
     if (this.night) { this.dusk = 1; this.folk = [['turh', 200, 850, 1], ['ludmila', 430, 706, -1], ['alois', 1770, 672, -1], ['rosa', 2086, 676, 1], ['anna', 2070, 1160, 1], ['vojta', 2130, 1158, -1]]; this.people(); this.looks = [...this.folk.map(([n, x, y]) => look(n === 'turh' ? 'turl' : n, x, y + 10, n === 'anna' || n === 'vojta' ? 40 : 56, 'Talk')), look('shrine', 980, 884, 60, 'Look'), look('ford', 40, 780, 62, 'Go out')]; return; }
-    const f = this.f, near = !!f.l19_pear; this.folk = [['turh', 200, 850, 1], ['ludmila', 424, 690, -1], ['simon', 700, 694, 1], ['hynek', 1262, 682, 1], ['alois', 1770, 672, -1], ['rosa', 2072, 676, 1], ['katka', 2292, 706, -1], ['beta', near ? 742 : 600, near ? 1120 : 1146, 1], ['dora', near ? 838 : 1050, near ? 1120 : 1146, -1], ['anna', 1890, 1160, -1], ['vojta', f.vojta ? 2000 : 2150, f.vojta ? 1164 : 1156, -1]]; this.people();
+    const f = this.f, near = !!f.l19_pear; this.folk = [['turh', 200, 850, 1], ['ludmila', 424, 690, -1], ['simon', 700, 694, 1], ['hynek', 1262, 682, 1], ['alois', 1770, 672, -1], ['rosa', 2072, 676, 1], ['katka', 2292, 706, -1], ['beta', near ? 742 : 600, near ? 1120 : 1146, 1], ['dora', near ? 838 : 1050, near ? 1120 : 1146, -1], ['anna', 1890, 1160, -1], ['vojta', f.vojta ? 2000 : 2150, f.vojta ? 1164 : 1156, -1]]; if (!this.crowd) this.folk = this.folk.filter(([n]) => !LATER.includes(n)); this.people();
     this.looks = [...this.folk.map(([n, x, y]) => look(n === 'turh' ? 'turl' : n, x, y + 10, 56, 'Talk')), look('shrine', 980, 884, 60, 'Look'), look('back', 34, 780, 56, 'Go back'), look('on', 2350, 790, 60, 'Look'), look('pond', 1290, 960, 60, 'Look'), look('nest', 1640, 640, 46, 'Look')];
   }
   put(x: number, y: number, flip = 1) { this.px = x; this.py = y; this.cx = x; this.cy = y; this.near = null; this.walker.back = false; this.walker.flip = flip; }

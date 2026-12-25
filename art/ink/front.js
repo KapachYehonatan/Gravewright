@@ -75,6 +75,12 @@ Man('matej',{coat:'#8e2f55',cloak:'#4b3f86',hair:'#d9a94a',trim:MINT,seed:5},0,'
 Man('prokop',{coat:'#26204a',cloak:'#c23a55',hair:'#3a2a30',trim:G,fur:true,seed:9},0,'',1.04);
 Man('tekla',{skirt:'#6d3f68',coat:'#c98f4a',coat2:C,hair:'#f0ebf6',trim:MINT,fur:true,seed:2});
 const pass=JSON.parse(fs.readFileSync(`${out}/../src/pass.json`));for(const n of['turb','mhd']){box[n]=pass.box[n];from[n]=n==='mhd'?'r':'p'}
+// the scarecrow from Amberlow, if he was sent here
+{const coat=fs.readFileSync(`${out}/v/straw.svg`,'utf8').replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,''),SH='#fbf6ff';
+ const crow=g(20,-88,1,shape([[-8,0],[-3,-9],[6,-8],[14,-3,1],[5,3]],'#2a2130',{w:1.2})+dot(-3,-6,1.1,C)+line([[-8,-3],[-13,-1]],2.4,{col:G})),cap=shape([[-13,-136],[-9,-140],[0,-141],[10,-139],[13,-136],[4,-133],[-5,-134]],SH,{w:1.4})+shape([[-34,-85],[-28,-90],[-19,-89],[-14,-86],[-24,-82]],SH,{w:1.3});
+ const fork=line([[-31,4],[-31,-112]],4.6,{taper:[0,0]})+line([[-31,4],[-31,-112]],2.4,{taper:[0,0],col:'#a9713f'})+[-38,-31,-24].map(x=>line([[-31,-106],[x,-114],[x,-132]],2.6,{taper:[0,.4]})).join('');
+ const lamp=line([[31,-72],[31,-56]],1.6)+shape([[24,-56,1],[38,-56,1],[37,-38,1],[25,-38,1]],'#ffd27a',{w:1.8})+dot(31,-46,4.4,G)+line([[23,-57],[31,-62],[39,-57]],2.2);
+ B('straw',-46,-150,92,160,fork+coat+cap+crow);B('strawl',-46,-150,92,160,coat+cap+crow+lamp)}
 obj.sort((a,b)=>a.y-b.y);
 fs.writeFileSync(`${out}/../src/front.json`,JSON.stringify({W,H,K:{x0:0,y0:0,x1:0,y1:0,d0:0,d1:0},box,from,obj,solid,round,wins:[],cover}));
 if(process.argv[3]=='proof'){fs.mkdirSync('/tmp/pv',{recursive:true});const inl=(k,d='q')=>fs.readFileSync(`${out}/${d}/${k}.svg`,'utf8').replace(/id="c(\d+)"/g,(m,i)=>`id="${k}${i}"`).replace(/url\(#c(\d+)\)/g,(m,i)=>`url(#${k}${i})`).replace(/<svg[^>]*viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"[^>]*>/,(m,x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">`);const all=[...obj,{n:'jasan',x:320,y:760},{n:'osika',x:180,y:900},{n:'turb',x:110,y:800},{n:'kuba',x:2250,y:985},{n:'blazek',x:2200,y:670},{n:'vilem',x:2080,y:680},{n:'matej',x:2030,y:880},{n:'prokop',x:2300,y:760},{n:'tekla',x:1200,y:630}].sort((a,b)=>a.y-b.y);

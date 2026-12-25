@@ -77,6 +77,12 @@ export async function vilem({ tell, L }: Stage) {
   const f = L.flags, Q = 'Bugnis'; if (f.s_vilem) { await tell(Q, 'Ta, ta, tam! In the middle! Blazas falls asleep there, so I had to do something about it.'); return; }
   await tell(Q, 'Password! Oh. You are not one of ours. You are not one of theirs either. What is the password for that?'); if (!f.tek) return; await tell(S, 'How does the middle of the song go?'); await tell(Q, 'That is where the drum comes in! I am the drum! Ta, ta, tam!'); Snd.phrase([64, 67, 69]); await tell('', 'It climbs like somebody running up a ladder.', 'You have written down Bugnis\u2019s middle.'); f.s_vilem = 1;
 }
+/** The Extra Man from Amberlow, if Izen sent him to the front. */
+export async function straw18({ tell, L }: Stage) {
+  const f = L.flags; if (f.v18_straw) { await tell('', 'He salutes, with the wrong hand. The crow holds on.'); return; } f.v18_straw = 1;
+  await tell('', 'A soldier with a hay fork stands beside the wall, very straight. There is snow on his hat, and a crow on his shoulder. You know that coat.'); await tell(S, 'You marched all the way.'); await tell('', 'He salutes, with the wrong hand. Straw falls out of the sleeve, and he tucks it back in.');
+  await tell('Bugnis', 'You know the Extra Man? He is the best of us! He never sleeps, he never complains, and he gives me his soup.'); await tell('Bugnis', 'He got four arrows in the chest in his first week. He brought them back to me in a bundle.'); await tell(S, 'Has nobody told you what he is?'); await tell('Bugnis', 'We all know. But nobody says it aloud. The clerk would want a real one.');
+}
 export async function boxes({ tell, L }: Stage) { L.flags.boxes = 1; await tell('', 'Three boxes of arrows, opened today. The feathers are still white. There are more arrows here than there are nights left in this winter.'); await tell(S, 'For a night on which nobody shoots.'); }
 export async function matej({ tell, ask, L }: Stage) {
   const f = L.flags, Q = 'Lankas'; if (f.sig) { await tell(Q, 'On the last stroke. I keep hoping that I will go deaf before it comes.'); return; }
@@ -137,5 +143,6 @@ export const EVE18: Record<string, (f: F) => string[]> = {
   kuba: f => [f.front === 1 || f.front === 4 ? 'They brought dried mushrooms. For my soup. I did not know what to say, so I shouted at them for coming late.' : 'Soup? Nobody is hungry today.'],
   vilem: f => [f.front === 1 || f.front === 4 ? 'Their horn is a girl! She says that my drum is \u201cnot the worst\u201d. That is good, is it not?' : 'I never got to drum. Blazas says that I should be glad.'],
   matej: f => [f.front === 1 ? 'The lieutenant has written down my name. He has beautiful handwriting. I do not care.' : f.front === 4 ? 'I did not shoot. I wanted you to know that. I did not say anything either.' : f.front === 2 ? 'My arms hurt. I have never been so glad about anything.' : 'I aimed at the snowman. We all did, I think. Nobody talks about it.'],
+  straw: f => [f.front === 1 || f.front === 4 ? 'He stands in the middle of the field, between the two lines, with his arms out. Somebody has hung a lantern on one of them.' : 'He is still on guard. The crow has gone to sleep.'],
   prokop: f => [f.front === 3 ? 'The houses will be content. I shall write that it was dark.' : 'I shall have to report this. Five seals, and not one of them knows what to do with a song.', 'Do you know what they will ask me? Not how many fell. They will ask who began it.'],
   turb: f => [f.front === 1 || f.front === 4 ? 'I went down there without my hood. A man asked me whether I would like a sausage. I have been thinking about it all morning.' : 'I heard the bells from up here. I knew that it was you. You always pull too hard.', 'When you go to those houses, you will not go alone. I have a hood.'] };

@@ -27,6 +27,7 @@ export async function ashore({ L, tell, ask }: Stage, c: City) {
     if (await ask(S, 'The whole quay has stopped working, and is looking at you.', ['The captain cut that bell off himself.', 'Ask me again after noon, on the bridge.'])) { f.accuse = 2; await tell('Milda', 'That is not an answer. But you say it as if it were heavy. Well. I can wait until noon.', 'You have kept to yourself what you know about the captain.'); }
     else { f.accuse = 1; await tell('', 'Nobody shouts. That is what frightens you. One after the other they turn round, and look up at the hill.'); await tell('Simas', 'Then I did hear it. I heard it, and he told me that I had been asleep.'); await tell(M, 'Tomorrow they will all want to come to the bridge. And they will not bring lanterns.', 'The lower town knows what the captain did.'); }
   }
+  if (knows(f)) { if (f.accuse === 1) { await tell(B, 'But it was food! Who sinks food?'); await tell(M, 'Somebody who is waiting for us to open the barricade. A town with forty sacks can wait until spring. A town with none cannot.'); } else { await tell(T, 'Why does a man sink bread?'); await tell(S, 'Because a hungry town opens its gates sooner. I will tell them. But not tonight, with so many stones lying about.'); } }
   await tell(M, 'Go to bed, all of you. The dead are asleep, and so are my eleven. Tomorrow at noon somebody wants to talk.', 'Dana will wake Izen before noon.'); f.noon1 = 1;
 }
 /** What people say on the quay once the river is quiet. */
