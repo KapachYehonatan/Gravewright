@@ -32,9 +32,9 @@ export class Feast {
   private hoods: Img[][] = [];
   /** Bidaro's hood, up or down. */ private hood(on: boolean) { (this.tur.rig as Human).heads = this.hoods[on ? 0 : 1]; }
   async load(heads: { sava: Img[]; tur: Img[]; bared: Img[]; antler: Img }) {
-    const f = this.L.flags, px = this.v.U * 1.15; this.sava = new Actor(new Human(BARE.sava, heads.sava), { ...SAVA, ...DANCE }, 520, 0, px); this.tur = new Actor(new Human(BARE.tur, heads.tur, heads.antler), { ...TUR, ...DANCE }, 236, -26, px); this.hoods = [heads.tur, heads.bared]; this.sava.loop('idle', this.beat * 2); this.tur.loop('idle', 3);
+    const f = this.L.flags, px = this.v.A * 1.15; this.sava = new Actor(new Human(BARE.sava, heads.sava), { ...SAVA, ...DANCE }, 520, 0, px); this.tur = new Actor(new Human(BARE.tur, heads.tur, heads.antler), { ...TUR, ...DANCE }, 236, -26, px); this.hoods = [heads.tur, heads.bared]; this.sava.loop('idle', this.beat * 2); this.tur.loop('idle', 3);
     const names = ['danek', 'woman', 'elder', 'petr', 'zorka', 'bohdan', 'lidka', 'miller', ...(f.noon === 2 ? ['agata'] : []), ...(f.post === 1 ? ['miro'] : []), ...(f.salt ? ['pedlar'] : [])];
-    await Promise.all(names.map(async n => { const q = this.L.img[n]; const scale = this.v.U * 2.1; this.dolls[n] = await art('v/' + n, q.w, q.h, scale, q.ax, q.ay); }));
+    await Promise.all(names.map(async n => { const q = this.L.img[n]; const scale = this.v.A * 2.1; this.dolls[n] = await art('v/' + n, q.w, q.h, scale, q.ax, q.ay); }));
     const back = names.filter(n => n !== 'elder'); this.crowd = back.map((n, i) => ({ n, img: this.shade(this.dolls[n]), x: 40 + i * 1120 / (back.length - 1), y: GY - 46 + (i % 2) * 15, k: 1.42, f: i % 2 ? 1 : -1, ph: i * .37 % 1 })); this.crowd.push({ n: 'elder', img: this.dolls.elder, x: 1010, y: GY - 2, k: 1.75, f: -1, ph: 0 }); this.crowd.sort((a, b) => a.y - b.y);
   }
   /** The guests stand outside the light, so that the dancers are easy to see. */

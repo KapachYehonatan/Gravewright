@@ -21,8 +21,8 @@ export class Night {
   protected people() { this.objs = (this.D.obj as Obj[]).map(o => ({ ...o, a: 1 })); for (const [n, x, y, f] of this.folk) this.objs.push({ n, x, y, f, a: 1 }); this.objs.sort((a, b) => a.y - b.y); }
   protected names() { return ['man', 'man1', 'man2', 'old', 'old1', 'old2', 'mhd']; }
   protected walk() { return new Walker(this.img.mhd, { coat: '#54709e', cloak: '#7a4a34', dark: '#4e2d20', red: '#c42f2a', boot: '#8a6a4c', boot2: '#a07c58', skin: '#f2d8b8', fur: '#f3e3bd', hair: '#f3e3bd', hairS: '#a8946e', gold: '#c9a06a' }, true); }
-  async load() { const U = this.v.U, names = [...new Set(this.objs.map(o => o.n)), ...this.names()]; this.gs = Math.min(U, 2);
-    await Promise.all([(async () => { this.ground = await floor(this.dir + '/' + this.floor, this.D.W, this.D.H, this.gs); })(), ...names.map(async n => { const b = this.D.box[n]; this.img[n] = await art((this.from[n] ?? this.dir) + '/' + n, b[0], b[1], n === 'n_house' ? Math.min(U, 2) : U * 1.1, b[2], b[3]); })]);
+  async load() { const U = this.v.A, names = [...new Set(this.objs.map(o => o.n)), ...this.names()]; this.gs = this.v.G;
+    await Promise.all([(async () => { this.ground = await floor(this.dir + '/' + this.floor, this.D.W, this.D.H, this.gs); })(), ...names.map(async n => { const b = this.D.box[n]; this.img[n] = await art((this.from[n] ?? this.dir) + '/' + n, b[0], b[1], n === 'n_house' ? this.v.G : U * 1.1, b[2], b[3]); })]);
     this.walker = this.walk(); this.walker.flip = 1; }
   /** Turn towards whoever is speaking. */
   face(x: number) { this.walker.back = false; this.walker.vy = 0; this.walker.flip = Math.sign(x - this.px) || 1; }

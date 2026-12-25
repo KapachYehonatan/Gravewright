@@ -13,9 +13,9 @@ export class Crag {
   people: { n: string; x: number; y: number; f?: number }[] = []; /** Bags that have been picked up. */ taken = new Set<string>(); onDeck: (d: number) => void = () => {}; onSee: (id: string) => void = () => {}; onHaul: () => void = () => {}; onDanger: (d: Danger) => void = () => {};
   constructor(public v: View) {}
   async load() {
-    const B = land.box as Record<string, number[]>, u = this.v.U, names = ['stone', 'ice', 'loose', 'sack', 'ignat', 'tur', 'rider', 'bare', 'fallen', 'post', 'hole', 'horse'], one = async (n: string) => { const [w, h, ax, ay] = B[n]; this.img[n] = await art('g/' + n, w, h, u * 1.15, ax, ay); };
+    const B = land.box as Record<string, number[]>, u = this.v.A, names = ['stone', 'ice', 'loose', 'sack', 'ignat', 'tur', 'rider', 'bare', 'fallen', 'post', 'hole', 'horse'], one = async (n: string) => { const [w, h, ax, ay] = B[n]; this.img[n] = await art('g/' + n, w, h, u * 1.15, ax, ay); };
     // the wall is one drawing, cut into pieces that a phone can hold
-    const i = new Image(); i.src = 'a/g/wall.svg'; const face = (async () => { await i.decode(); const n = 6, s = Math.min(u, 2.2), h = H / n; for (let k = 0; k < n; k++) { const cv = document.createElement('canvas'); cv.width = Math.ceil(W * s); cv.height = Math.ceil(h * s) + 1; const c = cv.getContext('2d')!; c.setTransform(s, 0, 0, s, 0, -k * h * s); c.drawImage(i, 0, 0, W, H); this.wall[k] = { cv, w: W, h: cv.height / s, ax: 0, ay: -k * h }; await new Promise(r => setTimeout(r)); } })();
+    const i = new Image(); i.src = 'a/g/wall.svg'; const face = (async () => { await i.decode(); const n = 6, s = Math.min(u, Math.max(2.2, this.v.G)), h = H / n; for (let k = 0; k < n; k++) { const cv = document.createElement('canvas'); cv.width = Math.ceil(W * s); cv.height = Math.ceil(h * s) + 1; const c = cv.getContext('2d')!; c.setTransform(s, 0, 0, s, 0, -k * h * s); c.drawImage(i, 0, 0, W, H); this.wall[k] = { cv, w: W, h: cv.height / s, ax: 0, ay: -k * h }; await new Promise(r => setTimeout(r)); } })();
     await Promise.all([face, ...names.map(one), art('f/mhd', 32, 42, u * 1.25, 16, 110).then(m => { this.walker = new Walker(m); })]);
   }
   /** Stand on one of the ledges. */
