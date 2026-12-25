@@ -40,10 +40,10 @@ export async function milaAfter({ L, tell }: Stage) { const f = L.flags; await t
 /** What the people in the square say after dark. Most of it is about the ferryman. */
 export const EVE: Record<string, (f: F) => string[]> = {
   marta: () => ['They wanted to hang up their lanterns. I said that there is nothing to celebrate. The seven-year-old said that this is why.'],
-  lukas: () => ['Vavrin the ferryman? They say that he took the grain barge upriver and sold it. I crossed with that man for thirty years. Once he ran after me through the whole market, to give me back a button.'],
+  lukas: () => ['Vavrin the ferryman? They say that he took the grain barge upriver and sold it. I crossed with that man for thirty years.', 'Once he ran after me through the whole market, to give me back a button.'],
   nela: f => [f.bread === 1 && !f.b_nela ? 'Ten. I have put a lantern in the window for them. It is the wrong time to save oil.' : 'Eleven. I have put a lantern in the window for them. They argue about whose it is, and that is a good sign.'],
   oskar: () => ['It was Vavrin, friend! The ferryman! Forty sacks of our grain on his barge, and in the morning he was gone. The captain himself came down and told us. Would a captain lie?'],
-  stefan: f => [f.stefan ? 'My head? It is still on, thank you. I would say the same thing again. I would only say it from further away.' : 'I was on the wall that night, when the ferry went. I heard its bell. It rang very fast, and then it did not ring any more. I told the captain. He said that I had been asleep.'],
+  stefan: f => [f.stefan ? 'My head? It is still on, thank you. I would say the same thing again. I would only say it from further away.' : 'I was on the wall that night, when the ferry went.', 'I heard its bell. It rang very fast, and then it did not ring any more. I told the captain. He said that I had been asleep.'],
   baker: () => ['Forty sacks. Do you know how many loaves that is? I do. I know it every night, at about the same time.'], bruno: () => ['I have hung out a lantern in the shape of a seal. Two children have asked me whether it is a turnip.'],
   ivka: f => [f.jakub ? 'He said that? He aims for the roof? Then I was right. I told the midwife that nobody can miss so badly for a whole winter.' : 'No snowballs today. I have been looking up since noon. My neck hurts, and it is his fault.'] };
 
@@ -104,5 +104,5 @@ export async function tide({ L, tell }: Stage, c: City) {
   } else {
     await tell('', 'And nobody is there. You have told them that nobody would come.'); await tell('', 'Only Mila is standing on the quay, with a wooden paddle in her hand. The eleven sick people are asleep behind her.'); await tell(M, 'You hung out that they would stay.'); await tell(S, 'He said that he had not sealed it.'); await tell(M, 'And you took that for a no. Yes. I know how that happens.'); await tell(V, 'One washerwoman. Forward.');
   }
-  await tell('', 'Then the ice speaks. It is a low sound, as long as the river, and everybody hears it with their feet.'); c.hurry(); await tell(T, 'Sava. Come off the ice. That is not the cold.'); await tell('', 'Something is knocking. It knocks from below, slowly, like somebody who has been waiting at a door for forty-four days.', 'This is as far as the story goes for now.');
+  await tell('', 'Then the ice speaks. It is a low sound, as long as the river, and everybody hears it with their feet.'); c.hurry(); await tell(T, 'Sava. Come off the ice. That is not the cold.'); await tell('', 'Something is knocking. It knocks from below, slowly, like somebody who has been waiting at a door for forty-four days.'); await tell(M, 'Forty-four days. That is when the ferry went down... when the ferry left. Vavrin?');
 }

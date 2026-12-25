@@ -26,6 +26,20 @@ export const VIGIL: Ask[] = [
   { key: '', ask: 'I was told to keep them burning.', answer: 'Who will show them the way?' },
   { key: '', ask: 'Nobody comes to a dark house.', answer: 'I waited. Tell them that I waited' },
   { key: '', ask: 'I am so tired. Is it morning?', answer: 'Oh. How quiet it is' }];
+/** The ferryman asks for three things, and each can only be answered by somebody who has listened in the city.
+ *    what is said of him   he stole the grain   Lukas: thirty years, and a button carried back through the whole market
+ *    the bell              nobody heard it      Stefan was on the wall and heard it; the captain said that he had been asleep
+ *    the boat              the ice took it      the bell hangs in the soldiers' stable, and its rope has been cut */
+export const DROWNED: Ask[] = [
+  { ask: 'What do they call me now, up there?', key: 'button', answer: 'The button. It was a good button.', say: 'The man who carried a button back to Lukas.', half: ['An honest man.', 'That is kind. Who says so?'], wrong: ['The man who sold forty sacks of grain.', 'Nobody talks about you any more.'] },
+  { ask: 'I rang and rang. Did nobody hear?', key: 'rang', answer: 'Then I was not alone. Not quite.', say: 'Stefan heard you, up on the wall.', half: ['Somebody must have heard it.', 'Must have. Yes. I said that too.'], wrong: ['Your bell had no rope. You never rang.', 'They were all asleep. Even the wall.'] },
+  { ask: 'The water came from below. Why?', key: 'cut', answer: 'He stood there and held my lantern.', say: 'The captain sank you. He kept your bell.', half: ['Somebody made a hole in your boat.', 'I heard the axe. But whose axe?'], wrong: ['The ice pushed through the planks.', 'You had loaded too many sacks.'] }];
+/** What Sava has found out about him. Not on any map: it depends on who was asked. */
+export const drowned = (f: Record<string, number>): Truth[] => [
+  ...(f.v_lukas ? [{ id: 'button', note: 'Lukas says that Vavrin once ran after him through the whole market, to give back a button.' }] : []),
+  ...(f.v_stefan ? [{ id: 'rang', note: 'Stefan heard the ferry\u2019s bell from the wall. It rang very fast, and then it stopped. The captain told him that he had been asleep.' }] : []),
+  ...(f.bell0 || f.v_picket ? [{ id: 'cut', note: 'The ferry\u2019s bell hangs in the soldiers\u2019 stable. Its rope has been cut.' }] : []),
+  ...(f.v_oskar ? [{ id: 'sold', note: 'Oskar says that Vavrin stole the grain. He has it from the captain.' }] : [])];
 export const DRILL: Ask[] = [
   { ask: 'He is watching your hands.', key: 'Ground arms!', answer: 'He puts the fork down. He looks at his hands.' },
   { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },
