@@ -88,6 +88,7 @@ Man('vojta',{coat:'#a8703c',hair:'#6b3a26',beard:'#6b3a26',trim:TEAL,seed:18},1.
 role(B,'turh','bidaro',{hood:1});
 const pass=JSON.parse(fs.readFileSync(`${out}/../src/pass.json`));box.mhd=pass.box.mhd;from.mhd='r';
 obj.sort((a,b)=>(a.z??a.y)-(b.z??b.y));
+box.petr=[64,150,32,140]; // Linas is copied over from the valley by build.mjs
 fs.writeFileSync(`${out}/../src/lhotka.json`,JSON.stringify({W,H,K:{x0:0,y0:0,x1:0,y1:0,d0:0,d1:0},box,from,obj:obj.map(({n,x,y,z})=>z===0?{n,x,y,z}:{n,x,y}),solid,round,wins:[]}));
 if(process.argv[3]=='proof'){fs.mkdirSync('/tmp/pv',{recursive:true});const inl=(k,d='lh')=>fs.readFileSync(`${out}/${d}/${k}.svg`,'utf8').replace(/id="([\w]+)"/g,(m,i)=>`id="${k}${i}"`).replace(/url\(#(\w+)\)/g,(m,i)=>`url(#${k}${i})`).replace(/<svg[^>]*viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"[^>]*>/,(m,x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">`);
  const all=[...obj,...[['ludmila',400,690],['simon',860,680],['hynek',1262,676],['alois',1740,668],['rosa',2090,672],['katka',2180,700],['beta',540,1140],['dora',1060,1140],['anna',1900,1160],['vojta',2110,1150],['turh',60,790]].map(([n,x,y])=>({n,x,y}))].sort((a,b)=>(a.z??a.y)-(b.z??b.y));

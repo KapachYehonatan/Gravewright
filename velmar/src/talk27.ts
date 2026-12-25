@@ -49,5 +49,5 @@ export async function bank27({ tell, ask, L, hide }: Stage) {
   await tell(T, 'They will notice that nothing happens. Then they will write another one. Five rings, a bit of wax. They have a whole cupboard full of paper.'); await tell(S, 'Then it is not enough to stop a letter.');
   const n = await ask(S, 'In sixty years nobody has told both sides the same thing on the same day.', ['Somebody should write to them.', 'Everybody who knows something should be there.']);
   await tell(T, n ? 'All in one place? The laundress, the steward, your old woman, and my people?' : 'You carry letters. You do not write them.'); await tell(S, n ? 'There is a church in the middle, between the lines. It has two doors.' : 'I have never written one of my own. I did not know whom to.');
-  await tell(P, 'Will you show me how one does the L the right way round?'); await tell('', 'You break a piece of charcoal in two, and give him the bigger half.', 'This is where the story stops for now.'); f.after27 = 1;
+  await tell(P, 'Will you show me how one does the L the right way round?'); await tell('', 'You break a piece of charcoal in two, and give him the bigger half.'); await tell(T, 'There is a schoolmaster in Medune. He has chalk, eleven empty tables, and nobody to shout at.'); f.after27 = 1;
 }

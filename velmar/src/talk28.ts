@@ -1,23 +1,85 @@
-// "Five Seals". The river bank, the evening after the ice broke. (Plan only: nothing here is connected to the game yet.)
-// 1 Needs: "Faster Than the Thaw" (after27). It cannot be played earlier: Izen has to know every secret first, because each letter is made out of one.
-// 2 Story: an order of the houses is only believed with five seals. Izen has no ring. So Izen writes five letters, and closes each with a thing that only one person in the world will understand. They call people to the church between the lines. Forks: whom to write to (five letters, eight people), how each letter begins, what closes it. Endings: how many come, and whether they dare to speak.
-// 3 New to a player: why five (Linas asks, Izen explains the five houses again), where the church is (Bidaro), why wax is no use to Izen (Linas: "Whose ring is that?"), how the writing board works (one card).
-// 4 Gain: every quest of the game comes back as one small thing in the hand; the first letters that the courier writes; and the choice of who will be in the room at the end.
+// "Five Seals". The schoolroom of Medune, on the evening after the ice broke. Izen writes letters for the first time.
+// 1 Needs: "Faster Than the Thaw" (after27). It cannot be played earlier: Izen has to know the secrets first, because each letter is made out of one.
+// 2 Story: nobody believes an order without five seals, so Izen sends five letters, and closes each with a thing that only one person will understand. They call people to the church between the lines. Two letters go to Dana and to Aritz. The other three are the player's choice. Forks: whom to write to, the first line, the seal. How many come, and whether they dare to speak, is carried into the last quest.
+// 3 New to a player: why five seals (Linas asks), where the church is (Bidaro), why Izen has no ring (Linas), what each person and each thing is (said on the page as soon as it is pressed), the writing table (one card).
+// 4 Gain: the whole game comes back as nine small things in the hand; the first letters that the courier writes; and the choice of who will be in the room at the end.
 //
-// The paper: the back of the war order if Izen has it (order > 1), so that everybody who turns the page sees what was planned. Otherwise birch bark.
-// Each letter has a first line (one of three) and a seal (one of the things in the satchel).
-//   both right     the person comes, and will speak      one right     comes, but stays beside the door      none     does not come
+// k28_<id> 2 comes and will speak / 1 comes, but stays beside the door / 0 does not come (only those who were written to); n28 how many come; after28 1 done
 //
-// To check against the game before writing: where Aritz and Dana are after the town fled, and which of these people a player can have lost.
-//   Who            the seal                                   the line that is true for them                 where it was learned
-//   Dana           a thread of the scarf, from the bird       the words that Daina said (f.words)            the prologue; the washing lines
-//                  without feet
-//   Aritz          the river stone out of the box             the box was empty                              Here Lies Nobody
-//   Mother Esku    a chip of plum wood                        one child was not cut                          Two Hundred and Fifty Caps
-//   Hontza         a knotted cord. She is blind, so the       the twelfth cord has an end                    Nobody Missed Them
-//                  words do not matter, and the player can know it
-//   Vejas          the yellow seal                            the ten have lain down                         Ten, and One (only if vgo is 3)
-//   Morta          a red splinter                             he had a name on a board                       Flour from the Dead
-//   Zenbar         the first cap                              your father gave you a name                    A Fever, They Say
-//   Lady Garazi    a candle stump                             you sat down beside the door                   A Fever, They Say (sat24)
-export {};
+// Who        the seal                       the line that is true for them            where it was learned
+//   Dana     thread from the scarf          the words she says at parting             the prologue; the last plank of Urgau
+//   Aritz    river stone out of the box     only a stone, and no full stop            Here Lies Nobody; the gift on the bridge
+//   Esku     plum wood                      once you could not do it                  Two Hundred and Fifty Caps
+//   Hontza   knotted cord (she is blind)    the twelfth cord                          Nobody Missed Them
+//   Morta    red splinter                   Rimkus                                    Flour from the Dead
+//   Zenbar   the first cap                  Beltzar                                   Two Hundred and Fifty Caps
+//   Garazi   candle stump                   the headaches                             A Fever, They Say
+//   Vejas    yellow seal                    the ten are lying still                   The Last Post (only if he promised to come: vgo 3)
+import type { Stage } from './talk';
+type F = Record<string, number>; const S = 'Izen', T = 'Bidaro', P = 'Linas', AL = 'Rastis';
+export type Who28 = { id: string; name: string; where: string; note: (f: F) => string; seal: string; right: number; lines: (f: F) => string[]; must?: boolean; when?: (f: F) => boolean; shy?: (f: F) => boolean };
+/** What Daina said when she gave her child away, and what Dana says without noticing. */
+const WORDS = ['Stay warm. Stay quiet. Stay alive.', 'There is nothing wrong with you.', 'I will come and find you.'];
+export const WHO28: Who28[] = [
+  { id: 'dana', name: 'Dana', where: 'Urgau, in the marsh', must: true, seal: 'thread', right: 1, note: () => 'The laundress of Hirubi. When we parted she said something that I had only ever heard from Mother Esku.', lines: f => ['The commander sends you his washing.', `\u201c${WORDS[f.words ?? 0]}\u201d Who said it first?`, 'I know who you are, and I will tell everybody.'] },
+  { id: 'aritz', name: 'Aritz', where: 'the citadel of Hirubi', must: true, seal: 'stone', right: 2, note: () => 'My father. He has written to a grave for nineteen years. He never ends a sentence, because a full stop is for people who are sure.', lines: () => ['Your letters have been delivered. All of them.', 'You must come. It is your fault.', 'There was only a stone in the box'] },
+  { id: 'esku', name: 'Mother Esku', where: 'on the road', seal: 'plum', right: 0, note: f => 'She cut two hundred and forty-nine children, and raised the one she did not cut.' + (f.esku === 3 ? ' She has promised to say it aloud.' : ' She has never said it to anybody but me.'), lines: () => ['Once, you could not do it. Tell them why.', 'Nobody needs to know what you did.', 'Two hundred and fifty children want an answer.'], shy: f => f.esku === 1 },
+  { id: 'hontza', name: 'Hontza', where: 'Elurbide, in the mountains', seal: 'cord', right: 1, note: () => 'She keeps the winters of the Adarri on cords, and reads them with her fingers. She is blind, so somebody will read my line to her.', lines: () => ['We have found your stolen children.', 'I have seen the caps that belong to the twelfth cord.', 'Come and see it with your own eyes.'] },
+  { id: 'zenbar', name: 'Zenbar', where: 'Bostorre', seal: 'cap', right: 2, note: f => 'The steward of the Odolars. He counts everything. ' + (f.child === 3 ? 'He has read his own box, and he has the keys now.' : 'He does not know whose son he is.'), lines: () => ['You have made a mistake in your books.', 'I am the eighth courier, and I am still alive.', 'Your father was called Beltzar. He named you himself.'] },
+  { id: 'garazi', name: 'Lady Garazi', where: 'Bostorre', seal: 'candle', right: 0, note: f => 'Iron. Every spear comes out of her mountain. Her head aches, always in the same two places.' + (f.sat24 ? ' On the night of the birth she sat down beside the door.' : ''), lines: () => ['Here, and here. I know why it hurts.', 'Your spears have killed enough people.', 'Your grandchild needs a doctor.'] },
+  { id: 'morta', name: 'Morta', where: 'Amberlow', seal: 'splinter', right: 1, note: f => 'She bakes every Friday, for a son who has fallen.' + (f.mboard ? ' She walked up to the great house with his board, and ten others went with her.' : ' The mill was grinding boards like his to flour.'), lines: () => ['The house will pay you forty zor.', 'His name was Rimkus. Say it there.', 'Your son died for Velmar.'], when: f => !!(f.job7 || f.morta || f.mboard) },
+  { id: 'vejas', name: 'Vejas', where: 'Medune, the barn', seal: 'yellow', right: 2, note: () => 'He carried his friend out of the river, and then he ran. He said that he would speak when I send him the right seal.', lines: () => ['Deserters are pardoned today.', 'Ten men are still waiting for you.', 'The ten are lying still. Now you can talk.'], when: f => f.vgo === 3 },
+];
+export type Thing28 = { id: string; name: string; note: string };
+export const THINGS28: Thing28[] = [
+  { id: 'thread', name: 'Thread', note: 'From the birds in the lining of my scarf. The last bird has no feet. Somebody ran out of time.' },
+  { id: 'stone', name: 'River stone', note: 'It lay in a grave, wrapped in a blanket, so that the box would not be too light.' },
+  { id: 'plum', name: 'Plum wood', note: 'The tip of a carved antler. It lay in my box under the chapel, and it fooled everybody.' },
+  { id: 'cord', name: 'Knotted cord', note: 'One knot, and nothing beside it. That is how one writes down somebody who is missing.' },
+  { id: 'cap', name: 'A baby\u2019s cap', note: 'From the first box of all. Year one, the stag of Odolar.' },
+  { id: 'candle', name: 'Candle stump', note: 'It burned in a corridor in Bostorre, until a child cried.' },
+  { id: 'splinter', name: 'Red splinter', note: 'Red boards are for the fallen. This one was found under a millstone.' },
+  { id: 'yellow', name: 'Yellow wax', note: 'Beeswax from Bitute. In Medune, a letter with a yellow seal is about somebody who did not come home.' },
+  { id: 'coin', name: 'One zor', note: 'A coin. Everybody understands it, and nobody in particular.' },
+];
+export const here28 = (f: F) => WHO28.filter(w => !w.when || w.when(f));
+/** 2 comes and speaks, 1 stays beside the door, 0 does not come. The two parents always come. */
+export const comes = (w: Who28, line: number, seal: string, f: F) => { let n = +(line === w.right) + +(seal === w.seal); if (w.shy?.(f)) n = Math.min(n, 1); return w.must ? Math.max(1, n) : n; };
+export async function desk28({ tell, ask, L }: Stage) {
+  const f = L.flags;
+  await tell('', 'The schoolroom of Medune. Eleven small tables, and one big one. Linas is sitting at the front, with his tongue between his teeth, and is writing an L.'); await tell(AL, 'The other way round. No. Yes! Like that. That is an L, and it is a good one.'); await tell('', 'Linas looks at it as if it might fly away.');
+  await tell(AL, 'And you? You have been standing beside my ink for some time.'); await tell(S, 'I want to stop the war order. The next one. The houses will simply write it again.');
+  if (f.order > 1) await tell('', 'You lay the order on the table. Rastis reads it once. Then he takes off his glasses and cleans them for much too long.'); else await tell(S, 'I had the first one in my hands. Everybody across the ice, on one morning, so that nobody is left who could ask.');
+  await tell(P, 'Why does it have five seals? One would hold.'); await tell(S, 'There are five great houses. Salt, iron, wax, silver, and the stag. There is no king, so all five have to agree. With four seals it is only paper.'); await tell(AL, 'So people obey five seals. They have never asked what is written above them.');
+  await tell(S, 'Then I will write five letters. To people who each know one piece of it. They have to say it aloud, in one room, in front of both armies.'); await tell(T, 'The church between the lines. It has two doors. Nobody has used either of them for sixty years.');
+  await tell(P, 'But you have no ring.'); const n = await ask(S, 'No. A courier has a bag.', ['I will close them with something they know.', 'What would you believe, without a ring?']);
+  if (n) { await tell(P, 'My mother put a goat hair in hers. By mistake. Then I knew that it was from her.'); await tell(S, 'By mistake. Yes. Like that.'); } else await tell('', 'You empty your bag onto the big table. A thread, a stone, a cap, a bit of wax. It has become a strange collection.');
+  await tell(AL, 'I have paper for five letters, and two sheets to spare. They were meant for the spring examination.'); await tell(S, 'Two of them I know already. One goes to Dana. And one to my father.'); await tell('', 'It has grown very quiet in the schoolroom. Even the L has stopped.', 'The other three letters are yours to choose.');
+}
+/** Rastis has read all five. He does not say which. */
+export const read28 = (good: number) => good > 4 ? 'If I got one of these, I would go. In my slippers.' : good > 2 ? `I believe ${good === 4 ? 'four' : 'three'} of these. ${good === 4 ? 'One' : 'Two'} could have come from anybody.` : good ? `${good === 2 ? 'Two of these know' : 'One of these knows'} whom it is talking to. The others are only polite.`.replace('Two of these know whom it is', 'Two of these know whom they are') : 'They are well written. But I would not know that they are meant for me.';
+export async function sent28({ tell, ask, L }: Stage, ids: string[]) {
+  const f = L.flags; await tell('', 'Five letters are lying on the big table. Not one of them has a crest.'); await tell(S, 'I have carried letters for as long as I can remember. I never knew that one is afraid afterwards.'); await tell(AL, 'That is how one can tell that it was a letter.');
+  await tell(P, 'I am taking the one for the citadel. I know the bridge. I stood on it long enough.'); await tell(S, 'You do not have to.'); await tell(P, 'I know what is in it this time.');
+  await tell(T, ids.includes('hontza') ? 'And I am going up to Elurbide. That one I will read to her myself. My father is coming too. I will not ask him, I will only tell him where the door is.' : 'And I am going up to Elurbide. Without a letter. I will tell my father where the door is. Then he can be angry on the way.');
+  const n = await ask(AL, 'And what do they all have in common? What is written at the bottom?', ['\u201cIzen.\u201d Nothing else.', '\u201cA courier.\u201d']); f.sign28 = n + 1; await tell(AL, n ? 'Then they will ask which one.' : 'It is short. It will do.'); await tell(S, n ? 'The last one.' : 'It is the Adarri word for \u201cname\u201d. I think that is enough.');
+}
+type Tale = [string[], string[], string[]];
+/** How each letter arrives: nobody comes / they stay beside the door / they will speak. */
+export const ARRIVES: Record<string, (f: F) => Tale> = {
+  dana: () => [[], ['Dana reads the letter beside the soup pot in Urgau, and reads it again.', '\u201cI do not know what this wants from me,\u201d she says. But she asks Jurate for the way to the front.'], ['Dana opens the letter with wet hands. A thread falls out. She knows the colour. She dyed it herself.', 'For a while she stands there like somebody who has heard a step on the stairs. Then she takes her apron off, folds it, and leaves it on the washing board.']],
+  aritz: () => [[], ['The gate of the citadel has no key any more. Linas ties the letter to the rope on which the washing goes up.', 'Aritz reads it on the wall, in the wind. He looks for a long time to see who has sent it. Then he asks for a longer rope.'], ['The gate of the citadel has no key any more. Linas ties the letter to the rope on which the washing goes up.', 'Aritz weighs the stone in his hand. He knows how heavy the box was. He carried it himself.', 'He asks for ink. He writes one word, \u201cyes\u201d. And behind it, very carefully, a full stop.']],
+  esku: f => [['Mother Esku knows the handwriting before she has unfolded the letter. She reads it standing. Then she puts it into the stove, and stays beside it until it has burned.'], ['Mother Esku reads the letter twice, and puts it into her apron. \u201cI will come,\u201d she says to the wall. \u201cI did not say that I will talk.\u201d'], [f.esku === 2 ? 'In Elurbide everybody has stopped being afraid of the woman in grey, and she has not got used to it.' : 'Mother Esku is sitting at the side of the road, on her box, because her knees are no longer what they were.', 'The tip of a plum-wood antler falls into her lap. She carved it in one night, nineteen years ago, by a very bad light. \u201cThe left one was never any good,\u201d she says. And gets up.']],
+  hontza: () => [['Bidaro reads the letter aloud in the round house. Hontza holds out her hand for the seal, and feels it, and gives it back.', '\u201cSomebody wants something,\u201d she says. \u201cI am too old for that road.\u201d'], ['Bidaro reads the letter aloud in the round house. Hontza turns the seal over and over.', '\u201cI will come and listen,\u201d she says. \u201cListening I can do.\u201d'], ['Bidaro wants to read the letter aloud. Hontza has already found the cord. One knot, and nothing beside it.', '\u201cBe quiet, boy,\u201d she says. \u201cI am reading.\u201d Then she has the twelfth cord taken down from its hook. It takes two people to carry it.']],
+  zenbar: f => [['Zenbar enters the letter in his book. Received, one. Then he draws a line under it, and rings for the next.'], ['Zenbar reads the letter, and closes the door of his counting room. In the evening he orders a horse, and tells nobody what for. He does not write it down either.'], ['Zenbar holds the cap in his palm. It is so small that he can close his hand over it.', f.child === 3 ? 'He takes the keys of Bostorre from his belt and puts them on the table. All but one. \u201cSix cupboards,\u201d he says to the stable boy. \u201cWe need a large cart.\u201d' : 'Then he opens the great book, and turns back sixty years, to the first page. For the first time in his life, a number does not add up.']],
+  garazi: f => [['Lady Garazi has the letter read to her, and laughs at the first sentence. Nobody who was in the room laughs with her.'], ['Lady Garazi reads the letter, and presses two fingers to her forehead. \u201cHave the horses ready,\u201d she says. \u201cFor a ride. I am only going to look.\u201d'], [f.sat24 ? 'Lady Garazi finds the candle stump, and remembers the floor of that corridor, and how cold it was.' : 'Lady Garazi turns the candle stump in her fingers. Somebody sat up all night with this.', 'She reads the first line. Her hand goes up to her forehead, by itself. Then she gives an order that nobody in the mountain has ever heard: the hammers are to stop for one day.']],
+  morta: () => [['Morta puts the letter on the shelf, with the others from the great house. She has bread in the oven.'], ['Morta reads the letter, and wipes the flour from it. \u201cThat is a long way,\u201d she says. \u201cI will bring bread. Then at least I am there for something.\u201d'], ['Morta knows what it is before she has it out of the paper. She has the rest of the board on her wall.', 'She does not bake on Friday. She goes from door to door, and at every door she asks for a name.']],
+  vejas: () => [['Vejas reads the letter in the barn. In the morning he is gone, and the net he was mending is finished.'], ['Vejas reads the letter in the barn, and then once more by daylight. \u201cI can stand somewhere at the back,\u201d he says.'], ['Vejas sees the yellow seal, and sits down on the straw. He has known since that night that it would come.', 'Old Ona puts something into his hand. Two mittens, both red. \u201cSpeak up when you are there,\u201d she says. \u201cPeople at the back can never hear.\u201d']],
+};
+export async function wait28({ tell, L }: Stage, n: number) {
+  const f = L.flags; f.after28 = 1; f.n28 = n; await tell('', 'It is thawing. In Medune people hang their bedding out of the windows, and nobody says aloud what day they are counting towards.'); await tell(P, 'I have written something.'); await tell('', 'He holds out his slate. \u201cLinas\u201d, it says. The L looks the right way.');
+  await tell(S, n > 4 ? 'All five are coming.' : `${['Nobody', 'One', 'Two', 'Three', 'Four'][n]} of the five ${n === 1 ? 'is' : 'are'} coming.`); await tell(AL, n > 3 ? 'I had eleven tables, and on the first day three children came. By the winter they were full.' : 'Three children came on my first day. One of them cried. It was still a school.');
+  await tell(T, 'And you? What are you going to say in there?'); await tell('', 'Your hand is on your scarf. You had not noticed.'); await tell(S, 'I have not written that one yet.', 'This is where the story stops for now.');
+}
+/** In Medune, afterwards. */
+export const AFTER28 = { alois: 'Linas has reached the M. He says that it looks like the hills behind the mill, so he likes it.', petr: 'I can write \u201cLinas\u201d and \u201cgoat\u201d. That is almost a letter already.' };
