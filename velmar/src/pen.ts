@@ -29,8 +29,8 @@ export function ik(a: Pt, b: Pt, l1: number, l2: number, bend: number): Pt { con
 const panes: HTMLCanvasElement[] = [];
 /** Something tall stands in front of Izen. It stays whole and solid. Where it hides Izen, only the outline of the figure is drawn on it, like a chalk line. `k` runs from 0, hidden, to 1. */
 export function outline(c: CanvasRenderingContext2D, U: number, x: number, y: number, k: number, paint: (c: CanvasRenderingContext2D) => void, man: (c: CanvasRenderingContext2D) => void) {
-  paint(c); if (k < .03) return; const m = 84, s = Math.ceil(m * 2 * U);
-  const sheet = (n: number) => { const q = panes[n] ??= document.createElement('canvas'); if (q.width < s) q.width = q.height = s; const g = q.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, q.width, q.height); g.setTransform(U, 0, 0, U, (m - x) * U, (m - y) * U); return g; };
+  paint(c); if (k < .03) return; const m = 96, s = Math.ceil(m * 2 * U);
+  const sheet = (n: number) => { const q = panes[n] ??= document.createElement('canvas'); if (q.width < s || q.height < s) q.width = q.height = s; const g = q.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, q.width, q.height); g.setTransform(U, 0, 0, U, (m - x) * U, (m - y) * U); return g; };
   const flat = (g: CanvasRenderingContext2D, how: GlobalCompositeOperation, col: string) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = how; g.fillStyle = col; g.fillRect(0, 0, s, s); };
   const body = sheet(0); man(body); flat(body, 'source-in', INK);
   const thing = sheet(1); paint(thing);
