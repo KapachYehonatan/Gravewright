@@ -1,6 +1,8 @@
 import { build } from 'esbuild'; import { cpSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/f', { recursive: true }); await build({ entryPoints: ['src/main.ts'], bundle: true, minify: true, /* the list of places to jump to is for playtests: node build.mjs final leaves it out */ define: { TEST: String(process.argv[2] !== 'final') }, outfile: 'dist/game.js', target: 'es2020', format: 'iife' });
-for (const f of ['index.html', 'style.css']) cpSync(f, 'dist/' + f); cpSync('public', 'dist/a', { recursive: true }); cpSync('fonts', 'dist/f', { recursive: true });
+cpSync('index.html', 'dist/index.html');
+// style.css is written in pixels of a phone. In a larger window (tablet, computer) every one of them grows with the picture, so that text and buttons keep their size beside it. Up to 1000 x 520 nothing changes.
+writeFileSync('dist/style.css', ':root{--u:clamp(1px,min(.1vw,.1923vh),3px)}' + readFileSync('style.css', 'utf8').split(/(@media[^{]*\{)/).map((s, i) => i % 2 ? s : s.replace(/(?<![\w#.%)-])(-?(?:\d*\.)?\d+)px\b/g, 'calc($1*var(--u))')).join('')); cpSync('public', 'dist/a', { recursive: true }); cpSync('fonts', 'dist/f', { recursive: true });
 // The recorded notes travel as one script, so that they load the same way on a web page and inside the Android app.
 writeFileSync('dist/sound.js', 'SND=' + JSON.stringify(Object.fromEntries(readdirSync('samples').filter(f => f.endsWith('.mp3')).map(f => [f.slice(0, -4), readFileSync('samples/' + f, 'base64')]))));
 

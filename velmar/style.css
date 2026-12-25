@@ -231,3 +231,5 @@
 #desk .dtale p{margin:max(7px,2.4vh) 0 0;font:400 clamp(17px,5.3vh,36px)/1.2 Ku,serif}
 #desk .dtale .dend{color:#efb23e;font-family:Ru,serif}
 @media (max-height:325px){#desk .dpaper h3{display:none}}
+/* the smallest phones: the button to skip stays beside the picture, and the longest call of an enemy fits */
+@media (max-width:640px){#talef{height:min(60vh,33vw)}#ask{font-size:13px;left:calc(var(--l) + min(300px,38vw) - 6px)}}
