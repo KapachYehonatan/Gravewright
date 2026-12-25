@@ -1,0 +1,4 @@
+// node dev/small.mjs <out dir>: every pose of the small creatures, large enough to check hands, feet and joints.
+import { build } from 'esbuild'; import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs'; import fs from 'fs'; const out = process.argv[2] || '/tmp/small'; fs.mkdirSync(out, { recursive: true });
+const { outputFiles } = await build({ entryPoints: ['dev/small.ts'], bundle: true, write: false, format: 'iife' }); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1800, height: 1150 } }); p.on('pageerror', e => console.log('ERR', e.message)); await p.setContent('<body style="margin:0"></body>'); await p.addScriptTag({ content: outputFiles[0].text });
+for (const k of (process.argv[3] || 'hare,board,jay,heron').split(',')) { await p.evaluate(k => sheet(k), k); await p.screenshot({ path: `${out}/${k}.jpg`, type: 'jpeg', quality: 85 }); } await b.close();

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bloodofvelmar.game" android:versionCode="26" android:versionName="0.24.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bloodofvelmar.game" android:versionCode="27" android:versionName="0.25.0">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
   <uses-permission android:name="android.permission.VIBRATE"/>
   <application android:label="Blood of Velmar" android:icon="@mipmap/ic" android:theme="@style/Game" android:hardwareAccelerated="true" android:allowBackup="true">
