@@ -23,3 +23,16 @@ const btn=(n,c,s)=>{srand(n.length*7);const I='#1f1613';save('i_'+n,-48,-48,96,9
 const st=(p,w=4.6,c=C)=>line(p,w+3,{taper:[0,0]})+line(p,w,{taper:[0,0],col:c});
 btn('order','#35477a',shape([[-12,24,1],[-12,2],[-13,-12],[-9,-14],[-6,-4,1],[-6,-24],[-1,-26],[1,-6,1],[3,-25],[8,-24],[8,-4,1],[11,-18],[16,-16],[14,6],[10,24,1]],'#f0d3ae',{w:2.3,inside:line([[-6,2],[4,5],[12,3]],1.3)})+shape([[-15,15,1],[13,15,1],[13,27,1],[-15,27,1]],G,{w:1.9})+[[-27,-14,-20,-10],[27,-14,20,-10],[-29,3,-21,3],[29,3,21,3]].map(q=>st([[q[0],q[1]],[q[2],q[3]]],3,G)).join(''));
 btn('offer','#2b6e73',shape([[-9,-26,1],[8,-26,1],[6,-14],[20,2],[16,24],[-16,24],[-20,2],[-7,-14]],'#c2653a',{w:2.4,inside:line([[-22,0],[0,5],[22,0]],4,{col:C,taper:[0,0]})+hatch(8,-4,14,20,5,4,6,1.1)})+st([[8,-22],[20,-20],[22,-8],[16,-2]],3.4,'#c2653a')+[[-22,-20],[-28,-8],[27,14]].map(([x,y])=>shape([[x,y-7,1],[x+4.5,y+2],[x,y+6],[x-4.5,y+2]],'#9adbe0',{w:1.4})).join(''));
+
+// ---- the mill: a mother, the women who wait at the gate, a soldier who looks for one mitten, and the cart that brings the sacks
+{const board=(x,y,r=.12)=>g(x,y,1,shape([[-3.6,-8,1],[3.6,-8,1],[3.6,8,1],[-3.6,8,1]],'#c8331f',{w:1.7,inside:line([[-1.6,-4],[1.7,-4]],.9,{taper:[0,0],col:C})+line([[-1.6,0],[1.2,0]],.9,{taper:[0,0],col:C})})+line([[0,-8],[4,-14],[9,-15]],1,{taper:[0,.4]}),1,r);
+man('morta',{skirt:'#6b3f7a',coat:'#f1e6cb',coat2:'#dcc9a0',trim:'#d9702f',head:'kerchief',kc:'#d9702f',item:'basket',seed:31},'',
+  // flour up to the elbows, and a sack of it in the basket
+  shape([[10,-48],[11,-57],[17,-61],[24,-57],[26,-48],[18,-45]],'#fbf6e6',{w:1.5,inside:line([[14,-57],[18,-55],[22,-57]],1,{})})+[[-12,-52],[-9,-62],[6,-70],[-5,-40],[4,-30],[-2,-24]].map(([x,y])=>dot(x,y,1.5,'#fffaf0')).join(''));
+man('wom1',{skirt:'#2b6e73',coat:'#c9a56a',coat2:'#a5803f',trim:'#8e2233',head:'kerchief',kc:'#35477a',seed:32},'',board(15,-50));
+man('wom2',{skirt:'#3a3148',coat:'#5a4a6a',coat2:'#463a55',trim:'#e3b04b',hair:'#d8d2c2',head:'kerchief',kc:'#1f1a2b',seed:33},'',board(15,-50,-.1));
+man('watch',{coat:COAT,trim:'#e3b04b',head:'hat',hat:'#8d867c',item:'spear',hair:'#6b4a33',seed:34});
+man('ondra',{coat:'#5c6b3a',cloak:'#4a3a2a',head:'hat',hat:'#3b2f25',hair:'#2f221b',scarf:'#4d5f8e',trim:G,seed:15});
+srand(35);const wh=(x,y,r)=>dot(x,y,r,L.ink())+dot(x,y,r-3,'#a5683a')+dot(x,y,r-7,'#7d9440')+Array.from({length:7},(_,i)=>line([[x,y],[x+Math.cos(i*.9)*(r-3),y+Math.sin(i*.9)*(r-3)]],3,{taper:[0,0],col:'#7d4a2a'})).join('')+dot(x,y,4.6,L.ink())+dot(x,y,2.6,G);
+const bag=(x,y,k,c)=>g(x,y,k,shape([[-17,0],[-20,-20],[-12,-34],[-6,-38],[6,-38],[13,-33],[20,-18],[16,0]],c,{w:2.1,inside:hatch(6,-30,17,-4,7,6,9,1.1)})+shape([[-8,-37],[-10,-46,1],[0,-42],[10,-46,1],[7,-37]],c,{w:1.8})+line([[-8,-37],[0,-35],[8,-37]],2.4,{taper:[0,0],col:'#8a7a5a'})+dot(0,-31,4.6,L.ink())+dot(0,-31,3.2,'#c8331f'));
+save('v/cart',-70,-100,140,110,bag(-26,-34,.95,'#dcc08a')+bag(8,-34,1,'#cfae72')+bag(-8,-52,.86,'#e6cf9c')+shape([[-56,-46,1],[42,-46,1],[38,-20,1],[-52,-20,1]],'#a5683a',{w:2.6,inside:line([[-55,-33],[40,-33]],1.6,{taper:[0,0]})+hatch(-50,-44,36,-44,9,-1,8,1)})+[-44,-18,8,32].map(x=>dot(x,-40,1.7,L.ink())+dot(x,-27,1.7,L.ink())).join('')+line([[38,-24],[66,-6]],6,{taper:[0,.1]})+line([[38,-24],[66,-6]],3.4,{taper:[0,.1],col:'#a5683a'})+wh(-14,-15,19));}

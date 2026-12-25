@@ -3,7 +3,8 @@ import type { House } from './house'; import type { Stage } from './talk';
 const V = 'Steward Zenbar', C = 'Ramune', T = 'Bidaro';
 export async function knock({ L, tell }: Stage) {
   const f = L.flags; await tell('A voice behind the gate', 'The field did not knock last night. One had grown used to it. One notices, when an entry is missing.'); if (f.known) await tell('A voice behind the gate', 'And you are the courier with the seal. The sergeant wrote it very small, but I have good eyes.');
-  await tell(V, 'Zenbar, steward of this house. Come in, and wipe your boots. The Lady sees nobody. I see everybody.'); await tell(T, 'I will wait out here. I do not like gates.');
+  await tell(V, 'Zenbar, steward of this house. Come in, and wipe your boots. The Lady sees nobody. I see everybody.'); if (f.mill === 1 && f.mboard) { f.mgate = 1; await tell('', 'The women with the red boards stand on both sides of the gate. He has to walk between them. He looks at his shoes.'); await tell('Morta', 'Rimkus, third spears. Write it down where I can see it.'); await tell(V, 'There is an order in which such things are done, good woman.'); await tell('Morta', 'Yes. First he falls, and then you tell me. You have missed one.'); await tell('', 'He takes out his book. It takes him a long time to write one name.'); }
+  await tell(T, 'I will wait out here. I do not like gates.');
 }
 /** Each lie he can see through puts a black stone on the table. Each truth he had no right to is written down. */
 export async function question(s: Stage, H: House) {

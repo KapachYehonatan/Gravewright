@@ -26,3 +26,11 @@ export const dot = (x: number, y: number, r: number, col: string) => { c.fillSty
 export const at = (x: number, y: number, r: number, f: () => void, sx = 1, sy = sx) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(sx, sy); f(); c.restore(); };
 /** Two bones from a to b. `bend` picks the side the joint folds to. */
 export function ik(a: Pt, b: Pt, l1: number, l2: number, bend: number): Pt { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(l1 + l2 - .5, Math.max(Math.abs(l1 - l2) + 1, Math.hypot(dx, dy))), k = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))), t = Math.atan2(dy, dx) + bend * k; return [a[0] + Math.cos(t) * l1, a[1] + Math.sin(t) * l1]; }
+let pane: HTMLCanvasElement | null = null;
+/** Something tall stands in front of Izen. It is not made see-through, which looks like a mistake in a drawing made of ink. Instead a round, inked opening is cut into it. `k` runs from 0, closed, to 1. */
+export function opening(c: CanvasRenderingContext2D, U: number, x: number, y: number, k: number, paint: (c: CanvasRenderingContext2D) => void) {
+  const R = 66 * Math.min(1, k), n = 13, ring = new Path2D(), hole = new Path2D(); if (R < 3) return paint(c); for (let i = 0; i <= n; i++) { const a = i / n * 6.2832 - 1.57, b = a - Math.PI / n, X = x + Math.cos(a) * R, Y = y + Math.sin(a) * R * 1.08; if (!i) ring.moveTo(X, Y); else ring.quadraticCurveTo(x + Math.cos(b) * R * 1.2, y + Math.sin(b) * R * 1.3, X, Y); } ring.closePath();
+  hole.rect(-9999, -9999, 29999, 29999); hole.addPath(ring); c.save(); c.clip(hole, 'evenodd'); paint(c); c.restore();
+  const m = R * 1.3 + 6, s = Math.ceil(m * 2 * U), q = pane ??= document.createElement('canvas'); if (q.width < s || q.height < s) q.width = q.height = s; const g = q.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, q.width, q.height); g.setTransform(U, 0, 0, U, (m - x) * U, (m - y) * U); paint(g);
+  g.globalCompositeOperation = 'source-in'; g.strokeStyle = INK; g.lineWidth = 3.2; g.lineJoin = 'round'; g.stroke(ring); c.drawImage(q, 0, 0, s, s, x - m, y - m, s / U, s / U);
+}
