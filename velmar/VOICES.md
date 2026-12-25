@@ -39,3 +39,7 @@ The world is about the year 1400. Nobody has a clock, a machine, an office or a 
 **Ignat** (lives in the rock): a deserter who has had nobody to talk to for eight winters. Dry jokes first, the terrible thing second. Talks about soup, a cat that is a hat, and graves in the same voice. Calls himself a coward before anybody else can. Never boasts, never curses the lord whose stone he carried.
 
 **The Collector**: polite, tired and careful, like a clerk who has to refuse you. Praises the letter and the courier while he is about to kill one of them. Asks people not to come closer and not to say their names. Never threatens, never raises his voice, never says "kill".
+
+**Mila** (the laundress of Rekava; the player may recognise her, and nobody in the game says so): direct, tired, practical, like Milena, with nineteen years of giving orders on top. Sheets, soap, ice, hands. Says "I" rarely and "sixty sheets" often. Never begs, never explains why something matters to her, never says that she had a child.
+
+**The baker**: counts everything, is ashamed of most of it. **Marta**: manners as armour. **Old Lukas**: waves himself away; jokes about hunger. **Bruno**: proud of his trade, pompous until he is caught, then honest. **Ivka**: speaks of the child as somebody already in the room. **Stefan**: expects to be insulted, and is polite about it. **Nela**: numbers of sick people, no complaints. **Oskar**: loud, "friend", far too many details.

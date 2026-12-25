@@ -2,7 +2,7 @@
 // Every jump plays on a save of its own, so the real one is never touched.
 import type { Valley } from './valley'; import type { Foe } from './fight'; import { TRUTHS } from './truths'; import { fresh } from './kit';
 /** `at`: where Sava stands. `run`: what starts at once. `cards`: the tips that are shown again, because this part introduces them. */
-export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'night' | 'arrive' | 'crag' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
+export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'night' | 'arrive' | 'crag' | 'city' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
 export const JUMPS: Jump[] = [
   { id: 'journal', group: 'Story', name: 'The journal and the map', note: 'Halfway through, with much still open', far: 3, at: [900, 1700], flags: { rasked: 1, rtold: 1, masked: 1, mail: 1, smet: 1, hall0: 1, list: 1, mill0: 1 }, cards: ['journal', 'map'] },
   { id: 'night', group: 'Story', name: 'The night of the feast', note: 'The very beginning, as Milena', far: 0, at: [716, 2030], run: 'night', cards: ['star', 'light', 'stir', 'walk', 'act', 'book'] },
@@ -12,7 +12,9 @@ export const JUMPS: Jump[] = [
   { id: 'gate', group: 'Story', name: 'The locked gate', note: 'Inside the great house', far: 3, at: [2000, 476] },
   { id: 'walled-field', group: 'Story', name: 'The Walled Field', note: 'Rubbing the old stones', far: 4, at: [2100, 600], cards: ['rub'] },
   { id: 'stone', group: 'Story', name: 'The stone by the oak', note: 'What to do with the letter', far: 5, at: [1064, 294], cards: ['antlers', 'lull'] },
-  { id: 'crag', group: 'Story', name: 'The climb down the rock', note: 'The first snow, and the end of chapter one', far: 7, at: [1000, 292], run: 'crag', cards: ['climb', 'slide', 'far', 'seize'], fresh: true },
+  { id: 'crag', group: 'Story', name: 'The climb down the rock', note: 'The first snow, and the end of chapter one', far: 7, at: [1000, 292], run: 'crag', cards: ['climb', 'slide', 'far', 'seize'] },
+  { id: 'city', group: 'Story', name: 'The river city', note: 'Chapter two: four loaves for seven people', far: 8, at: [716, 2030], run: 'city', cards: ['chalk', 'seal'], fresh: true },
+  { id: 'seal', group: 'Story', name: 'The seal', note: 'Whose ring closed the letters?', far: 8, at: [716, 2030], run: 'city', flags: { city: 1, bread0: 1, bread: 2, mila: 1, oskar: 1, bruno: 1, wool: 1, b_marta: 1, b_lukas: 1, b_bruno: 1, b_ivka: 1, b_stefan: 1, b_nela: 1, b_oskar: 1 }, cards: ['seal'], fresh: true },
   { id: 'ring', group: 'Side quests', name: 'The Borrowed Ring', note: 'A bride has lost her ring', far: 1, at: [590, 1636], cards: ['carve'] },
   { id: 'wedding', group: 'Side quests', name: 'The wedding', note: 'Two dances', far: 3, at: [590, 1636], flags: { ring: 1 }, without: ['feast'], cards: ['dance', 'mirror'] },
   { id: 'friday-letter', group: 'Side quests', name: 'A Letter for No One', note: 'An old man waits for the post', far: 1, at: [1006, 1874] },
@@ -25,10 +27,10 @@ export const JUMPS: Jump[] = [
   { id: 'fight-midday', group: 'Battles', name: 'Lady Midday', note: 'Three bodies, one shadow', far: 2, at: [360, 950], run: 'noon', flags: { jug: 1 }, cards: ['shadow', 'water'] },
   { id: 'fight-host', group: 'Battles', name: 'The Last Host', note: 'Five candles in the dark', far: 3, at: [1420, 1076], run: 'host', flags: { hall0: 1, s0: 1, s1: 1, s2: 1 }, cards: ['candles', 'gloom'] },
   { id: 'fight-giant', group: 'Battles', name: 'The Unnamed', note: 'The giant at the end of the chapter', far: 6, at: [1064, 294], run: 'giant', cards: ['antlers', 'lull'] },
-  { id: 'fight-collector', group: 'Battles', name: 'The Collector', note: 'He shoots from far away', far: 7, at: [1000, 292], run: 'rider', flags: { crag: 3, bag_elka: 1, bag_tomas: 1 }, cards: ['far', 'seize'], fresh: true } ];
+  { id: 'fight-collector', group: 'Battles', name: 'The Collector', note: 'He shoots from far away', far: 7, at: [1000, 292], run: 'rider', flags: { crag: 3, bag_elka: 1, bag_tomas: 1 }, cards: ['far', 'seize'] } ];
 /** What the main story has left behind by the time it reaches each part. */
-const ROAD: Record<string, number>[] = [{ words: 0, told: 1, looked: 1 }, { met: 1, open: 1, petr: 3 }, { tur: 1, named: 1, asked: 1 }, { asleep: 1 }, { house: 1, song: 1, given: 1, stones: 1, ring: 1, feast: 1, masked: 1, mail: 1, post: 1, reply: 1, bell: 1, brandy: 1 }, { field0: 1, gap: 1, field: 1, vera0: 1, vera: 1 }, { lost: 1, letter: 2 }, { giant: 2 }];
-const SEEN = [[], [], ['Behind the Falls', 'The Horned Glade', 'The Mill'], ['The Unburied Field', 'The Ribbon Oak', 'Red Terrace'], ['The Closed Gate'], ['The Walled Field'], [], []];
+const ROAD: Record<string, number>[] = [{ words: 0, told: 1, looked: 1 }, { met: 1, open: 1, petr: 3 }, { tur: 1, named: 1, asked: 1 }, { asleep: 1 }, { house: 1, song: 1, given: 1, stones: 1, ring: 1, feast: 1, masked: 1, mail: 1, post: 1, reply: 1, bell: 1, brandy: 1 }, { field0: 1, gap: 1, field: 1, vera0: 1, vera: 1 }, { lost: 1, letter: 2 }, { giant: 2 }, { crag: 3, bag_elka: 1, bag_tomas: 1, bag_wit: 1, rider: 2, mercy: 2 }];
+const SEEN = [[], [], ['Behind the Falls', 'The Horned Glade', 'The Mill'], ['The Unburied Field', 'The Ribbon Oak', 'Red Terrace'], ['The Closed Gate'], ['The Walled Field'], [], [], []];
 /** Sets the valley as it would be for somebody who had played up to here. */
 export function prepare(L: Valley, j: Jump) {
   L.flags = Object.assign({}, ...ROAD.slice(0, j.far + 1), j.flags); for (const k of j.without ?? []) delete L.flags[k]; L.seen = new Set(SEEN.slice(0, j.far + 1).flat()); L.clear = j.far > 2 ? 'rest' : ''; L.truths = new Set(j.far > 1 ? Object.keys(TRUTHS) : []); L.found = new Set(j.far > 1 ? ['l1', 'l2', 'l4'] : []);
