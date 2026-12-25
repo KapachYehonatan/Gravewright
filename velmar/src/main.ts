@@ -1,5 +1,5 @@
 import { goosing, charge, bird, find, ask26, trial, LATER } from './talk26';
-import { yard25, after25, window25 } from './talk25'; import { ask31, CASES, end31, HEAR, judge31, kingOpen, LATER31, rules31 } from './talk31'; import { decide, picture31 } from './king';
+import { yard25, after25, window25 } from './talk25'; import { ask31, CASES, end31, HEAR, judge31, kingOpen, LATER31, rules31 } from './talk31'; import { decide, picture31 } from './king'; import { AFTER32, ASK32, begin32, home32, meet32, oneOpen, plank32, reply32, tell32 } from './talk32'; import { blow, whistle } from './pipe';
 import { desk, arrivals, picture } from './desk'; import { Church, BODY } from './church'; import { start29, rise29, none29, wrong29, answer29, loud29, who29, end29, epilogue, room29, ASKS29, Ask29 } from './talk29'; import { WHO28 } from './talk28'; import { beesOpen, begin30, look30, tell30, last30, LEAD, AFTER30 } from './talk30'; import { desk28, sent28, wait28, AFTER28 } from './talk28';
 import { Thaw } from './thaw'; import { start27, dam27, pier27, bank27, DAM, SPLASH } from './talk27';
 import { Attic, Come } from './attic'; import { arrive24, passed as passed24, isil24, GUESTS24, TALK24 } from './talk24';
@@ -281,10 +281,31 @@ const answer = () => { $('answer').blur(); if (still14) { still14.done(false); r
 /** Nothing to do but to stand still. */
 const hold = (text: string, button: string) => new Promise<boolean>(r => { $('say').className = ''; $('voice').textContent = ''; const c = M!, was = c.side; c.side = .12; still14 = { text, button, until: M!.t + 5.5, done: k => { still14 = null; c.side = was; r(k); } }; });
 const PEOPLE14: Record<string, string> = { dorota: 'reeve1', havlik: 'reeve2', turm: 'tur', girl: 'blanka' };
+/** The whistles of Urgau, on the evening after the flight. */
+function whistleAct(id: string) {
+  const c = M!, f = L.flags, tell = (g: (s: Stage) => Promise<unknown>, then = () => {}) => { void scene(g).then(() => { then(); save(); }); return true; };
+  if (id === 'havlik' && oneOpen(f)) return tell(s => begin32(s, whistle), () => c.settle());
+  if (f.one === 4 && AFTER32[id]) return tell(async s => { for (const t of AFTER32[id](f)) await s.tell(called(PEOPLE14[id] ?? id, f), t); });
+  if (id === 'shadow') return shadow(), true;
+  if (f.one === 1 && id === 'matous' && f.w32_tally) { let on = false; return tell(async s => { on = await tell32(s); }, () => { if (on) { S.glint(); c.settle(); } }); }
+  if ((f.one === 1 || f.one === 2) && ASK32[id] && !(f.one === 2 && f['w32_' + id])) return tell(s => ASK32[id](s, whistle), () => { if (id === 'tally') S.glint(); });
+  return false;
+}
+/** The last plank. Whoever is standing out there only comes for the right whistle. */
+async function shadow() {
+  const c = M!, f = L.flags; if (acting) return; c.frozen = true; c.close = true;
+  if (f.one === 2) { await scene(s => plank32(s, whistle)); c.settle(); save(); }
+  for (;;) { const t = await blow(f); if (!t) { c.close = false; c.frozen = false; return; } await whistle(t, 'Izen'); let on = false; await scene(async s => { on = await reply32(s, t); }); save(); if (on) break; buzz('wrong'); }
+  S.glint(); buzz('good'); const put = (n: string, x: number, y: number, flip: number) => { c.objs.push({ n, x, y, f: flip, a: 1 }); c.objs.sort((a, b) => a.y - b.y); };
+  await cover(() => { c.at('end', -26, 6); c.walker.flip = 1; put('nojus', 2482, 858, -1); for (let i = 0; i < 30; i++) c.update(1 / 60); }); let k = 0; await scene(async s => { k = await meet32(s); });
+  await cover(() => { if (k) { c.settle(); c.close = false; c.at('blatna', 34, 146); c.face(2180); } else { const o = c.who('matous'); o.x = 2418; o.y = 846; o.f = 1; c.at('end', -4, 34); c.objs.sort((a, b) => a.y - b.y); } for (let i = 0; i < 40; i++) c.update(1 / 30); });
+  await scene(s => home32(s, whistle)); c.close = false; if (!k) await cover(() => { c.settle(); c.at('blatna', 34, 146); for (let i = 0; i < 40; i++) c.update(1 / 30); }); c.settle(); c.frozen = false; S.glint(); save();
+}
 function marshAct(id: string) {
   const c = M!, f = L.flags, o = c.objs.find(q => q.n === (PEOPLE14[id] ?? id)); if (o) c.face(o.x);
-  if (id === 'road') { let go = false; void scene(async s => { go = (await s.ask('Izen', f.night ? 'Hirubi is half a day away. Forty horses will be faster than we are.' : 'The road back to Hirubi. The villages still do not know anything.', ['Go back to Hirubi.', 'Stay in the marsh.'])) === 0; }).then(() => { if (!go) return; c.frozen = true; void toCity().then(() => { M = null; marshReady = null; }); }); return true; }
+  if (id === 'road' && !f.fled) { let go = false; void scene(async s => { go = (await s.ask('Izen', f.night ? 'Hirubi is half a day away. Forty horses will be faster than we are.' : 'The road back to Hirubi. The villages still do not know anything.', ['Go back to Hirubi.', 'Stay in the marsh.'])) === 0; }).then(() => { if (!go) return; c.frozen = true; void toCity().then(() => { M = null; marshReady = null; }); }); return true; }
   if (id === 'shoe') { void scene(s => s.tell('Izen', 'A child\u2019s shoe. Red, and not old at all. It has been out here for one evening, no longer.', 'Izen puts the shoe in the bag.')).then(() => { f.shoe = 1; c.settle(); save(); }); return true; } if (id === 'girl') { void scene(s => found(s, c, false)); return true; }
+  if (f.fled && whistleAct(id)) return true;
   if (f.fled) { const l = REFUGE[id]?.(f); if (l) { let on = false, up = false; void scene(async s => { if (id === 'turm' && !f.pass) { on = up = true; await onward(s); return; } if (id === 'turm') { up = (await s.ask('Bidaro', 'Shall we go up? It will be evening by the time we reach the snow.', ['Go up to the pass.', 'Not yet.'])) === 0; return; } for (const t of l) await s.tell(called(PEOPLE14[id] ?? id, f), t); }).then(() => { if (on) save(); if (up) void toPass(); }); return true; } if (id === 'road') { void scene(s => s.tell('Izen', 'The stag flag is hanging from the citadel now. There is nothing for me to deliver there.')); return true; } }
   if (f.night && DAWN[id]) { void scene(async s => { for (const t of DAWN[id](f)) await s.tell(called(PEOPLE14[id] ?? id, f), t); if (id === 'jitka' && f.blat === 1 && !f.spoon) { f.spoon = 1; S.glint(); } }); return true; }
   const t = MARSH[id]; if (!t) return false; void scene(s => t(s, c)).then(() => { if (f.blat && !f.night) void nightfall(); }); return true;
