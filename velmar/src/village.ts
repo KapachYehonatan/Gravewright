@@ -1,4 +1,4 @@
-// Jelenec, a village of the Rohati, on a bright winter morning. Children skate on the pond, and every fence is hung with small blankets.
+// Elurbide, a village of the Adarri, on a bright winter morning. Children skate on the pond, and every fence is hung with small blankets.
 import { Night, Look } from './night'; import { Pt, line, dot, nib } from './pen'; import type { View } from './view'; import { Walker } from './walker'; import land from './village.json';
 type F = Record<string, number>; const look = (id: string, x: number, y: number, r: number, label: string): Look => ({ id, x, y, r, label, name: '', text: '' });
 export class Village extends Night {

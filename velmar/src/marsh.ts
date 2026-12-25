@@ -3,22 +3,22 @@
 import { Night, Look } from './night'; import { Pt, use, line, dot, nib, INK } from './pen'; import type { View } from './view'; import { Walker } from './walker'; import land from './marsh.json';
 type Isle = keyof typeof land.isles; type F = Record<string, number>;
 const isle = (k: Isle) => land.isles[k], look = (id: string, x: number, y: number, r: number, label: string, name = '', text = ''): Look => ({ id, x, y, r, label, name, text });
-/** A voice in the mist. `side` is where it comes from, as a share of the screen. `back` is where Sava comes to after following a false one. */
+/** A voice in the mist. `side` is where it comes from, as a share of the screen. `back` is where Izen comes to after following a false one. */
 export type Call = { id: string; text: string; at: Pt; r: number; side: Pt; real: boolean; back: Isle };
 /** Every voice on the path, and where the same words were said before. Only the shoe and the foot are new, and new words need somebody alive. */
 export const CALLS = (f: F): Call[] => [
-  { id: 'name', text: 'Sava!', at: [430, 716], r: 62, side: [84, 30], real: false, back: 'start' },
+  { id: 'name', text: 'Izen!', at: [430, 716], r: 62, side: [84, 30], real: false, back: 'start' },
   { id: 'plank', text: 'Mind the third plank. It is rotten.', at: [622, 648], r: 60, side: [70, 30], real: false, back: 'one' },
   { id: 'shoe', text: 'Is somebody there? I have lost my shoe.', at: [1030, 768], r: 76, side: [70, 30], real: true, back: 'two' },
   { id: 'hand', text: 'Give me your hand. The wood is wet.', at: [1496, 800], r: 72, side: [77, 44], real: false, back: 'three' },
-  { id: 'foot', text: 'Sava? Something is holding my foot, and it is not a plank.', at: [1604, 750], r: 52, side: [24, 52], real: true, back: 'three' },
+  { id: 'foot', text: 'Izen? Something is holding my foot, and it is not a plank.', at: [1604, 750], r: 52, side: [24, 52], real: true, back: 'three' },
   f.girl ? { id: 'again', text: 'I have lost my shoe.', at: [1812, 652], r: 58, side: [28, 36], real: false, back: 'three' } : { id: 'again', text: 'I can see your light. Please do not go away.', at: [1812, 652], r: 58, side: [28, 36], real: true, back: 'three' } ];
 const LOOKS: Look[] = [look('road', 96, 772, 62, 'Go back'), look('boat', 330, 868, 84, 'Look', 'A boat', 'It is pulled up on the bank and tied twice. There is moss on the oars. Nobody has rowed it for a long time.'),
   look('shoe', 878, 466, 50, 'Take'), look('rag', 1108, 800, 40, 'Look', 'A white rag', 'The reed-cutters tie one to each island on the way to the village. There was none on the little island in the north.'),
   look('cart', 1698, 930, 62, 'Look', 'A pedlar\u2019s cart', 'It has sunk up to the board. The ribbons in it are still tied in rolls. Somebody heard a friendly voice down here and wanted to help.'),
   look('girl', 1250, 566, 74, 'Talk'), look('vit', 262, 770, 66, 'Talk'), look('radka', 2120, 586, 60, 'Talk'), look('jitka', 1994, 542, 62, 'Talk'), look('matous', 2180, 668, 60, 'Talk'), look('dorota', 2146, 510, 60, 'Talk'), look('havlik', 1995, 656, 54, 'Talk'), look('blanka', 2296, 616, 52, 'Talk'), look('turm', 1850, 568, 54, 'Talk'),
   look('tally', 2066, 498, 58, 'Look'), look('cradle', 1918, 524, 54, 'Look'), look('end', 2450, 852, 64, 'Listen')];
-/** People from Rekava, who come here later. */
+/** People from Hirubi, who come here later. */
 const CITY = ['marta', 'mila', 'baker', 'stefan', 'folk1', 'folk3', 'folk4', 'folk5'];
 export class Marsh extends Night {
   day = true; dir = 'w'; floor = 'w_ground'; from: Record<string, string> = { ...land.from, ...Object.fromEntries(CITY.map(n => [n, 'r'])) }; looks = LOOKS.map(s => ({ ...s }));
@@ -48,7 +48,7 @@ export class Marsh extends Night {
     if (this.f.blat || !this.f.vit || this.rest > 0) return; for (const c of CALLS(this.f)) if (!this.heard[c.id] && Math.hypot(this.px - c.at[0], (this.py - c.at[1]) * 1.2) < c.r) { this.call = { ...c, t: 0 }; this.began = [this.px, this.py]; return; }
   }
   heads() { return super.heads().filter(h => h.d < this.far * .86 && !(h.n === 'caller')); }
-  /** Mist in three flat layers with a drawn edge, open around Sava. Small lights go astray in it. */
+  /** Mist in three flat layers with a drawn edge, open around Izen. Small lights go astray in it. */
   protected veil() {
     const { v } = this, c = v.c, W = v.W; use(c); c.setTransform(v.U, 0, 0, v.U, 0, 0); const x0 = this.px - this.cx + W / 2, y0 = this.py - this.cy + 240, warm = this.fire;
     const ring = (r: number, k: number): Pt[] => Array.from({ length: 72 }, (_, i) => { const a = i / 72 * 6.2832, b = 1 + .045 * Math.sin(a * 5 + this.t * .5 + k * 2) + .035 * Math.abs(Math.sin(a * 9 - this.t * .34 + k)) + .02 * Math.sin(a * 14 + this.t * .7); return [x0 + Math.cos(a) * r * 1.42 * b, y0 + Math.sin(a) * r * b]; });

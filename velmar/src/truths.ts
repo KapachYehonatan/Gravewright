@@ -1,56 +1,56 @@
-// What Sava learns on foot, and what can be said to the dead. Clues are what was seen or heard, never the answer itself:
+// What Izen learns on foot, and what can be said to the dead. Clues are what was seen or heard, never the answer itself:
 // the player has to put them together. Some of them are only rumours.
 export type Truth = { id: string; note: string };
 export const TRUTHS: Record<string, Truth> = {
   miller: { id: 'gloves', note: 'He was buried in white gloves, with a ring on.' },
-  gate: { id: 'name', note: 'A name was cut out of the Dravics\u2019 gate. It began with R and ended in VAN.' },
+  gate: { id: 'name', note: 'A name was cut out of the Odolars\u2019 gate. It began with R and ended in VAN.' },
   posts: { id: 'posts', note: 'The skulls around the field face inward, towards the graves.' },
-  vesna: { id: 'stag', note: 'Vesna says that the white stag always knows where to go.' },
-  radim: { id: 'captain', note: 'Radim has heard that a Rohati captain lies in the purple field. He did not see it himself.' } };
+  vesna: { id: 'stag', note: 'Liepa says that the white stag always knows where to go.' },
+  radim: { id: 'captain', note: 'Ramas has heard that an Adarri captain lies in Knockmoor. He did not see it himself.' } };
 /** One question. `key` is the clue without which the right words never come to mind. A half-truth costs only the turn. */
 export type Ask = { ask: string; key: string; answer: string; say?: string; half?: [string, string]; wrong?: string[] };
 /** What keeps the Unburied awake, in the order it can bear to hear it. */
 export const ASKS: Ask[] = [
-  { ask: 'Beast, they said. Bury the beast.', key: 'gloves', answer: 'A lord. Yes. These were hands.', say: 'You were a lord of this valley.', half: ['You were never a beast.', 'No? Then what was I?'], wrong: ['You were a captain of the Rohati.', 'You were the white stag.'] },
+  { ask: 'Beast, they said. Bury the beast.', key: 'gloves', answer: 'A lord. Yes. These were hands.', say: 'You were a lord of this valley.', half: ['You were never a beast.', 'No? Then what was I?'], wrong: ['You were a captain of the Adarri.', 'You were the white stag.'] },
   { ask: 'Why will the field not let me go?', key: 'posts', answer: 'Afraid? Of me?', say: 'They were afraid that you would come back.', half: ['There are skulls all around you.', 'I can see them. But why?'], wrong: ['You are being punished for what you did.', 'You are guarding this place from us.'] },
-  { ask: 'Then who is it that lies here?', key: 'name', answer: 'Radovan. I was Radovan.', say: 'Radovan Dravic.', half: ['The ninth of the Dravics.', 'Nine of us. Yes. And my name?'], wrong: ['Roman Dravic.', 'Ratimir Dravic.'] }];
+  { ask: 'Then who is it that lies here?', key: 'name', answer: 'Beltzar. I was Beltzar.', say: 'Beltzar Odolar.', half: ['The ninth of the Odolars.', 'Nine of us. Yes. And my name?'], wrong: ['Roman Odolar.', 'Ratimir Odolar.'] }];
 /** The giant asks for nothing. It only wants to be sung to, and it can only listen when nothing grows on it. */
 export const CRIES: Ask[] = [
   { ask: 'It is not roaring. It is crying.', key: '', answer: 'The giant stops to listen.' },
   { ask: 'It is waiting for the next line.', key: '', answer: 'The giant rocks the cradle in its chest.' },
   { ask: 'One more. Its eyes are closing.', key: '', answer: 'The giant is asleep.' }];
-/** What the scarecrow is told, and how he takes it. Lidka knows the order that the soldiers use. */
+/** What the scarecrow is told, and how he takes it. Ula knows the order that the soldiers use. */
 export const VIGIL: Ask[] = [
   { key: '', ask: 'Welcome. Take any seat you like.', answer: 'They can still see the others' },
   { key: '', ask: 'Did you pass them on the road?', answer: 'I would have heard them singing' },
   { key: '', ask: 'I was told to keep them burning.', answer: 'Who will show them the way?' },
   { key: '', ask: 'Nobody comes to a dark house.', answer: 'I waited. Tell them that I waited' },
   { key: '', ask: 'I am so tired. Is it morning?', answer: 'Oh. How quiet it is' }];
-/** What can be heard through the shutters, one wheel after the other. These are people Sava has met. */
+/** What can be heard through the shutters, one wheel after the other. These are people Izen has met. */
 export const CREW: Ask[] = [
   { key: '', ask: 'Push! It is only a courier and a washerwoman!', answer: 'Who has let go? I said push!' },
   { key: '', ask: 'My foot. Somebody is standing on my foot.', answer: 'I know that one, captain. We talked' },
   { key: '', ask: 'I have eaten their bread, captain.', answer: 'Then push it yourself, captain' },
   { key: '', ask: 'It is dark in here. I want to go home.', answer: 'Open the shutters. We are coming out' }];
 /** The ferryman asks for three things, and each can only be answered by somebody who has listened in the city.
- *    what is said of him   he stole the grain   Lukas: thirty years, and a button carried back through the whole market
- *    the bell              nobody heard it      Stefan was on the wall and heard it; the captain said that he had been asleep
+ *    what is said of him   he stole the grain   Benas: thirty years, and a button carried back through the whole market
+ *    the bell              nobody heard it      Simas was on the wall and heard it; the captain said that he had been asleep
  *    the boat              the ice took it      the bell hangs in the soldiers' stable, and its rope has been cut */
 export const DROWNED: Ask[] = [
-  { ask: 'What do they call me now, up there?', key: 'button', answer: 'The button. It was a good button.', say: 'The man who carried a button back to Lukas.', half: ['An honest man.', 'That is kind. Who says so?'], wrong: ['The man who sold forty sacks of grain.', 'Nobody talks about you any more.'] },
-  { ask: 'I rang and rang. Did nobody hear?', key: 'rang', answer: 'Then I was not alone. Not quite.', say: 'Stefan heard you, up on the wall.', half: ['Somebody must have heard it.', 'Must have. Yes. I said that too.'], wrong: ['Your bell had no rope. You never rang.', 'They were all asleep. Even the wall.'] },
+  { ask: 'What do they call me now, up there?', key: 'button', answer: 'The button. It was a good button.', say: 'The man who carried a button back to Benas.', half: ['An honest man.', 'That is kind. Who says so?'], wrong: ['The man who sold forty sacks of grain.', 'Nobody talks about you any more.'] },
+  { ask: 'I rang and rang. Did nobody hear?', key: 'rang', answer: 'Then I was not alone. Not quite.', say: 'Simas heard you, up on the wall.', half: ['Somebody must have heard it.', 'Must have. Yes. I said that too.'], wrong: ['Your bell had no rope. You never rang.', 'They were all asleep. Even the wall.'] },
   { ask: 'The water came from below. Why?', key: 'cut', answer: 'He stood there and held my lantern.', say: 'The captain sank you. He kept your bell.', half: ['Somebody made a hole in your boat.', 'I heard the axe. But whose axe?'], wrong: ['The ice pushed through the planks.', 'You had loaded too many sacks.'] }];
 /** What keeps the figure in the long house on its feet. */
 export const AWAKE: Ask[] = [
   { ask: 'It is late. When are they coming home?', key: 'grown', answer: 'Sixty? Then who is it that I tuck in?', say: 'They have grown up. The oldest is sixty.', half: ['They will not come any more.', 'You all say that. And in the morning you air the blankets.'], wrong: ['Tomorrow. They are already on the road.', 'They are still in the mine.'] },
   { ask: 'Why did nobody ever fetch them?', key: 'nobody', answer: 'Not ours. I have warmed them for nobody.', say: 'Nobody here had lost them.', half: ['Nobody knew where they were.', 'Then somebody should have asked.'], wrong: ['Everybody here had forgotten them.', 'The snow has closed the pass.'] },
-  { ask: 'Who have I kept it warm for, then?', key: 'benches', answer: 'On benches? With their shoes on?', say: 'For the ones who sleep on benches tonight.', half: ['For any child that is cold.', 'I do not know any such child. Where?'], wrong: ['For Srna. She is tired.', 'For the next one that is stolen.'] }];
-/** What Sava has found out about him. Not on any map: it depends on who was asked. */
+  { ask: 'Who have I kept it warm for, then?', key: 'benches', answer: 'On benches? With their shoes on?', say: 'For the ones who sleep on benches tonight.', half: ['For any child that is cold.', 'I do not know any such child. Where?'], wrong: ['For Oreina. She is tired.', 'For the next one that is stolen.'] }];
+/** What Izen has found out about him. Not on any map: it depends on who was asked. */
 export const drowned = (f: Record<string, number>): Truth[] => [
-  ...(f.v_lukas ? [{ id: 'button', note: 'Lukas says that Vavrin once ran after him through the whole market, to give back a button.' }] : []),
-  ...(f.v_stefan ? [{ id: 'rang', note: 'Stefan heard the ferry\u2019s bell from the wall. It rang very fast, and then it stopped. The captain told him that he had been asleep.' }] : []),
+  ...(f.v_lukas ? [{ id: 'button', note: 'Benas says that Keltas once ran after him through the whole market, to give back a button.' }] : []),
+  ...(f.v_stefan ? [{ id: 'rang', note: 'Simas heard the ferry\u2019s bell from the wall. It rang very fast, and then it stopped. The captain told him that he had been asleep.' }] : []),
   ...(f.bell0 || f.v_picket ? [{ id: 'cut', note: 'The ferry\u2019s bell hangs in the soldiers\u2019 stable. Its rope has been cut.' }] : []),
-  ...(f.v_oskar ? [{ id: 'sold', note: 'Oskar says that Vavrin stole the grain. He has it from the captain.' }] : [])];
+  ...(f.v_oskar ? [{ id: 'sold', note: 'Kestas says that Keltas stole the grain. He has it from the captain.' }] : [])];
 export const DRILL: Ask[] = [
   { ask: 'He is watching your hands.', key: 'Ground arms!', answer: 'He puts the fork down. He looks at his hands.' },
   { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },

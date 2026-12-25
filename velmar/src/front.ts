@@ -4,7 +4,7 @@ type F = Record<string, number>; const look = (id: string, x: number, y: number,
 export const WEST = 505, EAST = 1895, PEAL = 5.4, HUSH = 3.4; const STROKE = .66;
 export class Front extends Night {
   day = true; snow = true; soot = '#5b4a94'; dir = 'q'; floor = 'f_ground'; from = land.from as Record<string, string>; looks: Look[] = [];
-  /** Where in the ringing we are: below `ring` the bells sound. */ beat = 0; ring = PEAL; seen = 0; hits = 0; grace = 0; /** The last place behind which Sava could hide. */ hide: Pt = [330, 812]; private arrows: { x: number; y: number; q: number; t: number }[] = []; private strokes = 0; /** The song itself is being rung, or the night is over: nobody shoots any more. */ peace = false; onHit: () => void = () => {};
+  /** Where in the ringing we are: below `ring` the bells sound. */ beat = 0; ring = PEAL; seen = 0; hits = 0; grace = 0; /** The last place behind which Izen could hide. */ hide: Pt = [330, 812]; private arrows: { x: number; y: number; q: number; t: number }[] = []; private strokes = 0; /** The song itself is being rung, or the night is over: nobody shoots any more. */ peace = false; onHit: () => void = () => {};
   constructor(v: View, public f: F) { super(v, land); this.watch = []; this.title = false; this.flags = { out: 1 }; this.settle(); this.px = 60; this.py = 822; }
   protected names() { return ['mhd', 'turb', 'jasan', 'osika', 'kuba', 'blazek', 'vilem', 'matej', 'prokop', 'tekla']; }
   protected walk() { return new Walker(this.img.mhd); }
@@ -26,7 +26,7 @@ export class Front extends Night {
     // a moment to stand still in, and nobody shoots twice at once
     if (!this.sounds && this.beat > this.ring + .5 && go > 30 && !this.grace) { this.seen += dt; if (this.seen > .28) { this.seen = 0; this.hits++; this.grace = 9; this.frozen = true; this.joy = [0, 0]; this.arrows.push({ x: this.px + 26 * (this.px < 1200 ? -1 : 1), y: this.py + 5, q: this.px < 1200 ? 1 : -1, t: 0 }); S.arrow(); buzz('heavy'); this.onHit(); } } else this.seen = Math.max(0, this.seen - dt);
   }
-  /** Sava is out in the open. */
+  /** Izen is out in the open. */
   get open() { return !this.peace && !this.inside(); }
   protected behind() { for (const a of this.arrows) if (a.y <= this.py) this.shaft(a); }
   protected over() { for (const a of this.arrows) if (a.y > this.py) this.shaft(a); }

@@ -1,9 +1,9 @@
 // The way down: a lantern on the road, a man who lives in the rock, and the one who collects the letters.
 import type { Stage } from './talk';
-const T = 'Tur', S = 'Sava', I = 'Ignat', C = 'The Collector';
-export const BAGS: Record<string, string> = { elka: 'Elka', tomas: 'Tomas', wit: 'Wit' };
+const T = 'Bidaro', S = 'Izen', I = 'Kaspar', C = 'The Collector';
+export const BAGS: Record<string, string> = { elka: 'Elze', tomas: 'Tomas', wit: 'Vitas' };
 const bags = (f: Record<string, number>) => Object.keys(BAGS).filter(k => f['bag_' + k]).length;
-/** From the edge, for players who walked away the first time. True when Sava goes over. */
+/** From the edge, for players who walked away the first time. True when Izen goes over. */
 export async function edge({ L, tell, ask }: Stage) { const f = L.flags; if (f.crag) return (await ask('', f.crag > 1 ? 'The rope still hangs over the edge. Somebody with a lantern is waiting at the bottom.' : 'The rope still hangs over the edge. There is smoke coming out of the rock.', ['Climb down.', 'Not now.'])) === 0; await tell('', 'Far below, a lantern is moving. It comes up the road to the oak, and it does not hurry.'); return true; }
 export async function lantern({ tell }: Stage) { await tell('', 'Far below, a lantern is moving. It comes up the road to the oak, and it does not hurry.'); }
 export async function top({ tell, ask }: Stage) {
@@ -19,7 +19,7 @@ export async function bag({ L, tell }: Stage, id: string) {
 export async function ledge({ L, tell, ask }: Stage) {
   const f = L.flags; await tell(I, 'If you have come to arrest me, wipe your feet.'); await tell(S, 'There is a man in the rock.'); await tell(T, 'There is soup in the rock.');
   await tell(I, 'You are the first ones who came down from there alive. Sit. Not on the cat.');
-  await tell(I, await ask(I, 'That is not a cat. It is a hat. I am a little out of practice.', ['The first ones alive?', 'Who are you?']) ? 'Ignat. I was a soldier. Now I am a man with a good view.' : 'I will come to that. It needs the beginning first.');
+  await tell(I, await ask(I, 'That is not a cat. It is a hat. I am a little out of practice.', ['The first ones alive?', 'Who are you?']) ? 'Kaspar. I was a soldier. Now I am a man with a good view.' : 'I will come to that. It needs the beginning first.');
   await tell(I, 'Eight winters ago, two of us pulled a sledge up to that oak, for a lord. There was a stone on it, and a box. He dug the hole himself. Then he told us to go home and forget it.'); await tell(I, 'My friend went home. The next morning they sent him to the front, and by the end of the week he was dead. So I did not go home.');
   await tell(S, 'You carried the box.'); await tell(I, 'I buried two of my own, before the war took me. I know what a child weighs. That was not a child. That was a stone.'); await tell(I, await ask(I, 'I never told him. How would you say that to a man who is crying?', ['We opened it. You were right.', 'You should have told him.']) ? 'Yes. I say it to the soup, most evenings.' : 'So I am not mad. Eight winters. That is good to know.');
   await tell(I, 'After that night they watched him, and he could not come any more. So every autumn he sends a letter, and every autumn somebody brings it. A boy or a girl with a bag, and very proud of the bag.'); await tell(I, 'And on the night of the first snow, a rider comes. He takes the letter away again, and he burns it at the foot of this rock.'); await tell(T, 'And the one who brought it?');
@@ -33,7 +33,7 @@ export async function shelf({ tell }: Stage) {
 export async function foot({ L, tell, ask }: Stage, hang: () => void, come: () => Promise<void>) {
   const f = L.flags, n = bags(f), again = f.crag > 2; if (!again) {
     await tell('', 'You look back up. What you climbed down is a stag. Somebody cut it into the mountain, as tall as forty men, and you have come all the way down its face.'); await tell(T, 'We made that. Before there was a Velmar, and before anybody had to choose. My grandmother said that it was a story.'); await tell('', 'Six small roofs stand in the snow.');
-    if (n) { hang(); await tell(S, n === 3 ? 'Elka. Tomas. Wit.' : Object.keys(BAGS).filter(k => f['bag_' + k]).map(k => BAGS[k] + '.').join(' ')); await tell('', n === 3 ? 'You hang the three bags on three of the posts, with the names facing out.' : n === 2 ? 'You hang the two bags on two of the posts, with the names facing out.' : 'You hang the bag on one of the posts, with the name facing out.'); if (n === 3 && !L.motifs.has('knot')) { L.motifs.add('knot'); await tell('', 'One of the straps has been mended many times, with a knot you know. Every courier learns it on the first day. You keep it.', 'New motif for your cloak: The knot. For one turn, nobody can fall.'); } }
+    if (n) { hang(); await tell(S, n === 3 ? 'Elze. Tomas. Vitas.' : Object.keys(BAGS).filter(k => f['bag_' + k]).map(k => BAGS[k] + '.').join(' ')); await tell('', n === 3 ? 'You hang the three bags on three of the posts, with the names facing out.' : n === 2 ? 'You hang the two bags on two of the posts, with the names facing out.' : 'You hang the bag on one of the posts, with the name facing out.'); if (n === 3 && !L.motifs.has('knot')) { L.motifs.add('knot'); await tell('', 'One of the straps has been mended many times, with a knot you know. Every courier learns it on the first day. You keep it.', 'New motif for your cloak: The knot. For one turn, nobody can fall.'); } }
     await tell(T, 'There is a seventh hole. It is empty, and it is fresh.'); await tell(S, 'It is about my size.'); }
   await come(); await tell(C, 'You should have come by the road. I had everything ready.');
   if (!again) {
@@ -49,12 +49,12 @@ export async function collected(s: Stage) {
     await tell(T, 'And you took the purse.'); await tell(C, 'I was nineteen.'); await tell('', 'Nobody says anything. You are nineteen.'); await tell(C, 'I kept one. I was supposed to burn all of them. She had been singing on the way up. I could hear it from here.'); await LETTER(s);
     f.mercy = (await ask('', 'He is waiting for you to decide something. He looks as if he has been waiting for years.', ['Go. And never carry anything for them again.', 'Stay here. Learn their names, and look after them.'])) + 1;
     if (f.mercy === 1) { await tell(C, 'He will ask me whether it is done.'); await tell(S, 'Tell him yes.'); await tell('', 'He leaves the horse. He walks away along the road, like somebody who has forgotten how it is done.'); }
-    else { await tell(C, 'I cannot look at them.'); await tell(S, 'I know. Start with Elka.'.replace('Elka', f.bag_elka ? 'Elka' : f.bag_tomas ? 'Tomas' : f.bag_wit ? 'Wit' : 'the first one')); await tell('', 'After a while you hear him brushing the snow from the first of the small roofs, with his sleeve.'); }
+    else { await tell(C, 'I cannot look at them.'); await tell(S, 'I know. Start with Elze.'.replace('Elze', f.bag_elka ? 'Elze' : f.bag_tomas ? 'Tomas' : f.bag_wit ? 'Vitas' : 'the first one')); await tell('', 'After a while you hear him brushing the snow from the first of the small roofs, with his sleeve.'); }
   } else {
     await tell('', 'He falls beside the hole that he dug for you. The hood slips back. He is not an old man. On his coat there is a courier\u2019s badge, the same as yours, rubbed almost smooth.'); await tell(S, 'He was one of us.'); await tell(T, 'He was. Then he was something else.'); await tell('', 'Inside his coat there is a letter that he did not burn. It has been read many times.'); await LETTER(s);
     await tell(T, await ask(T, 'There is a hole here, and it is ready.', ['Bury him with the others.', 'Not with them.']) ? 'No. Then further off. But with a roof. My people would want him to have a roof.' : 'You are kinder than I am. I will dig, then. It will keep me warm.');
   }
-  await tell('', 'In the purse there is no silver. There are only six small black stones.'); await tell(S, 'I have seen these. The steward counts lies with them.'); await tell(T, 'Lies, and other things.');
+  await tell('', 'In the purse there is not a single tine. There are only six small black stones.'); await tell(S, 'I have seen these. The steward counts lies with them.'); await tell(T, 'Lies, and other things.');
   await tell(S, 'The man who writes does not know. He thinks that somebody is buried there. He thinks that the couriers go home.'); await tell(T, 'Then it is your turn to bring him something.'); await tell(S, 'The river city.'); await tell(T, 'We will take the horse. I do not ride, but I can walk beside it and complain.', 'Find the man who writes the letters, in the river city.');
 }
 /** What people say about it afterwards: the first line when he was beaten, the second when he gave himself up. */

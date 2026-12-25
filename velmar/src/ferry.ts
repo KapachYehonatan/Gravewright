@@ -1,4 +1,4 @@
-// Vavrin, the ferryman of Rekava. He has been standing under the ice for forty-four days, and the grain has begun to grow on him.
+// Keltas, the ferryman of Hirubi. He has been standing under the ice for forty-four days, and the grain has begun to grow on him.
 import { C2, Pt, use, shape, limb, line, folds, lozenge, dot, at, ik, lerp, mixP, INK } from './pen'; import { Chain, Pose, Rig, FOE, Img } from './rig'; void (0 as unknown as Img);
 const ICE = '#dff1f0', ICE2 = '#a9d3d8', DEEP = '#0b2230';
 /** One ear of wheat, from its root to its tip. */

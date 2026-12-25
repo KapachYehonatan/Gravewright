@@ -1,11 +1,11 @@
 // The ferryman under the ice: what the town says before, and what it finds afterwards.
-// ferry 1 broken by force, 2 laid to rest; grain: sacks brought up; accuse 1 Sava told them about the captain, 2 Sava waits for the bridge
-// v_lukas, v_stefan, v_oskar, v_picket: who has spoken with Sava about Vavrin. bell0: Sava saw the bell in the stable
+// ferry 1 broken by force, 2 laid to rest; grain: sacks brought up; accuse 1 Izen told them about the captain, 2 Izen waits for the bridge
+// v_lukas, v_stefan, v_oskar, v_picket: who has spoken with Izen about Keltas. bell0: Izen saw the bell in the stable
 import type { Stage } from './talk'; import type { City } from './city';
-const T = 'Tur', S = 'Sava', M = 'Mila', V = 'Vavrin', B = 'The baker';
+const T = 'Bidaro', S = 'Izen', M = 'Dana', V = 'Keltas', B = 'The baker';
 type F = Record<string, number>;
 const knows = (f: F) => !!(f.bell0 || f.v_picket);
-/** Resolves to true when Sava walks out onto the ice. */
+/** Resolves to true when Izen walks out onto the ice. */
 export async function onto({ L, tell, ask }: Stage): Promise<boolean> {
   const f = L.flags;
   if (!f.knock0) { f.knock0 = 1; await tell('', 'The ice is as thick as a table here. Under it something pale moves along, and stops exactly below your feet.'); await tell('', 'It knocks. Three times, politely, as one knocks at a neighbour\u2019s door.'); await tell(T, 'In my country we would ask the dead what they want. Before, and not afterwards.'); }
@@ -21,13 +21,13 @@ export async function ashore({ L, tell, ask }: Stage, c: City) {
   } else {
     await tell('', 'The river is quiet. Nobody has found out what he wanted.'); await tell(T, 'He was holding something down with his feet. Look. Now it is coming up.'); await tell('', 'Between the pieces of ice there are sacks. The current already has most of them. The lower town pulls out eleven, with boat hooks and with bare hands.', 'The lower town has eleven sacks of grain.'); await tell(B, 'Eleven. Out of forty. I am not complaining. This morning I had none. I am only saying the number.');
   }
-  await tell('Marta', 'So he never sold it. He was here all the time, with our grain, and we cursed him at supper. In front of the children.');
+  await tell('Milda', 'So he never sold it. He was here all the time, with our grain, and we cursed him at supper. In front of the children.');
   if (knows(f)) {
-    await tell('Marta', 'The captain told us that he had stolen it. Why would he say that? You were up there. Do you know something?');
-    if (await ask(S, 'The whole quay has stopped working, and is looking at you.', ['The captain cut that bell off himself.', 'Ask me again after noon, on the bridge.'])) { f.accuse = 2; await tell('Marta', 'That is not an answer. But you say it as if it were heavy. Well. I can wait until noon.', 'You have kept to yourself what you know about the captain.'); }
-    else { f.accuse = 1; await tell('', 'Nobody shouts. That is what frightens you. One after the other they turn round, and look up at the hill.'); await tell('Stefan', 'Then I did hear it. I heard it, and he told me that I had been asleep.'); await tell(M, 'Tomorrow they will all want to come to the bridge. And they will not bring lanterns.', 'The lower town knows what the captain did.'); }
+    await tell('Milda', 'The captain told us that he had stolen it. Why would he say that? You were up there. Do you know something?');
+    if (await ask(S, 'The whole quay has stopped working, and is looking at you.', ['The captain cut that bell off himself.', 'Ask me again after noon, on the bridge.'])) { f.accuse = 2; await tell('Milda', 'That is not an answer. But you say it as if it were heavy. Well. I can wait until noon.', 'You have kept to yourself what you know about the captain.'); }
+    else { f.accuse = 1; await tell('', 'Nobody shouts. That is what frightens you. One after the other they turn round, and look up at the hill.'); await tell('Simas', 'Then I did hear it. I heard it, and he told me that I had been asleep.'); await tell(M, 'Tomorrow they will all want to come to the bridge. And they will not bring lanterns.', 'The lower town knows what the captain did.'); }
   }
-  await tell(M, 'Go to bed, all of you. The dead are asleep, and so are my eleven. Tomorrow at noon somebody wants to talk.', 'Mila will wake Sava before noon.'); f.noon1 = 1;
+  await tell(M, 'Go to bed, all of you. The dead are asleep, and so are my eleven. Tomorrow at noon somebody wants to talk.', 'Dana will wake Izen before noon.'); f.noon1 = 1;
 }
 /** What people say on the quay once the river is quiet. */
 export const QUIET: Record<string, (f: F) => string[]> = {

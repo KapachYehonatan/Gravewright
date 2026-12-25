@@ -1,7 +1,7 @@
-// Lhotka, in a false spring: eight doors along a wet road. People stand in front of their houses and wait for a bag to be opened.
+// Medune, in a false spring: eight doors along a wet road. People stand in front of their houses and wait for a bag to be opened.
 import { Night, Look } from './night'; import { Pt, line, dot, lozenge, nib } from './pen'; import type { View } from './view'; import { Walker } from './walker'; import land from './lhotka.json';
 type F = Record<string, number>; const look = (id: string, x: number, y: number, r: number, label: string): Look => ({ id, x, y, r, label, name: '', text: '' });
-export class Lhotka extends Night {
+export class Medune extends Night {
   day = true; soot = '#7d8f52'; dir = 'lh'; floor = 'f_ground'; from = land.from as Record<string, string>; looks: Look[] = []; /** How far the evening has come. */ dusk = 0; falling = false; private bees = Array.from({ length: 9 }, (_, i) => i * 1.7);
   constructor(v: View, public f: F) { super(v, land); this.watch = []; this.title = false; this.flags = { out: 1 }; this.settle(); this.px = 110; this.py = 800; }
   protected names() { return ['mhd', 'turh', 'ludmila', 'simon', 'hynek', 'alois', 'rosa', 'katka', 'beta', 'dora', 'anna', 'vojta']; }

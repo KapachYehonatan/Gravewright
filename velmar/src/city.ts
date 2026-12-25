@@ -1,4 +1,4 @@
-// Rekava by day: the square in front of the bakery, the wash-house, and the frozen river.
+// Hirubi by day: the square in front of the bakery, the wash-house, and the frozen river.
 import { Night, Look } from './night'; import { Walker } from './walker'; import type { View } from './view'; import { LINE, One, SIGHTS } from './talk10'; import { Pt, use, shape, dot, INK } from './pen'; import { S } from './sound'; import { Ferryman, FERRY } from './ferry'; import { track } from './rig'; import land from './city.json';
 const look = (id: string, x: number, y: number, r = 58, label = 'Look'): Look => ({ id, x, y, r, label, name: '', text: '' }), QX = (i: number) => 392 + i * 72, BACK = 580;
 const CROWD: [string, number, number, number][] = [['folk1', 236, 690, 1], ['folk2', 318, 716, 1], ['folk3', 404, 700, -1], ['folk4', 476, 728, -1], ['folk5', 640, 704, -1], ['folk6', 716, 722, -1], ['folk4', 180, 726, 1], ['folk1', 560, 736, -1], ['folk2', 800, 700, -1], ['folk5', 268, 742, 1], ['folk3', 356, 752, 1], ['folk6', 446, 758, -1]];
@@ -25,7 +25,7 @@ export class City extends Night {
   update(dt: number) { super.update(dt); if (this.knocks) { const a = this.rapT; this.rapT = (a + dt) % 6.5; for (const q of [.4, .95, 1.5]) if (a < q && this.rapT >= q && Math.hypot(this.px - 720, this.py - 1056) < 460 && !this.frozen) S.rap(); } const k = Math.floor(this.t * 5) % 3; if (k !== this.blaze) { this.blaze = k; const o = this.objs.find(q => q.n.startsWith('r_fire')); if (o) o.n = ['r_fire', 'r_fire1', 'r_fire2'][k]; } }
   /** Half the street comes running, and later it goes home. */
   crowd(on: boolean) { this.objs = this.objs.filter(o => !o.n.startsWith('folk')); if (on) for (const [n, x, y, f] of CROWD) this.objs.push({ n, x, y, f, a: 1 }); this.objs.sort((p, q) => p.y - q.y); }
-  /** Puts everybody where the story has left them. Sava is moved aside if somebody now stands there. */
+  /** Puts everybody where the story has left them. Izen is moved aside if somebody now stands there. */
   settle(f: Record<string, number>) { this.eve = !!f.eve && !f.truce; this.ghosts(false); this.lamps.clear(); this.down = null; this.crowd(false); this.post('baker', 296, 540); this.looks.find(q => q.id === 'baker')!.y = 596; this.post('picket', 900, 560); this.looks.find(q => q.id === 'picket')!.y = 610; this.post('tur', 330, 800); this.looks.find(q => q.id === 'tur')!.y = 832; if (f.bread) { for (const k of LINE) this.post(k, ...HOME[k]); this.post('mila', 1440, 588); } { const s = this.looks.find(q => q.id === 'ice')!, on = !!f.tide && !f.ferry; s.x = on ? 720 : -900; s.y = on ? 1056 : 0; this.knocks = on; if (on) { this.post('tur', 650, 1020); this.looks.find(q => q.id === 'tur')!.y = 1040; } } for (let i = 0; i < 40 && !this.free(this.px, this.py); i++) this.py += 5; }
   /** The chalk crosses lie on the ground, under everybody's feet. */
   protected under() { if (this.marks?.ferry) this.sacks(this.marks.ferry > 1 ? 7 : 3); if (this.down) { const c = this.v.c, i = this.img.stefan; c.save(); c.translate(this.down[0], this.down[1]); c.rotate(-1.5); c.drawImage(i.cv, -i.ax, -i.ay + 8, i.w, i.h); c.restore(); } const f = this.marks; if (!f || f.bread) return; for (const k of LINE) if (f['b_' + k]) { const o = this.who(k), x = o.x, y = o.y + 25, c = this.v.c; c.lineCap = 'round'; for (const [w, col] of [[12, '#1f1613'], [6.5, '#fffaf0']] as const) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - 19, y - 9); c.lineTo(x + 18, y + 9); c.moveTo(x + 19, y - 10); c.lineTo(x - 18, y + 8); c.stroke(); } } }
@@ -41,7 +41,7 @@ export class City extends Night {
   /** Some of the soldiers take off their sheets. */
   shed() { let i = 0; for (const o of this.objs) if (o.n.startsWith('ghost') && i++ % 2 === 0) o.n = i === 1 ? 'jakub' : 'bared'; }
   fall() { const o = this.objs.find(q => q.n === 'stefan'); if (o) { this.down = [o.x, o.y]; o.x = -300; } } private down: Pt | null = null;
-  /** Tur has come running. */
+  /** Bidaro has come running. */
   hurry() { const o = this.who('tur'); o.x = this.px - 64; o.y = this.py + 4; o.f = 1; this.sort(); }
   /** The river at the second bell. Everybody who is not needed has gone home. */
   onIce() { this.crowd(false); this.lamps.clear(); this.down = null; for (const k of [...LINE, 'mila', 'baker', 'picket']) { const o = this.who(k); o.x = -300; } this.who('mila').x = 930; this.who('mila').y = 1052; this.px = 1110; this.py = 1056; this.cx = this.px; this.cy = this.D.H - 270; this.walker.flip = 1; this.sort(); }

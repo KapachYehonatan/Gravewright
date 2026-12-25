@@ -3,7 +3,7 @@ import { C2, Pt, use, shape, limb, line, folds, lozenge, dot, at, INK } from './
 const K = 1.24, COAT: Look = { cloak: '#2f2a44', cloak2: '#1f1b30', tunic: '#6b5a73', trim: '#e3b04b', trim2: '#f7ecd2', trim3: '#2f2a44', boot: '#2b2024', boot2: '#3a2b30', skin: '#e6c39c', fur: '#8d8494', sleeve: '#4a4163', sleeve2: '#352e4a', k: K };
 const none = { cv: null as unknown as CanvasImageSource, w: 0, h: 0, ax: 0, ay: 0 } as Img;
 export class Collector extends Human {
-  rage = 0; /** What Sava has pulled away from him: 1 the bolts, 2 the string as well, 3 the hood. */ lost = 0; /** A bolt lies in the groove. */ loaded = true; private hurt = false;
+  rage = 0; /** What Izen has pulled away from him: 1 the bolts, 2 the string as well, 3 the hood. */ lost = 0; /** A bolt lies in the groove. */ loaded = true; private hurt = false;
   constructor() { super(COAT, [none, none, none]); this.box = [-430, -470, 860, 520]; }
   tip(p: Pose): [Pt, Pt] { const q = (d: number): Pt => [-(p.gx + Math.cos(p.ga) * d) * K, (p.gy + Math.sin(p.ga) * d) * K]; return [q(70), q(126)]; }
   draw(c: C2, p: Pose, t: number) {
