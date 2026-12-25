@@ -170,3 +170,6 @@
 .bd{position:absolute;width:max(48px,12vh);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;pointer-events:auto}.bd::before{content:"";position:absolute;left:50%;bottom:-38%;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:#f6cf62;border:2px solid #1f1613}
 #ui.strike #tip.on.low{opacity:1;bottom:auto;top:7vh;left:auto;right:var(--r);transform:none}
 #tip.on.foot{bottom:auto;top:4px;right:var(--r);padding:3px 12px}
+#hear{position:absolute;top:max(10px,2.6vh);z-index:3;transform:translate(-50%,-6px);width:min(46vw,470px);padding:7px 18px 9px;background:#f6e9c8;color:#1f1613;border:2.5px solid #1f1613;box-shadow:inset 0 0 0 3.5px #f6e9c8,inset 0 0 0 5px #6e2449;text-align:center;opacity:0;transition:opacity .15s;pointer-events:none}#hear.on{opacity:1;transform:translate(-50%,0)}#hear b{display:block;font:400 16px/1.1 Ku,serif;color:#8e2233}#hear p{margin:1px 0 0;font-size:clamp(18px,5.4vh,24px);line-height:1.18}#hear.quiet{background:#d8c6b4;box-shadow:inset 0 0 0 3.5px #d8c6b4,inset 0 0 0 5px #8c7a78}
+#walk.serving #bag,#walk.serving #tome,#walk.serving #chart{opacity:0;pointer-events:none}
+#walk.serving~#place{top:auto;bottom:6%;font-size:clamp(20px,6.4vh,38px);line-height:1.1;padding:0 26vw}

@@ -62,7 +62,7 @@ export async function eleven({ tell, ask, L }: Stage) {
 export async function morning20({ tell, L }: Stage) {
   const f = L.flags; await tell('', f.roll === 2 ? 'In the morning there are ten long patches of snowdrops beside the road, in a row. At the end of the row there is an empty place.' : 'In the morning Rastis has carried the boots into the school. They stand under the benches, in the places where the boys used to sit.');
   await tell(AL, 'A cart from the great house comes through here at every new moon. It fetches Bitute\u2019s candles. Three hundred little ones, for a chapel in which nobody is ever married or buried.'); await tell(S, 'What does one need three hundred candles for?'); await tell(AL, 'I taught sums. One candle for each, I should think. The question is: for each what?');
-  await tell(S, 'The road goes on up the hill.', 'This is where the story stops for now. The great houses come next.'); f.after20 = 1; f.after19 = 1;
+  await tell(S, 'The road goes on up the hill.', 'The road up the hill begins at the eastern end of the village.'); f.after20 = 1; f.after19 = 1;
 }
 /** On the days after that night. */
 export const AFTER: Record<string, (f: F) => string[]> = {
