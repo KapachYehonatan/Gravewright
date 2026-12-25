@@ -177,7 +177,7 @@ const NEEDS: Record<string, string[]> = { stances: ['types'], wary: ['stances'],
 /** A playtest jump: every tip counts as read except the ones that belong to this part, and nothing of it is written down. */
 export function borrow(cards: string[], battle = false) { loan = true; const real = new Set(lessons), need = (k: string): string[] => (NEEDS[k] ?? []).flatMap(q => [...need(q), q]).filter(q => !real.has(q)); cards = [...cards, ...cards.flatMap(need), ...(battle ? ['turns', 'strike', 'parry', 'types', 'stances'].filter(k => !real.has(k)) : [])]; for (const k of Object.keys(LESSONS)) lessons.add(k); lessons.delete(OFF); for (const k of cards) lessons.delete(k); }
 /** True while a card or the book is open. The game stands still behind it. */
-export const held = () => open > 0; let open = 0, line: Promise<void> = Promise.resolve();
+export const held = () => open > 0; /** The pause page of a battle holds the game in the same way. */ export const stand = (on: boolean) => { open += on ? 1 : -1; }; let open = 0, line: Promise<void> = Promise.resolve();
 /** Test scripts that play by the clock ask for a game without cards. */
 const mute = location.hash === '#valley' || location.hash === '#notips'; export const wanted = (id: string) => !mute && !lessons.has(OFF) && !lessons.has(id);
 /** Stops the game and explains one thing. Resolves at once if the player has seen it, or has skipped them all. */
