@@ -21,7 +21,7 @@ const BARE = { sava: { ...LOOK.sava, bare: true }, tur: { ...LOOK.tur, bare: tru
 type Doll = { n: string; img: Img; x: number; y: number; k: number; f: number; ph: number };
 /** The tune, in half beats. The fiddle asks, and the flute answers. */
 const TUNE = [74, 0, 74, 76, 78, 0, 74, 0, 79, 0, 78, 76, 74, 0, 69, 0, 72, 0, 72, 74, 76, 0, 72, 0, 76, 78, 76, 74, 72, 0, 69, 0, 74, 0, 74, 76, 78, 0, 81, 0, 83, 0, 81, 79, 78, 0, 74, 0, 72, 74, 76, 78, 79, 0, 76, 0, 74, 0, 78, 0, 74, 0, 0, 0], ROOTS = [50, 50, 48, 45, 50, 43, 48, 50], THIRD = [54, 54, 52, 52, 54, 47, 52, 54];
-/** The same tune where Tur comes from: slower, lower, and only on the flute. */
+/** The same tune where Bidaro comes from: slower, lower, and only on the flute. */
 const FAR = [69, 0, 0, 72, 74, 0, 0, 0, 72, 0, 69, 0, 67, 0, 0, 0, 65, 0, 0, 67, 69, 0, 0, 0, 67, 0, 64, 0, 62, 0, 0, 0];
 
 export class Feast {
@@ -68,7 +68,7 @@ export class Feast {
     this.open = false; this.rest(); return this.log.n ? this.log.ok / this.log.n : 1;
   }
   partner(p: Exclude<Partner, 'tur'> | null) { if (this.who) { const o = this.crowd.find(d => d.n === this.who!.n); if (o) o.k = Math.abs(o.k); } this.who = p ? { n: p, img: this.dolls[p], x: 722, y: GY + 2, k: p === 'lidka' ? 2 : 2.02, f: -1, ph: 0 } : null; this.whoMove = null; }
-  /** Lidka has both of his hands, and he has stopped saying no. */
+  /** Ula has both of his hands, and he has stopped saying no. */
   async spin() { const v = this.v, a = this.tur; this.partner('lidka'); v.shot(640, 1.14, 262, 0, 3); await v.wait(.4); void v.move(this.sava, -120, 1); await v.move(a, 336, 1.1); this.joy = 1; for (const m of ['l', 'r', 's', 'u'] as Step[]) { const t = this.nextBeat(); await this.until(t); this.pose(a, m); this.whoMove = { m: m, t: v.time }; } await this.until(this.nextBeat()); await v.wait(.12); this.pose(a, 'u'); await v.wait(this.beat * .3); BARE.tur.hood = ''; this.antlers = 1; this.sway(1); this.band = 0; this.joy = 0; v.stop = .16; v.shake = 9; S.hit(); buzz('heavy'); v.leaf(a.x + a.ox, GY - 300); v.shot(Math.min(700, 310 + v.W * .367), 1.36, 232, -.01, 2.6); await v.wait(1.6); }
   private nextBeat() { return this.t0 + Math.ceil(this.pulse + .3) * this.beat; }
   /** The antlers belong to the pose, so every pose needs them. */
@@ -76,7 +76,7 @@ export class Feast {
   cover(on: boolean) { BARE.tur.hood = on ? LOOK.tur.hood : ''; this.antlers = on ? 0 : 1; this.sway(on ? 0 : 1); }
   /** Two people on a dark road. The lanterns are far behind them. */
   away() { this.road = true; this.crowd = []; this.partner(null); this.band = 2; this.t0 = this.v.time; this.sung = 0; this.beat *= 1.12; this.pair(); }
-  /** Tur stands where a partner stands, and turns to face Sava. */
+  /** Bidaro stands where a partner stands, and turns to face Izen. */
   pair() { this.partner(null); this.sava.ox = 0; this.tur.x = 716; this.tur.ox = 0; this.tur.dy = 0; this.tur.flip = true; this.rest(); }
   /** Half of the guests go home, and it gets darker. */
   thin() { this.crowd = this.crowd.filter((d, i) => i % 2 === 0 || d.n === 'bohdan' || d.n === 'elder' || d.n === 'zorka' || d.n === 'lidka'); this.few = true; }

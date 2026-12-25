@@ -42,7 +42,7 @@ function play(b: Bus, { t, i, m, d, v, p = 0 }: Note) {
 }
 
 // ---- tunes. A step is half a beat, 0 holds the note before it, and -1 is silence.
-/** The lullaby. Milena hums it on the first night, so it belongs to Sava ever after. */
+/** The lullaby. Daina hums it on the first night, so it belongs to Izen ever after. */
 export const LULLABY = [69, 72, 71, 67, 69, 65, 67, 64, 62];
 const T: Record<string, number[]> = {
   road: [62, 0, 69, 0, 67, 65, 64, 0, 65, 0, 64, 62, 60, 0, 0, -1, 57, 0, 62, 0, 64, 65, 67, 0, 69, 0, 72, 71, 69, 0, 0, -1, 74, 0, 72, 0, 69, 67, 69, 0, 65, 0, 67, 65, 64, 0, 0, -1, 62, 0, 60, 0, 57, 0, 60, 64, 62, 0, 0, 0, 0, 0, -1, 0],

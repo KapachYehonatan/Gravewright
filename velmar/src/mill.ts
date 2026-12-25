@@ -3,7 +3,7 @@ import { Night, Look } from './night'; import { Walker } from './walker'; import
 const LOOKS: Look[] = [
   { id: 'miller', x: 700, y: 656, r: 84, label: 'Talk', name: '', text: '' }, { id: 'hana', x: 306, y: 566, r: 84, label: 'Talk', name: '', text: '' }, { id: 'ondra', x: 1010, y: 588, r: 80, label: 'Talk', name: '', text: '' },
   { id: 'prints', x: 214, y: 690, r: 58, label: 'Look', name: '', text: '' }, { id: 'thread', x: 262, y: 868, r: 66, label: 'Look', name: '', text: '' }, { id: 'splinter', x: 470, y: 652, r: 74, label: 'Look', name: '', text: '' }, { id: 'tally', x: 910, y: 506, r: 60, label: 'Look', name: '', text: '' }, { id: 'apron', x: 772, y: 466, r: 60, label: 'Look', name: '', text: '' }, { id: 'mitten', x: 1100, y: 546, r: 56, label: 'Look', name: '', text: '' },
-  { id: 'out', x: 660, y: 912, r: 60, label: 'Go out', name: '', text: '' }, { id: 'tur', x: 830, y: 846, r: 66, label: 'Talk', name: 'Tur', text: '' },
+  { id: 'out', x: 660, y: 912, r: 60, label: 'Go out', name: '', text: '' }, { id: 'tur', x: 830, y: 846, r: 66, label: 'Talk', name: 'Bidaro', text: '' },
   { id: 'seals', x: 1140, y: 800, r: 62, label: 'Look', name: 'More sacks', text: 'All of them carry the seal of the great house, in red wax. These two have not been opened.' } ];
 export class Mill extends Night {
   day = true; dir = 'm'; floor = 'm_ground'; looks = LOOKS; /** How fast the stone turns. It stops for good if the miller stops it. */ speed = 1; private want = 1; private turn = 0; private veil = document.createElement('canvas'); /** 0 night, 1 morning. */ dawn = 0; rise = 0;

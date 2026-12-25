@@ -11,6 +11,6 @@ export const scrape = (gone: Set<number>, sheets: { left: number }) => new Promi
     const w = (worn.get(i) ?? 0) + by; worn.set(i, w); e.style.opacity = String(Math.max(.12, 1 - w / RUB)); if (performance.now() - sound > 110) { sound = performance.now(); S.rub(); } if (w >= RUB) { e.style.opacity = ''; e.className = 'gone'; gone.add(i); buzz('good'); say(); }
   };
   page.onpointerdown = e => { e.preventDefault(); at = [e.clientX, e.clientY]; page.setPointerCapture(e.pointerId); rub(e.clientX, e.clientY, 8); }; page.onpointermove = e => { if (!at) return; const d = Math.hypot(e.clientX - at[0], e.clientY - at[1]); if (d < 2) return; at = [e.clientX, e.clientY]; rub(e.clientX, e.clientY, Math.min(d, 26)); }; page.onpointerup = page.onpointercancel = () => { at = null; };
-  fresh.onclick = () => { if (!sheets.left || !gone.size) return; S.leaf(); sheets.left--; gone.clear(); worn.clear(); warned = false; fill(); say('Kazimir has written it out twice. This is the last one.'); };
+  fresh.onclick = () => { if (!sheets.left || !gone.size) return; S.leaf(); sheets.left--; gone.clear(); worn.clear(); warned = false; fill(); say('Aritz has written it out twice. This is the last one.'); };
   fold.onclick = () => { S.leaf(); box.classList.remove('on'); page.onpointerdown = page.onpointermove = null; ok(); }; box.classList.add('on');
 });

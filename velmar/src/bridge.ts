@@ -1,4 +1,4 @@
-// The bridge of Rekava at noon. Two crowds stand too far apart to hear each other, and Sava walks between them with their words.
+// The bridge of Hirubi at noon. Two crowds stand too far apart to hear each other, and Izen walks between them with their words.
 import { Night, Look } from './night'; import { Walker } from './walker'; import type { View } from './view'; import land from './bridge.json'; import { Stag, STAG } from './stag'; import { track } from './rig';
 const look = (id: string, x: number, y: number, r = 58, label = 'Talk', name = '', text = ''): Look => ({ id, x, y, r, label, name, text });
 type Post = [string, number, number, number];
@@ -24,7 +24,7 @@ export class Bridge extends Night {
   constructor(v: View) { super(v, land); this.folk = [...TOWN, ...HILL]; this.people(); this.home = this.objs.filter(o => o.f !== undefined).map(o => [o.n, o.x, o.y, o.f!]); this.watch = []; this.title = false; this.flags = { out: 1 }; this.px = 560; this.py = 404; }
   protected names() { return ['mhd']; }
   protected walk() { return new Walker(this.img.mhd); }
-  /** Whether nobody on either side can see what Sava's hands are doing. */ get middle() { return this.dusk ? this.px > 690 && this.px < 1010 : this.px > 700 && this.px < 1200; }
+  /** Whether nobody on either side can see what Izen's hands are doing. */ get middle() { return this.dusk ? this.px > 690 && this.px < 1010 : this.px > 700 && this.px < 1200; }
   free(x: number, y: number) { if (this.dusk && x > 990 && x < 1232 && y < 380) return false; if (x < 60 || x > land.W - 60 || y < land.top + 18 || y > land.low - 12) return false; for (const [a, b, c, d] of this.D.solid) if (x > a - 11 && x < c + 11 && y > b - 4 && y < d + 7) return false; for (const [a, b, r] of this.D.round) if (Math.hypot(x - a, (y - b) * 1.5) < r + 9) return false; for (const o of this.objs) if (o.f !== undefined && Math.hypot(x - o.x, (y - o.y) * 1.6) < 23) return false; return true; }
   /** An angry crowd comes closer to the ribbon, and a calm one steps back from it. */
   mood(t: number, h: number, now = false) { const q = (n: number) => Math.max(-26, Math.min(54, -n * 13)); this.aim = { t: q(t), h: q(h) }; if (now) this.push = { ...this.aim }; this.stand(); }

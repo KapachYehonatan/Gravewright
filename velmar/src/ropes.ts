@@ -1,4 +1,4 @@
-// The tower. First the pieces of the second voice are laid beside the bells that Tekla rings, and then two people ring them.
+// The tower. First the pieces of the second voice are laid beside the bells that Varpa rings, and then two people ring them.
 import { S, buzz } from './sound'; import { use, line, dot, shape, lozenge, at, Pt } from './pen'; import { FIRST, BELLS, RIGHT, type Strip } from './talk18';
 const $ = (i: string) => document.getElementById(i)!, INK = '#1d1433', ROW = (m: number) => 6 - BELLS.indexOf(m), HUE = ['#e0628a', '#8fe3c0', '#9fd6ea', '#f5b04a', '#b78be0'];
 const bell = (x: number, y: number, s: number, c: string) => at(x, y, 0, () => { shape([[-15, 9, 1], [-11, 3], [-9, -9], [0, -15], [9, -9], [11, 3], [15, 9, 1]], c, 2.4); dot(0, 12, 3.6, INK); }, s, s);
@@ -26,7 +26,7 @@ export const lay = (have: Strip[]) => new Promise<'right' | 'clash' | 'wrong' | 
   const shut = (r: 'right' | 'clash' | 'wrong' | 'later') => { cancelAnimationFrame(raf); unsize(); box.className = 'dim'; rest(); ok(r); };
   $('ropel').onclick = () => { if (beat >= 0) return stop(); beat = -1; t0 = performance.now(); beat = 0; S.toll(FIRST[0], .3); const s = of(0); if (s) S.toll(s.m[0], .42); $('ropel').textContent = 'Stop'; }; $('ropeb').onclick = () => { S.ui(); shut('later'); };
   $('ropex').onclick = () => { if (laid.includes(null)) { tell(have.length < 3 ? 'You do not have enough strips yet. There are three empty places.' : 'One place is still empty.'); return; } if (RIGHT.every((id, i) => laid[i] === id)) return shut('right'); shut(Array.from({ length: 9 }, (_, i) => bad(i)).some(Boolean) ? 'clash' : 'wrong'); };
-  tell(have.length ? 'Gold is what Tekla rings. Tap a strip to lay it down.' : 'Gold is what Tekla rings. The other voice is still missing.'); refresh(); raf = requestAnimationFrame(paint);
+  tell(have.length ? 'Gold is what Varpa rings. Tap a strip to lay it down.' : 'Gold is what Varpa rings. The other voice is still missing.'); refresh(); raf = requestAnimationFrame(paint);
 });
 /** Two people ring. A bead slides down every rope; it is the player's turn when a bead on the light ropes reaches its handle. Resolves with how many strokes were in time. */
 export const ring = (song: number[], last: boolean) => new Promise<number>(ok => {

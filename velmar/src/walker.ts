@@ -1,4 +1,4 @@
-// Sava on foot, about 100 units tall. Four headings from two drawings: facing us and facing away, each mirrored.
+// Izen on foot, about 100 units tall. Four headings from two drawings: facing us and facing away, each mirrored.
 import { C2, Pt, use, shape, limb, line, folds, lozenge, dot, at, ik, lerp, mixP, nib, INK } from './pen'; import { Chain, Img } from './rig';
 const SAVA = { coat: '#dba63f', cloak: '#2b6e73', dark: '#1c4d55', red: '#bf3423', boot: '#5a3524', boot2: '#6b4029', skin: '#f0d3ae', fur: '#efe3c4', hair: '#b04a22', hairS: '#6d2411', gold: '#e3b04b' };
 export class Walker {

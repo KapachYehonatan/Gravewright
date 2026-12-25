@@ -14,7 +14,7 @@ export class Pass extends Night {
   }
   /** The doors stand open. */
   open() { const d = this.objs.find(o => o.n === 'w_shut'); if (d) d.n = 'w_open'; }
-  /** Tur takes his hood off, the doors open, and Srna has come up the path. */
+  /** Bidaro takes his hood off, the doors open, and Oreina has come up the path. */
   home() { this.open(); const t = this.objs.find(o => o.n === 'tur'), s = this.who('srna'); if (t) { t.n = 'turb'; t.x = this.px - 52; t.y = this.py + 6; t.f = 1; } s.x = this.px - 118; s.y = this.py + 24; this.objs.sort((a, b) => a.y - b.y); }
   put(x: number, y: number, flip = 1) { this.px = x; this.py = y; this.cx = x; this.cy = y; this.near = null; this.trail = []; this.walker.back = false; this.walker.flip = flip; const t = this.objs.find(o => o.n === 'tur'); if (t) { t.x = x - 46 * flip; t.y = y + 10; } }
   free(x: number, y: number) {
@@ -24,7 +24,7 @@ export class Pass extends Night {
   }
   update(dt: number) {
     super.update(dt); const t = this.objs.find(o => o.n === 'tur'); if (!t || this.talking || this.frozen) return;
-    // Tur walks in Sava's footsteps, a few paces behind
+    // Bidaro walks in Izen's footsteps, a few paces behind
     const l = this.trail[this.trail.length - 1]; if (!l || Math.hypot(l[0] - this.px, l[1] - this.py) > 7) this.trail.push([this.px, this.py]); if (this.trail.length > 9) { const [x, y] = this.trail[0], d = Math.hypot(x - t.x, y - t.y), s = Math.min(d, 190 * dt); if (d < 8) this.trail.shift(); else { t.x += (x - t.x) / d * s; t.y += (y - t.y) / d * s; this.objs.sort((a, b) => a.y - b.y); } }
   }
   protected under() {

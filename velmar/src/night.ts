@@ -1,4 +1,4 @@
-// The prologue: Milena carries her newborn out of the Dravic house while the feast goes on upstairs.
+// The prologue: Daina carries her newborn out of the Odolar house while the feast goes on upstairs.
 import { Pt, use, shape, nib, line, at, dot, limb, lozenge, INK } from './pen'; import { art, floor, Strip } from './assets'; import type { Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S, buzz, LULLABY } from './sound'; import night from './night.json';
 type Land = { W: number; H: number; K: typeof night.K; box: Record<string, [number, number, number, number]>; obj: Obj[]; solid: number[][]; round: number[][]; wins: number[][] };
 type Obj = { n: string; x: number; y: number; f?: number; a?: number }; export type Look = { id: string; x: number; y: number; r: number; label: string; name: string; text: string };
@@ -10,7 +10,7 @@ const LOOKS: Look[] = [
   { id: 'cot', x: 220, y: 1170, r: 64, label: 'Look', name: 'My bed', text: 'Straw, and the quilt I was supposed to be mending. This morning there was one of us in it.' },
   { id: 'well', x: 1010, y: 1326, r: 66, label: 'Look', name: 'The well', text: 'Nine winters I have broken the ice on this. He came down once and tried to help, and fell in up to the elbow.' },
   { id: 'roses', x: 1530, y: 1222, r: 84, label: 'Look', name: 'The rose bushes', text: 'Twelve of them, wrapped for the winter. The old gardener does it by himself, at night, and nobody is allowed to dig there.' },
-  { id: 'statue', x: 1604, y: 1030, r: 62, label: 'Look', name: 'The first Dravic', text: 'The stone is broken above his forehead. On both sides, in exactly the same place.' },
+  { id: 'statue', x: 1604, y: 1030, r: 62, label: 'Look', name: 'The first Odolar', text: 'The stone is broken above his forehead. On both sides, in exactly the same place.' },
   { id: 'feast', x: 760, y: 612, r: 74, label: 'Listen', name: 'Under the windows', text: '\u201cTo forty-one years of war,\u201d says the Lady upstairs. \u201cMay it keep us.\u201d Everybody laughs. One of them laughs late.' } ];
 export class Night {
   D: Land; day = false; /** Falling snow by day, instead of leaves. */ snow = false; dir = 'n'; /** The strokes under people’s feet by day. */ soot = '#7a4a3c'; floor = 'n_ground'; /** Drawings that are borrowed from another place. */ from: Record<string, string> = {}; looks = LOOKS; folk: [string, number, number, number][] = [['bozena', 470, 1130, -1], ['janek', 1262, 1118, -1], ['n_sledge', 1580, 636, 1], ['orsha', 1418, 612, -1], ['kaz', 1482, 624, -1]];
@@ -60,7 +60,7 @@ export class Night {
   }
   /** Offer whatever is within reach. */
   protected places() {
-    let best: Look | null = null, bd = 1e9; for (const s of this.flags.out ? this.looks : []) { const e = Math.hypot(this.px - s.x, (this.py - s.y) * 1.25); if (e < s.r && e < bd) { best = s; bd = e; } } if (!this.day && this.flags.out && !best) { const o = this.who('bozena'); if (Math.hypot(this.px - o.x, (this.py - o.y) * 1.2) < 70) best = { id: 'bozena', x: o.x, y: o.y, r: 70, label: 'Talk', name: 'Bozena', text: 'Go. I will tell them you are asleep. I will tell them so loudly that nobody checks.' }; }
+    let best: Look | null = null, bd = 1e9; for (const s of this.flags.out ? this.looks : []) { const e = Math.hypot(this.px - s.x, (this.py - s.y) * 1.25); if (e < s.r && e < bd) { best = s; bd = e; } } if (!this.day && this.flags.out && !best) { const o = this.who('bozena'); if (Math.hypot(this.px - o.x, (this.py - o.y) * 1.2) < 70) best = { id: 'bozena', x: o.x, y: o.y, r: 70, label: 'Talk', name: 'Ramune', text: 'Go. I will tell them you are asleep. I will tell them so loudly that nobody checks.' }; }
     if (best?.id !== this.near?.id) { this.near = best; const b = $('act'); if (best) { (b.firstElementChild as HTMLImageElement).src = 'a/i_talk.svg'; b.lastElementChild!.textContent = best.label; b.classList.add('on'); } else b.classList.remove('on'); }
   }
   draw() {
@@ -75,9 +75,9 @@ export class Night {
     L.sort((p, q) => p[0] - q[0]); for (const i of L) i[1]();
     c.setTransform(U, 0, 0, U, 0, 0); for (const [i, f] of this.flakes.entries()) { if (this.day && i > (this.snow ? 70 : 26)) break; const x = (((f[0] - this.t * (16 + f[2] * 9) + Math.sin(this.t + f[3]) * 14 - X * (.5 + f[2] * .2)) % (W + 40)) + W + 40) % (W + 40) - 20, y = (((f[1] + this.t * (24 + f[2] * 15) - Y * (.5 + f[2] * .2)) % 560) + 560) % 560 - 10, wx = x + X, wy = y + Y; if (wx > this.D.K.x0 - 14 && wx < this.D.K.x1 + 8 && wy > this.D.K.y0 - 122 && wy < this.D.K.y1 - 14) continue; if (this.snow) { dot(x, y, f[2] + 1.7, '#5f6f8c'); dot(x, y, f[2] + .7, '#f7f9f8'); continue; } if (!this.day) { dot(x, y, f[2], '#eef2fa'); continue; } const z = 3.4 + f[2]; at(x, y, this.t * 1.4 + f[3], () => { c.fillStyle = ['#bf3423', '#e08a34', '#f8e8b4'][i % 3]; c.beginPath(); c.moveTo(-z, 0); c.quadraticCurveTo(0, -z * .7, z, 0); c.quadraticCurveTo(0, z * .7, -z, 0); c.fill(); }); }
   }
-  /** Anything that Sava's body covers. */
+  /** Anything that Izen's body covers. */
   protected behind() {}
-  /** Anything that is drawn on top of Sava. */
+  /** Anything that is drawn on top of Izen. */
   protected over() {}
   /** Anything that lies flat on the ground. */
   protected under() {}
@@ -90,7 +90,7 @@ export class Night {
     const c = this.v.c, i = this.img[o.n], man = !/^[a-z]_/.test(o.n); if (man) this.shadow(o.x, o.y, 17); c.globalAlpha = o.a!; const f = man && Math.abs(this.px - o.x) < 260 ? Math.sign(this.px - o.x) || 1 : o.f ?? 1, sw = o.n.startsWith('n_fir') ? Math.sin(this.t * .9 + o.x) * .008 : 0; c.save(); c.translate(o.x, o.y); c.transform(f, 0, -sw, man ? 1 + Math.sin(this.t * 2 + o.x) * .007 : 1, 0, 0); c.drawImage(i.cv, -i.ax, -i.ay, i.w, i.h); c.restore(); c.globalAlpha = 1;
     if (o.n === 'n_house') { if (!this.day) this.dance(); else this.curtain(); } else if (o.n === 'n_hearth') for (const [x, h, col] of [[-16, 38, '#bf3423'], [15, 34, '#bf3423'], [0, 50, '#e8812f'], [-7, 28, '#f6cf62'], [8, 24, '#f6cf62']] as [number, number, string][]) { const k = 1 + .14 * Math.sin(this.t * 9 + x), q = Math.sin(this.t * 6 + x) * 4; shape([[o.x + x - 11, o.y - 4], [o.x + x - 9, o.y - h * .5], [o.x + x + q, o.y - h * k, 1], [o.x + x + 9, o.y - h * .5], [o.x + x + 11, o.y - 4]], col, 1.3); }
   }
-  /** Somebody upstairs keeps watching, and steps back when Sava comes near. */
+  /** Somebody upstairs keeps watching, and steps back when Izen comes near. */
   private curtain() { const k = Math.max(0, Math.min(1, (Math.hypot(this.px - 764, this.py - 620) - 120) / 160)); if (k <= 0) return; const c = this.v.c; c.save(); c.beginPath(); c.rect(752, 330, 24, 64); c.clip(); const y = 400 + (1 - k) * 60; dot(764, y - 42, 6.5, INK); shape([[755, y - 34], [773, y - 34], [778, y + 6, 1], [750, y + 6, 1]], INK, 0); lozenge(764, y - 24, 4, 0, '#bf3423', '#f6cf62'); c.restore(); }
   /** The feast behind the glass: couples crossing the hall, and one person who does not dance. */
   private dance() { const c = this.v.c; for (const [x] of this.D.wins) { if (Math.abs(x - this.cx) > this.v.W / 2 + 40) continue; c.save(); c.beginPath(); c.moveTo(x - 22, 395); c.lineTo(x - 22, 332); c.quadraticCurveTo(x - 20, 318, x, 310); c.quadraticCurveTo(x + 20, 318, x + 22, 332); c.lineTo(x + 22, 395); c.clip(); for (let i = 0; i < 9; i++) { const X = ((this.t * 26 + i * 128) % 1152) - 40, b = Math.abs(Math.sin(this.t * 2.6 + i)) * 5; if (Math.abs(X - x) > 60) continue; const s = Math.cos(this.t * 1.3 + i); for (const k of [-1, 1]) { const u = X + k * 10 * (Math.abs(s) * .6 + .4), y = 397 - b; dot(u, y - 48, 6, INK); c.fillStyle = INK; c.beginPath(); c.moveTo(u - 4, y - 43); c.lineTo(u + 4, y - 43); c.lineTo(u + (k > 0 ? 12 : 6), y + 6); c.lineTo(u - (k > 0 ? 12 : 6), y + 6); c.fill(); } limb([[X - 8, 356 - b], [X, 350 - b], [X + 8, 356 - b]], [2, 2, 2], INK, 0); } if (x > 700 && x < 800) { dot(x + 2, 340, 7, INK); shape([[x - 9, 350], [x + 13, 350], [x + 16, 400, 1], [x - 12, 400, 1]], INK, 0); lozenge(x + 2, 362, 5, 0, '#bf3423', '#f6cf62'); } c.restore(); } }

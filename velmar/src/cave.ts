@@ -17,7 +17,7 @@ export class Cave extends Night {
   protected walk() { return new Walker(this.img.mhd); }
   private inside(x: number, y: number) { const p = this.pit; let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) k = !k; return k; }
   free(x: number, y: number) { if (y > 1214) return false; for (const [a, b] of [[-16, 0], [16, 0], [0, -10], [0, 8]]) if (!this.inside(x + a, y + b)) return false; for (const [a, b, c, d] of this.D.solid) if (x > a - 13 && x < c + 13 && y > b - 5 && y < d + 9) return false; for (const [a, b, r] of this.D.round) if (Math.hypot(x - a, (y - b) * 1.6) < r + 10) return false; for (const o of this.objs) if ((o.n === 'tur' || o.n === 'host') && Math.hypot(x - o.x, (y - o.y) * 1.6) < 26) return false; return true; }
-  /** Tur goes ahead, to where he can see what Sava sees. */
+  /** Bidaro goes ahead, to where he can see what Izen sees. */
   post(x: number, y: number) { const o = this.who('tur'); o.x = x; o.y = y; this.objs.sort((a, b) => a.y - b.y); }
   /** Whoever kept the candles is at rest, or gone. */
   leave() { this.empty = true; const o = this.objs.find(q => q.n === 'host'); if (o) o.x = -900; }
@@ -33,7 +33,7 @@ export class Cave extends Night {
     const hole = (x: number, y: number, rx: number, ry: number, a: number) => { g.fillStyle = `rgba(0,0,0,${a})`; g.beginPath(); for (let i = 0; i < 30; i++) { const b = i / 30 * 6.283, r = 1 + (i % 2 ? .03 : -.025) + .01 * Math.sin(this.t * 6 + i + x); g.lineTo(x + Math.cos(b) * rx * r, y + Math.sin(b) * ry * r); } g.closePath(); g.fill(); };
     const L: [number, number, number, number][] = [[this.px, this.py - 34, 186, 150], [752, 1210, 118, 96]]; if (!this.empty) L.push([750, 640, 96, 84]); this.whole.forEach((on, i) => { if (on) L.push([ROOMS[i][2], ROOMS[i][3], ROOMS[i][4], ROOMS[i][5]]); }); if (this.glow > .03) L.push([750, 740, 600 * this.glow, 340 * this.glow]); for (const [x, y, a, b] of L) hole(x, y, a * 1.32, b * 1.32, .52); for (const [x, y, a, b] of L) hole(x, y, a, b, 1);
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(q, 0, 0);
-    // the lantern in Sava's hand
+    // the lantern in Izen's hand
     c.setTransform(U, 0, 0, U, 0, 0); c.translate(-X, -Y); const f = this.walker.flip || 1, lx = this.px + f * 21, ly = this.py - 46 + Math.sin(this.t * 3) * 1.2; at(lx, ly, Math.sin(this.t * 2.2) * .07, () => { line([[0, -9], [-3, -14], [0, -18], [3, -14], [0, -9]], 1.8, 0, 0); shape([[-7, -6, 1], [0, -12, 1], [7, -6, 1]], '#8e2233', 1.5); shape([[-5.5, -6, 1], [5.5, -6, 1], [6.5, 8, 1], [-6.5, 8, 1]], '#fff3c4', 1.6); shape([[-7.5, 8, 1], [7.5, 8, 1], [7.5, 11, 1], [-7.5, 11, 1]], '#8e2233', 1.4); }); shape([[lx - 2.4, ly + 6], [lx, ly - 4, 1], [lx + 2.4, ly + 6]], '#e2703f', 1);
     if (!this.empty) { const p = 1 + .1 * Math.sin(this.t * 5); dot(750, 594, 2.4 * p, '#f6cf62'); void INK; }
   }

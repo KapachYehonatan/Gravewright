@@ -26,7 +26,7 @@ const PICS: Picture[] = [
 const d = (c: Pt[]) => 'M' + c.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
 /** Where a point of the finished picture really stands, and where the light throws it now. */
 const stand = (P: Picture, s: number, p: Pt): Pt => [P.at[0] + (p[0] - P.at[0]) * s, P.at[1] + (p[1] - P.at[1]) * s], thrown = (l: Pt, s: number, p: Pt): Pt => [l[0] + (p[0] - l[0]) / s, l[1] + (p[1] - l[1]) / s];
-/** Sava, as a shape in front of the lantern. */
+/** Izen, as a shape in front of the lantern. */
 const ME = folk(0, 0, .3, 34), MS = .36;
 export type Lens = { n: number; at: Pt; light: Pt; me: number; want: number; done: boolean; stage: 0 | 1 };
 /** For the test scripts. */

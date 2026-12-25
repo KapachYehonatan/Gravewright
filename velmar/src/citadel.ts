@@ -1,5 +1,5 @@
-// The citadel of Rekava after dark. Sava goes in with a basket of washing.
-// With the basket in front of the face, nobody looks twice at whoever carries it. But then the linen hides everything except the ground at Sava's feet.
+// The citadel of Hirubi after dark. Izen goes in with a basket of washing.
+// With the basket in front of the face, nobody looks twice at whoever carries it. But then the linen hides everything except the ground at Izen's feet.
 import { Night, Look } from './night'; import { Walker } from './walker'; import type { View } from './view'; import { Pt, line, lozenge } from './pen'; import { S } from './sound'; import land from './citadel.json';
 const look = (id: string, x: number, y: number, r = 58, label = 'Look', name = '', text = ''): Look => ({ id, x, y, r, label, name, text });
 /** Somebody who carries things through the yard, and does not look where he is going. */
@@ -39,7 +39,7 @@ export class Citadel extends Night {
   /** Where the basket is, against the middle of the feet. */
   private spot(): Pt { const w = this.walker; return this.up ? [w.flip * (w.back ? 1 : 5), -84] : [w.flip * (w.back ? 9 : 12), w.back ? -52 : -46]; }
   private drawBasket() { if (this.empty) return; const c = this.v.c, i = this.img.basket, [x, y] = this.spot(), b = this.walker.bob() + (this.up && this.arms < .3 ? Math.sin(this.t * 34) * 1.6 : 0); c.drawImage(i.cv, this.px + x - i.ax * .9, this.py + y + b - i.ay * .9, i.w * .9, i.h * .9); }
-  /* seen from the back, the basket is on the far side of Sava */
+  /* seen from the back, the basket is on the far side of Izen */
   protected behind() { if (this.walker.back) this.drawBasket(); }
   protected over() { if (!this.walker.back) this.drawBasket(); }
   draw() {

@@ -1,4 +1,4 @@
-// Weighing words. What somebody said lies on one side of the scales, and something Sava has found goes on the other.
+// Weighing words. What somebody said lies on one side of the scales, and something Izen has found goes on the other.
 // If both cannot be true at once, the scales tip. Two presses for each try, so that nothing is spent by accident.
 import { S, buzz } from './sound'; import { CLUES, Clue } from './talk7';
 const $ = (i: string) => document.getElementById(i)!, pause = (n: number) => new Promise(r => setTimeout(r, n));
