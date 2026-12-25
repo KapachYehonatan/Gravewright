@@ -6,10 +6,10 @@ const C=require('./cast');const{S,ln,lines,thick,band,tube,hold,at,cuff,plait,un
 
 // ---------- a young face, turned a little to the right: big eyes under a clear brow, a short nose, a small firm chin
 let n=0;
-function young(p={}){const{skin='#b97b4d',ss='#7a3d22',lip='#8f3f34',eye={},brow={},mouth={},scar=''}=p;const E={c:'#d99a2b',w:19,h:12.5,lid:.12,look:4,tilt:2,...eye},B={c:'#1d1720',t:7,in:0,out:0,arch:6,...brow},M={w:17,curve:0,smirk:0,...mouth};
+function young(p={}){const{skin='#b97b4d',ss='#7a3d22',sh=shade(skin,-.17),lip='#8f3f34',eye={},brow={},mouth={},scar=''}=p;const E={c:'#d99a2b',w:19,h:12.5,lid:.12,look:4,tilt:2,...eye},B={c:'#1d1720',t:7,in:0,out:0,arch:6,...brow},M={w:17,curve:0,smirk:0,...mouth};
  const c=[[-50,-86],[-62,-40],[-62,2],[-55,34],[-38,63],[-11,87],[8,93],[25,89],[41,66],[51,40],[56,18],[51,-2],[56,-24],[51,-70],[4,-106]];
  // one flat shadow: side of the face, under the hair and beside the jaw
- let o=S(c,skin,3,flat([[-80,-90,1],[-34,-90],[-44,-40],[-42,4],[-40,34],[-20,62],[8,84],[30,86],[30,110,1],[-80,110,1]],shade(skin,-.17))+flat([[-40,-100,1],[60,-100,1],[60,-46],[20,-42],[-40,-36]],shade(skin,-.17)));
+ let o=S(c,skin,3,flat([[-80,-90,1],[-34,-90],[-44,-40],[-42,4],[-40,34],[-20,62],[8,84],[30,86],[30,110,1],[-80,110,1]],sh)+flat([[-40,-100,1],[60,-100,1],[60,-46],[20,-42],[-40,-36]],sh));
  const ey=(x,w,far)=>{const y=4,h=E.h*(far?.96:1),top=y-h+E.lid*h,sg=far?-1:1;const a=[x-w,y+(far?1.5:-E.tilt)],b=[x+w,y+(far?-E.tilt:2.5)];const id='y'+(++n);
   const path=[[...a,1],[x-w*.5,top+1.5],[x+w*.12,top-.5],[x+w*.68,top+3],[...b,1],[x+w*.45,y+h*.62],[x-w*.3,y+h*.72]];
   return flat(path,'#fdf5e2')+`<clipPath id="${id}"><path d="${L.dpath(smooth(path,true))}"/></clipPath><g clip-path="url(#${id})">`+dot(x+E.look*(far?.55:1),y-1.5,h*.86,shade(E.c,-.42))+dot(x+E.look*(far?.55:1),y-1.5,h*.7,E.c)+dot(x+E.look*(far?.55:1),y-1.5,h*.4,'#150f0d')+dot(x+E.look*(far?.55:1)-h*.28,y-h*.5,h*.22,'#fff')+flat([[x-w-2,top-4,1],[x+w+2,top-4,1],[x+w+2,top+3.5],[x,top+3],[x-w-2,top+4]],'#4a2a1c',.35)+'</g>'
@@ -18,7 +18,7 @@ function young(p={}){const{skin='#b97b4d',ss='#7a3d22',lip='#8f3f34',eye={},brow
  o+=ey(-12,E.w,0)+ey(36.5,E.w*.68,1);
  const by=-24;o+=S([[-36,by+6+B.out,1],[-22,by-B.arch+B.out*.4],[7,by+4+B.in,1],[8,by+4+B.t+B.in,1],[-20,by-B.arch+B.t*.95+B.out*.4]],B.c,.6)+S([[26,by+4+B.in,1],[42,by-B.arch*.8+B.out*.3],[53,by+3+B.out*.6,1],[42,by-B.arch*.8+B.t*.85+B.out*.3],[26,by+4+B.t+B.in,1]],B.c,.6);
  // nose: a shadow plane, the tip and one nostril
- o+=flat([[17,2,1],[22,14],[21,28],[14,35],[22,39],[30,40],[28,26]],shade(skin,-.17))+ln([[31,8],[35,20],[39,30],[36,37],[29,39]],2.5,{taper:[.5,.2]})+ln([[17,31],[14.5,36],[19,40]],2,{taper:[.3,.3]})+ln([[22,40.5],[26,39.5],[29,41]],1.8,{taper:[.3,.3]});
+ o+=flat([[17,2,1],[22,14],[21,28],[14,35],[22,39],[30,40],[28,26]],sh)+ln([[31,8],[35,20],[39,30],[36,37],[29,39]],2.5,{taper:[.5,.2]})+ln([[17,31],[14.5,36],[19,40]],2,{taper:[.3,.3]})+ln([[22,40.5],[26,39.5],[29,41]],1.8,{taper:[.3,.3]});
  // mouth
  const mx=22,my=60,k=M.curve,q=M.smirk;o+=flat([[mx-M.w,my+k-q*.3,1],[mx-4,my-5],[mx+2,my-3.4],[mx+7,my-5],[mx+M.w*.86,my+k-q,1],[mx+5,my+8.5],[mx-6,my+8.5]],lip)+flat([[mx-M.w+2,my+k-q*.3,1],[mx-4,my-5],[mx+2,my-3.4],[mx+7,my-5],[mx+M.w*.86,my+k-q,1],[mx+3,my+1.5]],shade(lip,-.22))+ln([[mx-M.w-3,my+k-1-q*.3],[mx-6,my+1.4],[mx+2,my+.4],[mx+8,my+1.2],[mx+M.w*.86+3,my+k-1.5-q]],2.4,{taper:[.2,.2]})+ln([[mx-7,my+13],[mx,my+14.5],[mx+7,my+12.5]],1.4,{col:ss});
  return o+scar}
@@ -124,7 +124,7 @@ IZ.hood={name:'The red hood',bg:['#9fa9c8','#7682a8'],zoom:[262,70,310],draw(){s
  h+=hair('-6,-96! -40,-84 -56,-40 -58,0 -54,34 -62,58! -46,48 -40,24 -44,-6 -36,-36 -18,-50! -22,-34 -14,-26! -8,-44 4,-54! 4,-38 14,-28! 18,-48 28,-60! 32,-44 44,-34! 46,-50 56,-40 60,-14! 66,-50 52,-88 20,-104',HR,HL,'-10,-92 -44,-50 -50,30','20,-98 50,-76 58,-36',9);
  h+=S('60,-20! 68,-58 58,-88 20,-104 -20,-98 -52,-66 -62,-20 -58,40 -36,92! -60,120 -100,104 -118,50 -116,-20 -104,-70 -100,-116 -84,-168! -56,-150 -34,-134 -10,-138 14,-146 36,-176! 58,-140 74,-106 82,-60 78,-10 68,24!',R3,3.2,flat('-120,120 -124,-40 -96,-170 -76,-150 -84,-60 -84,40 -60,110',shade(R3,-.24))+lines(['-84,-160 -78,-110 -88,-40 -90,40','-66,-140 -40,-116 10,-122 58,-84','36,-168 38,-140 56,-104 70,-50','-74,-100 -76,-30 -74,50 -54,96'],2)+birds('72,28 73,-54 58,-94 20,-111 -22,-105 -58,-72 -70,-20 -66,42 -42,96',0.01));
  return o+headAt(404,231,.76,h)}};
-module.exports={young,IZ};
+module.exports={young,IZ,parts:{tall,thigh,blade,spear,letter}};
 
 const W=800,H=1160;
 function plate(k,box=[0,0,W,H]){L.setWM(1);const c=IZ[k],[a,b]=c.bg;srand(2);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}"><rect width="${W}" height="${H}" fill="${a}"/><circle cx="400" cy="400" r="330" fill="${shade(a,.22)}"/>`+S('-20,1080 200,1062 420,1074 640,1060 820,1076! 820,1180! -20,1180!',b,2.6)+`<ellipse cx="410" cy="1122" rx="210" ry="13" fill="${shade(b,-.32)}"/>${c.draw()}</svg>`}
