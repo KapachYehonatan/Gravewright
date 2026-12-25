@@ -14,11 +14,11 @@ export const ASKS: Ask[] = [
   { ask: 'Beast, they said. Bury the beast.', key: 'gloves', answer: 'A lord. Yes. These were hands.', say: 'You were a lord of this valley.', half: ['You were never a beast.', 'No? Then what was I?'], wrong: ['You were a captain of the Adarri.', 'You were the white stag.'] },
   { ask: 'Why will the field not let me go?', key: 'posts', answer: 'Afraid? Of me?', say: 'They were afraid that you would come back.', half: ['There are skulls all around you.', 'I can see them. But why?'], wrong: ['You are being punished for what you did.', 'You are guarding this place from us.'] },
   { ask: 'Then who is it that lies here?', key: 'name', answer: 'Beltzar. I was Beltzar.', say: 'Beltzar Odolar.', half: ['The ninth of the Odolars.', 'Nine of us. Yes. And my name?'], wrong: ['Roman Odolar.', 'Ratimir Odolar.'] }];
-/** The giant asks for nothing. It only wants to be sung to, and it can only listen when nothing grows on it. */
+/** The giant asks for nothing. It wants to be spoken to kindly, and it can only listen when nothing grows on it. A song does it, and so does the right line of the father's letter. */
 export const CRIES: Ask[] = [
-  { ask: 'It is not roaring. It is crying.', key: '', answer: 'The giant stops to listen.' },
-  { ask: 'It is waiting for the next line.', key: '', answer: 'The giant rocks the cradle in its chest.' },
-  { ask: 'One more. Its eyes are closing.', key: '', answer: 'The giant is asleep.' }];
+  { ask: 'The giant is crying. Nobody ever called for it.', key: '', answer: 'The giant stops to listen.', say: 'My child', wrong: ['The wheat was good', 'She said that you were dead', 'I did not ask to see you'] },
+  { ask: 'The giant holds its head, where its antlers were cut.', key: '', answer: 'The giant takes its hands from its head.', say: 'I have been sorry for that every day since', wrong: ['I never know how to begin, so I begin with the wheat', 'The woman who carried you out came back alone', 'I never asked your mother what she had called you'] },
+  { ask: 'The giant sits up straight, to show you how big it is.', key: '', answer: 'The giant is asleep.', say: 'You would be taller than I am by now', wrong: ['I thought that there would be a morning for that', 'It is the nineteenth autumn', 'She said that you were dead'] }];
 /** What the scarecrow is told, and how he takes it. Ula knows the order that the soldiers use. */
 export const VIGIL: Ask[] = [
   { key: '', ask: 'Welcome. Take any seat you like.', answer: 'They can still see the others' },

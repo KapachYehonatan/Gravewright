@@ -7,7 +7,8 @@ const pick = (n: number, ...a: string[]) => a[n - 1] ?? '';
 const letters = (k: Known) => k.found.size;
 export const THREADS: Thread[] = [
   { id: 'letter', name: 'The nineteenth letter', when: () => 1, over: k => k.f.rider,
-    lines: ({ f, clear }) => ['Eleven tines to leave a letter on a grave past the bridge. I was told not to open it. Nobody told me whose grave it is.',
+    lines: ({ f, clear }) => ['Vilte gave me eleven tines to leave a letter on a grave in the valley of the Odolars. A father writes to his dead child, every autumn. I must not open it. Mother Esku told me never to come here, but she coughs, and the healer wants to be paid.',
+      'For eleven years the father brought his letters here himself. Then he paid seven couriers, one every autumn, and none of them came back. So mine is the nineteenth letter, and I am the eighth courier.',
       f.met && 'The bridge is shut, on the orders of the Odolars. The sergeant has not said why he looks at the far bank so often.',
       f.open && (f.gone ? 'Linas shouted that he had seen an Adarri at the upper ford, and the sergeant ran. I walked over behind him.' : f.slipped ? 'The river can be crossed without the bridge. The sergeant is still wondering how I did it.' : 'I showed the sergeant the seal, and he let me over. He also wrote me down, so somebody at the great house will read about me.'), f.open && 'Past the road to the mill there is a field full of graves. People call it Knockmoor, and they do not say why.',
       f.tur && `There is a field of purple flowers beyond the river, and somebody knocks under the ground there. Bidaro is looking for a relative\u2019s grave in it. He does not take down his hood.`,
@@ -17,7 +18,8 @@ export const THREADS: Thread[] = [
       f.gap && 'One stone is missing from the row. Somebody lifted it out with great care.',
       f.field && 'A man took the stone away eight winters ago, on a sledge, up to Old Motherknot. Egle asked him whose it was. He said \u201cMine\u201d.',
       f.letter && pick(f.letter, 'I left the letter against the stone by the oak. Then the ground moved.', 'I read the letter, by the stone at the oak. A father wrote it, to a child he has never met. Then the ground moved.', 'I burned the letter, by the stone at the oak. Then the ground moved.'),
-      f.giant && 'Nobody is buried under that stone, and nobody ever was. The wax on the letter was pressed in the river city. The date on the stone is my birthday, and I have not told Bidaro.',
+      f.giant && 'Nobody is buried under that stone, and nobody ever was. The wax on the letter was pressed in the river city. The date on the stone is my birthday.',
+      f.birds && (f.birds < 2 ? 'The blanket in the box has the same birds as my scarf. I showed Bidaro. He did not say what he was thinking, and I did not ask.' : 'The blanket in the box has the same birds as my scarf. I told Bidaro that it is a common pattern. I have never seen it anywhere else.'),
       f.crag && 'On the night of the first snow, somebody comes up the road with a lantern to take the letter away. The only way off the hill without meeting him is down the rock.',
       f.crag > 1 && 'A man called Kaspar lives in the rock. Six couriers before me brought a letter up here, and none of them went home. He buried them at the foot of the rock, and he does not know their names.',
       f.crag > 2 && !f.rider && 'The one who takes the letters is waiting at the foot of the rock, between six small roofs and an empty hole.',

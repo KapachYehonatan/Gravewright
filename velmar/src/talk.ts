@@ -2,9 +2,9 @@
 import type { Valley } from './valley';
 export type Stage = { L: Valley; tell: (who: string, text: string, note?: string) => Promise<void>; ask: (who: string, text: string, options: string[]) => Promise<number>; /** Clear the words away for something to do with the hands, and bring them back. */ hide: () => void; back: () => void; /** Happens behind a dark page once the talk is over. */ later: (f: () => void) => void; /** Something changes behind a dark page, in the middle of a scene. */ fade?: (f: () => void) => Promise<void> };
 export async function arrive({ tell }: Stage) {
-  await tell('Izen', 'Eleven tines, half of them already spent. A stranger\u2019s money, for carrying one letter.');
-  await tell('Izen', '\u201cLeave it on the grave past the bridge. Do not open it.\u201d They did not say whose grave.');
-  await tell('Izen', 'Letters to the living pay worse. I will ask at the bridge, and be gone before anybody looks under my scarf.');
+  await tell('Izen', 'So this is the valley that I was never to walk into. It has geese.');
+  await tell('Izen', 'A bridge, and then a grave with no name on it. I leave the letter there, and I go home to Vilte\u2019s other eleven tines.');
+  await tell('Izen', 'And nobody here looks under my scarf.');
 }
 export async function sergeant(s: Stage) {
   const { L, tell, ask } = s, f = L.flags, G = 'Sergeant Tauras';

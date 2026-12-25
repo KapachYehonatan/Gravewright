@@ -1,0 +1,59 @@
+// The hayloft above the post house: one still picture that moves a little, and the filing of the antlers. The snowy stone by the oak uses the same page.
+import { S, buzz, LULLABY } from './sound'; import { art } from './assets'; import type { Img } from './rig'; import { use, shape, line, dot, lozenge, at, INK, Pt } from './pen';
+const $ = (i: string) => document.getElementById(i)!, W = 1200, H = 540, HX = 40, HY = 14;
+/** For the test scripts. */
+export const loft = { on: false, phase: '', left: 0 };
+function page(paint: (c: CanvasRenderingContext2D, t: number, dt: number) => void) {
+  const box = $('loft'), cv = $('loftc') as HTMLCanvasElement, c = cv.getContext('2d')!; let raf = 0, was = performance.now(), t = 0; const size = () => { const r = box.getBoundingClientRect(), d = Math.min(2.5, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }; addEventListener('resize', size); size(); box.className = 'on'; loft.on = true;
+  const tick = (now: number) => { raf = requestAnimationFrame(tick); const dt = Math.min(.05, (now - was) / 1000); was = now; t += dt; if (!cv.width) return; use(c); c.setTransform(1, 0, 0, 1, 0, 0); paint(c, t, dt); }; raf = requestAnimationFrame(tick);
+  return { cv, box, /** Turns the page away. */ close: () => { cancelAnimationFrame(raf); removeEventListener('resize', size); box.className = ''; box.onpointerdown = box.onpointermove = box.onpointerup = box.onpointercancel = null; $('loftt').textContent = ''; loft.on = false; loft.phase = ''; } };
+}
+const drawn = (c: CanvasRenderingContext2D, i: Img, x: number, y: number) => c.drawImage(i.cv, x, y, i.w, i.h);
+/** Where the two antlers stand on Izen's head, and which way they lean. */
+const STUMP: [number, number, number][] = [[HX + 158, HY + 62, -1], [HX + 236, HY + 62, 1]];
+export async function open() {
+  const px = Math.min(2.6, Math.max(innerWidth / W, innerHeight / H) * Math.min(2.5, devicePixelRatio || 1) * 1.25), [back, bare, izen, vilte] = await Promise.all([art('l/back', 1200, 540, px), art('l/bare', 420, 560, px * 1.5), art('l/izen', 420, 560, px), art('l/vilte', 420, 560, px)]);
+  const cam = { x: HX + 200, y: 128, z: 2.15 }, to = { ...cam }, tall = [1, 1], dust: { x: number; y: number; u: number; v: number; r: number; t: number }[] = []; let dressed = false, up = 0, upTo = 0, who = '', file: Pt | null = null, now = 0;
+  const stump = (i: number) => { const [x, y, s] = STUMP[i], h = 6 + 42 * tall[i]; at(x, y, 0, () => { shape([[-11, 5, 1], [-10 + s * 1, -h * .5], [-8 + s * h * .14, -h, 1], [s * h * .14, -h - 3], [8 + s * h * .14, -h + 1, 1], [10 + s * 2, -h * .5], [11, 5, 1]], '#e3d3ab', 2, () => { for (const q of [-5, 0, 5]) line([[q, 4], [q + s * h * .07, -h * .5], [q + s * h * .14, -h]], 1.1, 0, .4, '#8a6a3a'); }); shape([[-8 + s * h * .14, -h], [s * h * .14, -h - 4], [8 + s * h * .14, -h + 1], [s * h * .14, -h + 4]], '#f7ecd2', 1.4); /* hair falls round the root */ for (let q = -3; q < 4; q++) line([[q * 4, -3 - Math.abs(q)], [q * 5, 5], [q * 6, 14]], 2.6, .1, .5, q % 2 ? '#8a3417' : '#b04a22'); }); };
+  const p = page((c, t, dt) => {
+    now = t; const f = Math.min(1, dt * 3.2); cam.x += (to.x - cam.x) * f; cam.y += (to.y - cam.y) * f; cam.z += (to.z - cam.z) * f; up += (upTo - up) * Math.min(1, dt * 4.5); const { width: w, height: h } = c.canvas, k = Math.max(w / W, h / H) * cam.z, vw = w / k / 2, vh = h / k / 2, X = Math.max(vw, Math.min(W - vw, cam.x)), Y = cam.z > 1.4 ? cam.y : Math.max(vh, Math.min(H - vh, cam.y)); c.fillStyle = '#573742'; c.fillRect(0, 0, w, h); c.setTransform(k, 0, 0, k, w / 2 - X * k, h / 2 - Y * k);
+    drawn(c, back, 0, 0);
+    if (up > .01) { const y = HY + 520 * (1 - up) + (who === 'Vilte' ? -5 : 0) + Math.sin(t * 1.5) * 1.4; drawn(c, vilte, 742, y); if (up > .9) for (let i = 0; i < 3; i++) { const q = (t * .3 + i / 3) % 1, x = 742 + 152 + i * 34; line([[x + Math.sin(q * 6 + i) * 5, y + 452 - q * 44], [x + Math.sin(q * 6 + i + .9) * 7, y + 438 - q * 44], [x + Math.sin(q * 6 + i + 1.8) * 5, y + 424 - q * 44]], 3.4 * Math.sin(q * 3.14) + .3, .4, .5, '#f7ecd2'); } }
+    const y = HY + (who === 'Izen' && dressed ? -5 : 0) + Math.sin(t * 1.3) * (dressed ? 1.4 : 0); drawn(c, dressed ? izen : bare, HX, y); if (!dressed) { stump(0); stump(1); }
+    for (const d of dust) { d.t += dt; d.v += 260 * dt; d.x += d.u * dt; d.y += d.v * dt; at(d.x, d.y, d.t * 5 + d.r, () => shape([[-4, 0], [0, -1.6], [4, 0], [0, 1.6]], '#f7ecd2', .8)); } while (dust.length && dust[0].t > 1.1) dust.shift();
+    if (loft.phase === 'file') { const i = tall[0] > .02 ? 0 : 1, [sx, sy] = STUMP[i], hh = 6 + 42 * tall[i], b = file ?? [sx + Math.sin(t * 3) * 26, sy - hh + 1] as Pt; at(b[0], Math.max(sy - hh - 6, Math.min(sy - 2, b[1])), -.1, () => { shape([[-52, -4, 1], [40, -4, 1], [46, 0], [40, 5, 1], [-52, 5, 1]], '#7d8791', 2, () => { for (let q = -50; q < 44; q += 5) line([[q, -5], [q + 5, 6]], 1, 0, 0, '#454d57'); }); shape([[-86, -6, 1], [-52, -5, 1], [-52, 6, 1], [-86, 7, 1], [-92, 0]], '#8a5a3c', 2); }); }
+  });
+  const hit = (e: PointerEvent): Pt => { const r = p.box.getBoundingClientRect(), k = Math.max(r.width / W, r.height / H) * cam.z, vw = r.width / k / 2, X = Math.max(vw, Math.min(W - vw, cam.x)); return [(e.clientX - r.left - r.width / 2) / k + X, (e.clientY - r.top - r.height / 2) / k + cam.y]; };
+  return {
+    /** The one who speaks leans a little closer. */
+    voice: (n: string) => { who = n; },
+    /** One antler. The finger goes back and forth, and every few strokes Izen hums the next note. */
+    file: (i: 0 | 1) => new Promise<void>(ok => {
+      const NEED = 760, [sx, sy] = STUMP[i]; let gone = 0, far = 0, n = i * 5, id = -1, x0 = 0; p.box.className = 'on file'; loft.phase = 'file'; loft.left = NEED; $('loftt').textContent = i ? 'Now the other one.' : 'Move your finger back and forth over the antler.';
+      p.box.onpointerdown = e => { if (id >= 0) return; id = e.pointerId; file = hit(e); x0 = file[0]; };
+      p.box.onpointermove = e => { if (e.pointerId !== id) return; const q = hit(e), d = Math.abs(q[0] - x0); x0 = q[0]; file = [Math.max(sx - 60, Math.min(sx + 60, q[0])), q[1]]; if (Math.abs(q[0] - sx) > 74 || Math.abs(q[1] - sy + 24) > 82) return; gone += Math.min(d, 60); far += d; loft.left = NEED - gone; tall[i] = Math.max(0, 1 - gone / NEED); if (far > 84) { far = 0; S.rub(); S.hum(LULLABY[n++ % LULLABY.length]); buzz('good'); for (let j = 0; j < 5; j++) dust.push({ x: sx + (j - 2) * 4, y: sy - 42 * tall[i] - 4, u: (j - 2) * 22, v: -60 - j * 11, r: j, t: 0 }); }
+        if (gone >= NEED) { p.box.onpointerdown = p.box.onpointermove = p.box.onpointerup = p.box.onpointercancel = null; file = null; loft.phase = ''; $('loftt').textContent = ''; S.glint(); ok(); } };
+      p.box.onpointerup = p.box.onpointercancel = e => { if (e.pointerId === id) { id = -1; file = null; } };
+    }),
+    /** The scarf goes on, and the whole loft can be seen. */
+    dress: () => { S.leaf(); dressed = true; Object.assign(to, { x: 600, y: 270, z: 1 }); },
+    climb: () => { S.knock(); upTo = 1; }, close: p.close };
+}
+export type Loft = Awaited<ReturnType<typeof open>>;
+/** The stone by the oak lies under wet leaves. A finger sweeps them off, and the words come out one by one. */
+export const brush = (first: string, second: string) => new Promise<void>(ok => {
+  type Leaf = { x: number; y: number; a: number; r: number; c: string; u: number; v: number; w: number; off: boolean; words: boolean };
+  const KINDS = ['#c9542c', '#e3a23a', '#8e2233', '#d9772f', '#efc65a', '#a8462c'], leaves: Leaf[] = []; let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) for (let q = 0; q < 3; q++) { const x = 318 + i * 71 + rnd() * 50 - 25, y = 128 + j * 52 + rnd() * 34 - 17; leaves.push({ x, y, a: rnd() * 6.3, r: 34 + rnd() * 12, c: KINDS[Math.floor(rnd() * 6)], u: 0, v: 0, w: 0, off: false, words: y > 165 && y < 370 }); } leaves.sort(() => rnd() - .5); const need = leaves.filter(l => l.words).length; let id = -1, px = 0, py = 0, far = 0, done = 0, swept = 0;
+  const leaf = (l: Leaf) => at(l.x, l.y, l.a, () => { const r = l.r; shape([[0, -r, 1], [r * .3, -r * .52], [r * .72, -r * .5, 1], [r * .52, -r * .08], [r * .7, r * .34, 1], [r * .22, r * .42], [0, r * .72, 1], [-r * .22, r * .42], [-r * .7, r * .34, 1], [-r * .52, -r * .08], [-r * .72, -r * .5, 1], [-r * .3, -r * .52]], l.c, 2.2); line([[0, -r * .8], [1, 0], [0, r * 1.1]], 2.2, .4, 0); line([[0, 0], [r * .46, -r * .34]], 1.4, 0, .5); line([[0, 0], [-r * .46, -r * .34]], 1.4, 0, .5); });
+  const p = page((c, t, dt) => {
+    const { width: w, height: h } = c.canvas, k = Math.max(w / W, h / H); c.fillStyle = '#e0a13f'; c.fillRect(0, 0, w, h); c.setTransform(k, 0, 0, k, (w - W * k) / 2, (h - H * k) / 2);
+    shape([[-40, 150, 1], [240, 120], [600, 150], [960, 116], [1240, 150, 1], [1240, 580, 1], [-40, 580, 1]], '#c9913a', 2.6); for (let i = 0; i < 40; i++) { const x = i * 211 % 1200, y = 190 + i * 83 % 340; line([[x - 7, y - 10], [x - 2, y - 3], [x, y]], 2.2, .6, 0, '#8a5a1f'); line([[x + 7, y - 10], [x + 2, y - 3], [x, y]], 2.2, .6, 0, '#8a5a1f'); }
+    for (const q of [0, 1]) { c.save(); if (q) { c.translate(W, 0); c.scale(-1, 1); } shape([[-40, -40, 1], [92, -40, 1], [104, 120], [150, 280], [214, 420], [330, 580, 1], [-40, 580, 1]], '#5d4238', 3, () => { for (let i = 0; i < 7; i++) line([[-30 + i * 22, -40], [-26 + i * 25, 170], [-20 + i * 36, 360], [-10 + i * 52, 570]], 2.4, .1, .3, '#33221f'); }); c.restore(); }
+    shape([[258, 484, 1], [264, 172], [326, 84], [600, 56], [870, 82], [938, 168], [944, 484, 1]], '#8b93a4', 3.4, () => { for (let i = 0; i < 46; i++) { const x = 280 + i * 89 % 640, y = 100 + i * 67 % 370; line([[x, y], [x + 13, y - 6]], 1.6, .2, .5, '#5f687d'); } line([[842, 70], [820, 130], [854, 190], [836, 236]], 3, .1, .4, '#4a5266'); });
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const put = (q: string, y: number, z: number) => { c.font = `${z}px Ru`; const m = c.measureText(q).width; if (m > 560) c.font = `${z * 560 / m}px Ru`; c.fillStyle = '#c3cad7'; c.fillText(q, 601, y + 3); c.fillStyle = '#1f2436'; c.fillText(q, 600, y); }; put(first, 240, 76); put(second, 326, 54); for (const q of [-1, 0, 1]) lozenge(600 + q * 34, 386, 9, 0, '#1f2436', '#8b93a4');
+    for (const l of leaves) { if (l.off) { l.v += 340 * dt; l.x += l.u * dt; l.y += l.v * dt; l.a += l.w * dt; if (l.y > 640) continue; } leaf(l); } if (done && (done -= dt) <= 0) { p.close(); ok(); }
+  });
+  loft.phase = 'brush'; $('loftt').textContent = 'Sweep the leaves away with your finger.'; const spot = (e: PointerEvent): [number, number] => { const r = p.box.getBoundingClientRect(), k = Math.max(r.width / W, r.height / H); return [(e.clientX - r.left - r.width / 2) / k + W / 2, (e.clientY - r.top - r.height / 2) / k + H / 2]; };
+  const push = (x: number, y: number, dx: number, dy: number) => { for (const l of leaves) if (!l.off && Math.hypot(l.x - x, l.y - y) < 46) { l.off = true; l.u = dx * 260 + (rnd() - .5) * 120; l.v = dy * 200 - 130 - rnd() * 80; l.w = (rnd() - .5) * 9; if (l.words) swept++; } if (!done && swept >= need * .94) { done = 1.9; for (const l of leaves) if (!l.off && l.words) { l.off = true; l.v = -80; l.u = 160; l.w = 4; } $('loftt').textContent = ''; S.bell(); buzz('good'); } };
+  p.box.onpointerdown = e => { if (id >= 0) return; id = e.pointerId; [px, py] = spot(e); push(px, py, 0, 0); }; p.box.onpointermove = e => { if (e.pointerId !== id) return; const [x, y] = spot(e), d = Math.hypot(x - px, y - py); if (d < 2) return; const m = Math.ceil(d / 20); for (let i = 1; i <= m; i++) push(px + (x - px) * i / m, py + (y - py) * i / m, (x - px) / d, (y - py) / d); px = x; py = y; far += d; if (far > 130) { far = 0; S.leaf(); } }; p.box.onpointerup = p.box.onpointercancel = e => { if (e.pointerId === id) id = -1; };
+});
