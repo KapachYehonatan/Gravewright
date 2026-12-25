@@ -1,0 +1,32 @@
+// "The Newest Box". Before dawn, in the courtyard of Bostorre. Everybody wants to leave, and something comes up out of the chapel window.
+// 1 Needs: the birth (after24). Every way through that quest leads here. The names from the three boxes are always known by then.
+// 2 Story: Irati carries her daughter across the yard. Mother Linen, grown out of all the caps, wants to lay the child in the newest box. Afterwards the ice breaks, and the war order runs out of time. Two ways to win, and the three endings of the last quest colour what follows.
+// 3 New to a player: what Mother Linen is (Bidaro says why the dead get up), why she wants the child (the empty box, seen in the quest before), why the ice matters (the order at the supper, said again here).
+// 4 Gain: the boss of the chapter; Izen says the own name aloud for the first time; and the reason for chapter five.
+//
+// linen 1 beaten / 2 at rest; after25 1 done; news25 1 the child’s name is Izen’s to give; girl25 1 Elne / 2 Daina / 3 her mother keeps it for herself
+import type { Stage } from './talk';
+const S = 'Izen', T = 'Bidaro', E = 'Mother Esku', R = 'Irati', V = 'Steward Zenbar', G = 'Lady Garazi', I = 'Lady Isil';
+export async function yard25({ tell, L }: Stage) {
+  const f = L.flags; await tell('', 'Before it is light. The snow in the courtyard has a crust, and it breaks at every step.');
+  if (f.child === 1) await tell(R, 'I feel like somebody who is stealing her own child.'); else if (f.child === 2) { await tell(R, 'Four of them looked at her, and nobody knew where to put their hands.'); await tell(R, 'I will not raise her in a house where one has to be brave to look at a child.'); } else { await tell('', 'The gate is open. Steward Zenbar is standing beside it with the keys in his hand. He is not counting.'); await tell(R, 'He has asked me whether I want to stay. Nobody has ever asked me that here. But no.'); }
+  await tell(T, 'Beyond the mountains there is a bed in every long house that is kept warm for a child. She can choose one.'); await tell('', 'Then the light goes out in the small window under the chapel. All the candles, at the same moment.');
+  await tell('', 'Something white is pushing through the grating. A cap. Another one. Ten of them, a hundred, sewn together at the strings. They are humming.'); await tell(S, 'That is the song that Mother Esku sang to me.'); await tell(T, 'The dead get up when somebody lies about them. These are not dead, most of them. But they have been lied about for sixty years.');
+  await tell('', 'It rises as high as the chapel door. A cradle made of linen, with a hood of wax and two long arms. It rocks, slow, slow, quick. It leans over Irati.'); await tell(R, 'What does it want?'); await tell(S, 'The newest box is still empty. It only wants to tidy up.');
+}
+export async function after25({ tell, ask, L, hide }: Stage) {
+  const f = L.flags; hide(); if (f.linen === 2) { await tell('', 'The cradle has stopped rocking. One cap after the other comes loose, and lies down in the snow like something that has fallen asleep by itself.'); await tell(T, 'You have said your own name. Aloud, in that house.'); await tell(S, 'It was the only one that it did not know yet.'); }
+  else { await tell('', 'The strings tear. The yard is full of small white caps, and the wind does not know where to begin.'); await tell(T, 'It is quiet now. It is not at rest. That is not the same thing.'); await tell(S, 'I know. I did not have the time to say all of them.'); }
+  if (f.esku === 1) { await tell('', 'Mother Esku comes out of the kitchen door. She kneels down in the snow and begins to pick up the caps.'); await tell(E, 'Go on. I can do this by myself. I know where each one belongs.'); }
+  else if (f.esku === 3) { await tell('', 'Mother Esku picks up one cap after the other, and says a name each time. Lady Garazi is holding the basket.'); await tell(G, 'Slower, please. I would like to hear them.'); }
+  else await tell('', 'Gabija comes out with the big washing basket. She picks up the caps, folds each one, and does not ask anything.');
+  await tell(R, 'She has no name yet. In this house a child gets it only afterwards.'); await tell(R, 'You have stood in front of our door all night. Do you know one?');
+  f.girl25 = 1 + await ask(S, 'What shall she be called?', ['Elne. That is what Bidaro calls new milk.', 'Daina. Somebody I should like to have known.', 'You should give it to her yourself.']);
+  await tell('', f.girl25 === 1 ? 'Bidaro has something in his eye. It is only snow, he says.' : f.girl25 === 2 ? 'Irati says it twice, quite softly, to find out how it feels. The child sneezes.' : '\u201cThen I will wait until I know her,\u201d says Irati. \u201cNobody has written it down anywhere. How nice that is.\u201d');
+  await tell('', 'From the valley comes a noise like a door that is being broken down. Everybody turns round.'); await tell(T, 'The ice.');
+  if (f.sup === 1) { await tell(S, 'The order. When the ice breaks, everybody has to go across. But I spilled wine on it.'); await tell(T, 'Three days, they said. The new one will be ready tonight.'); await tell(S, 'Then we have one day. That is more than anybody else ever had.'); } else { await tell(S, 'The order. When the ice breaks, everybody has to go across. Both lines, on one morning.'); await tell(T, 'It has five seals on it. It must be on its way already.'); await tell(S, 'I am a courier. I know how fast a letter is.'); }
+  if (f.child === 3) await tell(V, 'It went out at midnight. I sealed the bag myself. Take the grey horse, it is faster. And you do not have to bring it back. I am not going to write it down.'); else if (f.child === 2) await tell('', 'Up at a window stands Lady Isil. She does not call the guards. She is looking at the road, as if something else would come along it.'); else { await tell('', 'Up at a window a lamp is lit. Lady Isil is standing there. She sees the cart, and Irati, and what Irati is carrying.'); await tell('', 'She has written “a fever” in the book herself. She puts out the lamp.'); }
+  await tell(T, 'There are two armies down there, and one of them is mine.'); await tell(S, 'I have carried letters all my life, and I never knew what was in them. This time I know.', 'End of chapter four. This is where the story stops for now.'); f.after25 = 1;
+}
+/** Lady Isil has one last word, if Izen looks up at the window. */
+export async function window25({ tell }: Stage) { await tell(I, 'I would do it again.'); await tell('', 'It is too far to hear. You can read it from her lips.'); }
