@@ -1,5 +1,5 @@
 // The prologue: Milena carries her newborn out of the Dravic house while the feast goes on upstairs.
-import { Pt, use, shape, nib, line, at, dot, limb, lozenge, INK } from './pen'; import { art } from './assets'; import type { Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S, buzz, LULLABY } from './sound'; import night from './night.json';
+import { Pt, use, shape, nib, line, at, dot, limb, lozenge, INK } from './pen'; import { art, floor, Strip } from './assets'; import type { Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S, buzz, LULLABY } from './sound'; import night from './night.json';
 type Land = { W: number; H: number; K: typeof night.K; box: Record<string, [number, number, number, number]>; obj: Obj[]; solid: number[][]; round: number[][]; wins: number[][] };
 type Obj = { n: string; x: number; y: number; f?: number; a?: number }; export type Look = { id: string; x: number; y: number; r: number; label: string; name: string; text: string };
 /** A servant with a lantern. What the light touches on the snow is exactly what he sees. */
@@ -14,7 +14,7 @@ const LOOKS: Look[] = [
   { id: 'feast', x: 760, y: 612, r: 74, label: 'Listen', name: 'Under the windows', text: '\u201cTo forty-one years of war,\u201d says the Lady upstairs. \u201cMay it keep us.\u201d Everybody laughs. One of them laughs late.' } ];
 export class Night {
   D: Land; day = false; /** Falling snow by day, instead of leaves. */ snow = false; dir = 'n'; floor = 'n_ground'; /** Drawings that are borrowed from another place. */ from: Record<string, string> = {}; looks = LOOKS; folk: [string, number, number, number][] = [['bozena', 470, 1130, -1], ['janek', 1262, 1118, -1], ['n_sledge', 1580, 636, 1], ['orsha', 1418, 612, -1], ['kaz', 1482, 624, -1]];
-  px = 236; py = 1200; cx = 600; cy = 1180; t = 0; img: Record<string, Img> = {}; ground!: HTMLCanvasElement; gs = 2; walker!: Walker; objs: Obj[] = []; joy: Pt = [0, 0]; near: Look | null = null; talking = false; frozen = true; /** On the title page the camera rests on the house. */ title = true; side = 0; flags: Record<string, number> = {}; prints: number[][] = []; stepT = 0; flakes: number[][] = [];
+  px = 236; py = 1200; cx = 600; cy = 1180; t = 0; img: Record<string, Img> = {}; ground: Strip[] = []; gs = 2; walker!: Walker; objs: Obj[] = []; joy: Pt = [0, 0]; near: Look | null = null; talking = false; frozen = true; /** On the title page the camera rests on the house. */ title = true; side = 0; flags: Record<string, number> = {}; prints: number[][] = []; stepT = 0; flakes: number[][] = [];
   /** 0 fast asleep, 1 crying. */ wake = 0; ease = 1; crying = 0; hum: Hum | null = null; caughtN = 0; safe: Pt = [640, 1246]; watch: Watch[] = [{ n: 'man', x: 1000, y: 992, hy: 992, x0: 900, x1: 1540, f: 1, wait: 0, sees: 0, hear: 0, gone: false }, { n: 'old', x: 1500, y: 824, hy: 824, x0: 900, x1: 1590, f: -1, wait: 0, sees: 0, hear: 0, gone: false }];
   onMeet: (who: 'out' | 'janek' | 'door') => void = () => {}; onCaught: (w: Watch) => void = () => {}; onStir: () => void = () => {};
   constructor(public v: View, land: unknown = night) { this.D = land as Land; this.people(); for (let i = 0; i < 110; i++) this.flakes.push([Math.random() * 1500, Math.random() * 560, 1.4 + Math.random() * 2.4, Math.random() * 6]); }
@@ -22,7 +22,7 @@ export class Night {
   protected names() { return ['man', 'man1', 'man2', 'old', 'old1', 'old2', 'mhd']; }
   protected walk() { return new Walker(this.img.mhd, { coat: '#6f86ad', cloak: '#6b4a4f', dark: '#4e3238', red: '#8e2233', boot: '#4a2c22', boot2: '#5a3524', skin: '#f0d3ae', fur: '#efe3c4', hair: '#e9dfc6', hairS: '#a8946e', gold: '#c9a06a' }, true); }
   async load() { const U = this.v.U, names = [...new Set(this.objs.map(o => o.n)), ...this.names()]; this.gs = Math.min(U, 2);
-    await Promise.all([(async () => { const g = await art(this.dir + '/' + this.floor, this.D.W, this.D.H, this.gs); this.ground = g.cv as HTMLCanvasElement; })(), ...names.map(async n => { const b = this.D.box[n]; this.img[n] = await art((this.from[n] ?? this.dir) + '/' + n, b[0], b[1], n === 'n_house' ? Math.min(U, 2) : U * 1.1, b[2], b[3]); })]);
+    await Promise.all([(async () => { this.ground = await floor(this.dir + '/' + this.floor, this.D.W, this.D.H, this.gs); })(), ...names.map(async n => { const b = this.D.box[n]; this.img[n] = await art((this.from[n] ?? this.dir) + '/' + n, b[0], b[1], n === 'n_house' ? Math.min(U, 2) : U * 1.1, b[2], b[3]); })]);
     this.walker = this.walk(); this.walker.flip = 1; }
   /** Turn towards whoever is speaking. */
   face(x: number) { this.walker.back = false; this.walker.vy = 0; this.walker.flip = Math.sign(x - this.px) || 1; }
@@ -51,7 +51,7 @@ export class Night {
     for (const w of this.watch) { if (w.gone) { if (w.x < 1720) { w.f = 1; w.x += 130 * dt; } continue; } if (this.talking || this.frozen) continue; const on = this.py < 1070 && this.py > 700 && this.lit(w); w.sees = Math.max(0, w.sees + (on ? dt : -dt * .8)); if (w.sees > .55) { w.sees = 0; this.onCaught(w); return; } if (on) continue; const pace = this.caughtN > 2 ? 46 : 66;
       if (w.hear > 0) { w.hear -= dt; if (Math.abs(this.px - w.x) > 60) { w.f = Math.sign(this.px - w.x); w.x = clamp(w.x + w.f * 96 * dt, w.x0, w.x1); } continue; }
       if (w.wait > 0) { w.wait -= dt; if (w.wait <= 0) w.f *= -1; continue; } w.x += w.f * pace * dt; if ((w.f > 0 && w.x > w.x1) || (w.f < 0 && w.x < w.x0)) { w.x = clamp(w.x, w.x0, w.x1); w.wait = 1.1; } }
-    for (const o of this.objs) { const b = this.img[o.n]; if (!b) continue; const hid = o.y > this.py + 3 && b.h > 100 && o.n !== 'n_kfront' && !o.n.startsWith('n_ke') && !o.n.startsWith('n_kw') && Math.abs(this.px - o.x - (b.w / 2 - b.ax)) < b.w * .4 && this.py > o.y - (/^[ncmfrkb]_/.test(o.n) ? b.ay * .92 : 78); o.a! += ((hid ? .3 : 1) - o.a!) * Math.min(1, dt * 7); }
+    for (const o of this.objs) { const b = this.img[o.n]; if (!b) continue; const hid = o.y > this.py + 3 && b.h > 100 && o.n !== 'n_kfront' && !o.n.startsWith('n_ke') && !o.n.startsWith('n_kw') && Math.abs(this.px - o.x - (b.w / 2 - b.ax)) < b.w * .4 && this.py > o.y - (/^[ncmfrkbw]_/.test(o.n) ? b.ay * .92 : 78); o.a! += ((hid ? .3 : 1) - o.a!) * Math.min(1, dt * 7); }
     if (still) { if (this.near) { this.near = null; $('act').classList.remove('on'); } return; }
     if (this.day) { this.places(); return; }
     if (this.py < 890 && this.py > 860 || (this.py < 1060 && this.py > 1050)) { /* between the rows nothing is safe */ } else if (this.py > 1120 && this.px > 716) this.safe = [1230, 1190]; else if (this.py < 700) this.safe = [1160, 690];
@@ -64,7 +64,7 @@ export class Night {
     if (best?.id !== this.near?.id) { this.near = best; const b = $('act'); if (best) { (b.firstElementChild as HTMLImageElement).src = 'a/i_talk.svg'; b.lastElementChild!.textContent = best.label; b.classList.add('on'); } else b.classList.remove('on'); }
   }
   draw() {
-    const { v } = this, c = v.c, U = v.U, W = v.W, X = this.cx - W / 2, Y = this.cy - 270, s = this.gs; use(c); c.setTransform(U, 0, 0, U, 0, 0); c.drawImage(this.ground, X * s, Y * s, W * s, 540 * s, 0, 0, W, 540); c.translate(-X, -Y);
+    const { v } = this, c = v.c, U = v.U, W = v.W, X = this.cx - W / 2, Y = this.cy - 270, s = this.gs; use(c); c.setTransform(U, 0, 0, U, 0, 0); for (const g of this.ground) { const a = Math.max(X, g.x), b = Math.min(X + W, g.x + g.w); if (b > a) c.drawImage(g.cv, (a - g.x) * s, Y * s, (b - a) * s, 540 * s, a - X, 0, b - a + (b < X + W ? .6 : 0), 540); } c.translate(-X, -Y);
     for (const [x, y, a, t] of this.prints) { const k = 1 - (this.t - t) / 50; if (k > 0) at(x, y, a, () => { c.globalAlpha = Math.min(1, k * 2); c.fillStyle = this.snow ? '#7f6a78' : this.day ? '#a97f2c' : '#44548e'; c.beginPath(); c.ellipse(0, 0, 5.4, 2.6, 0, 0, 7); c.fill(); c.globalAlpha = 1; }); }
     this.under();
     // lantern light: a flat, sharp-edged shape on the snow
@@ -82,12 +82,12 @@ export class Night {
   /** Anything that lies flat on the ground. */
   protected under() {}
   /** Everybody in sight, for the names above their heads. */
-  heads() { return this.flags.out || this.day ? this.objs.filter(o => !/^[ncmfrkb]_/.test(o.n) && this.img[o.n]).map(o => ({ n: o.n, x: o.x - this.cx + this.v.W / 2, y: o.y - this.cy + 270 - this.img[o.n].ay * .7, d: Math.hypot(this.px - o.x, (this.py - o.y) * 1.25) })) : []; }
+  heads() { return this.flags.out || this.day ? this.objs.filter(o => !/^[ncmfrkbw]_/.test(o.n) && this.img[o.n]).map(o => ({ n: o.n, x: o.x - this.cx + this.v.W / 2, y: o.y - this.cy + 270 - this.img[o.n].ay * .7, d: Math.hypot(this.px - o.x, (this.py - o.y) * 1.25) })) : []; }
   private shadow(x: number, y: number, w: number) { for (let i = 0; i < 4; i++) nib([[x + w * .55 - i * 3, y - 2 + i * 1.9], [x - w * .3, y - 1 + i * 1.9], [x - w * 1.5 + i * 4, y + 1 + i * 1.9]], 2, .15, .6, this.px < 716 && x < 716 && y > 1000 ? '#6d3222' : this.day ? '#7a4a3c' : '#33417a'); }
   /** Small strokes around the bundle, more of them the closer the child is to crying. */
   private stir() { const k = this.wake; if (k < .5 || this.hum) return; const n = this.crying > 0 ? 7 : k > .8 ? 5 : 3, x = this.px + this.walker.flip * 7, y = this.py - 62; for (let i = 0; i < n; i++) { const a = -1.57 + (i - (n - 1) / 2) * .42, r = 27 + 3 * Math.sin(this.t * (this.crying > 0 ? 22 : 9) + i), l = this.crying > 0 ? 17 : 10, p: Pt[] = [[x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(a) * (r + l), y + Math.sin(a) * (r + l)]]; nib(p, 7, .1, .3); nib(p, 4, .1, .3, this.crying > 0 ? '#f58a6c' : '#f6cf62'); } }
   private obj(o: Obj) {
-    const c = this.v.c, i = this.img[o.n], man = !/^[ncmfrkb]_/.test(o.n); if (man) this.shadow(o.x, o.y, 17); c.globalAlpha = o.a!; const f = man && Math.abs(this.px - o.x) < 260 ? Math.sign(this.px - o.x) || 1 : o.f ?? 1, sw = o.n.startsWith('n_fir') ? Math.sin(this.t * .9 + o.x) * .008 : 0; c.save(); c.translate(o.x, o.y); c.transform(f, 0, -sw, man ? 1 + Math.sin(this.t * 2 + o.x) * .007 : 1, 0, 0); c.drawImage(i.cv, -i.ax, -i.ay, i.w, i.h); c.restore(); c.globalAlpha = 1;
+    const c = this.v.c, i = this.img[o.n], man = !/^[ncmfrkbw]_/.test(o.n); if (man) this.shadow(o.x, o.y, 17); c.globalAlpha = o.a!; const f = man && Math.abs(this.px - o.x) < 260 ? Math.sign(this.px - o.x) || 1 : o.f ?? 1, sw = o.n.startsWith('n_fir') ? Math.sin(this.t * .9 + o.x) * .008 : 0; c.save(); c.translate(o.x, o.y); c.transform(f, 0, -sw, man ? 1 + Math.sin(this.t * 2 + o.x) * .007 : 1, 0, 0); c.drawImage(i.cv, -i.ax, -i.ay, i.w, i.h); c.restore(); c.globalAlpha = 1;
     if (o.n === 'n_house') { if (!this.day) this.dance(); else this.curtain(); } else if (o.n === 'n_hearth') for (const [x, h, col] of [[-16, 38, '#bf3423'], [15, 34, '#bf3423'], [0, 50, '#e8812f'], [-7, 28, '#f6cf62'], [8, 24, '#f6cf62']] as [number, number, string][]) { const k = 1 + .14 * Math.sin(this.t * 9 + x), q = Math.sin(this.t * 6 + x) * 4; shape([[o.x + x - 11, o.y - 4], [o.x + x - 9, o.y - h * .5], [o.x + x + q, o.y - h * k, 1], [o.x + x + 9, o.y - h * .5], [o.x + x + 11, o.y - 4]], col, 1.3); }
   }
   /** Somebody upstairs keeps watching, and steps back when Sava comes near. */
