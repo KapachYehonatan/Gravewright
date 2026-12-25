@@ -71,10 +71,11 @@ export async function who29({ tell, ask, L }: Stage): Promise<1 | 2 | 3 | 4> {
   const o: [string, 1 | 2 | 3 | 4][] = [['Take off the scarf.', 1], ['\u201cOnly a courier.\u201d', 2]]; if (w.last) o.push(['Hand the war order to the soldiers.', 3]); if (w.twentieth) o.push(['Take out the letter that you wrote last night.', 4]); return o[await ask(S, 'Who am I?', o.map(q => q[0]))][1];
 }
 const WORDS = ['Stay warm. Stay quiet. Stay alive.', 'There is nothing wrong with you.', 'I will come and find you.'];
-export async function end29({ tell, L, ask }: Stage, end: 1 | 2 | 3 | 4) {
+/** `look`: Izen's face, close up and without the scarf, with a few lines beside it. */
+export async function end29({ tell, L, ask, hide }: Stage, end: 1 | 2 | 3 | 4, look: (lines: string[]) => Promise<void>) {
   const f = L.flags, said = WORDS[f.words ?? 0]; f.end = end;
   if (end === 1) {
-    await tell('', 'The knot is old, and it takes a while. Then the scarf is lying on the floor. The air on your forehead is cold. You had forgotten that.'); await tell(S, 'I was born in the great house of the Odolars. I have carried a letter to my own grave.'); await tell('', 'Two stumps, filed down before dawn, every seventh day. Somebody screams. Somebody else says: \u201cBut that is the courier!\u201d, as if that were an answer. And it is one.');
+    hide(); await look(['The knot is old, and it takes a while.', 'Then the scarf is lying on the floor. The air on your forehead is cold. You had forgotten that.']); await tell(S, 'I was born in the great house of the Odolars. I have carried a letter to my own grave.'); await tell('', 'Two stumps, filed down before dawn, every seventh day. Somebody screams. Somebody else says: \u201cBut that is the courier!\u201d, as if that were an answer. And it is one.');
     await tell(Z, 'The box was so light. I thought that all children were so light'); await tell(D, said); await tell('', 'This time she hears it herself. She does not run away.'); await tell('', 'It is a great noise, and it goes on for a long time. Two men leave through the eastern door, and one through the western one. Everybody else stays.');
     await tell(B, 'So one of them has brought us our letters all this time.'); await tell(J, 'So one of THEM has.'); await tell('', 'They look at each other. It is not peace. But it is the same sentence.');
   } else if (end === 2) {
@@ -90,7 +91,8 @@ export async function end29({ tell, L, ask }: Stage, end: 1 | 2 | 3 | 4) {
     await tell('The letter', `\u201cSomebody once told me: ${said} I have not forgotten it. I only did not know who had said it.\u201d`); await tell('The letter', '\u201cI do not need anything. I only wanted you to know. Izen.\u201d'); await tell('', 'You fold it up. You have not touched your scarf.');
     await tell('', 'It is Lady Garazi who gets up first. She puts her iron hat down on the floor. Then Zenbar takes off his. Then a groom, a drummer, a woman from the last bench. Bidaro pushes back his hood. Lizar takes off his cap, although there is nothing under it but hair.'); await tell('', 'In the end the whole church is sitting there bareheaded, and nobody looks at whose head it is.');
     await tell(E, 'I told them both that you were dead. I would like to have that written down.'); await tell(D, 'Later.'); await tell('', 'She comes over. She takes one end of your scarf, and looks at the last bird. She has a needle in her sleeve. Laundresses always do.'); await tell(D, 'I did not get to the feet. There was a knock at the door.'); await tell(Z, 'Yes.', 'With a full stop.');
-    await ask(S, 'It is quite warm in here.', ['Take off the scarf, and hold it for her.', 'Hold still until she is done.']);
+    const n = await ask(S, 'It is quite warm in here.', ['Take off the scarf, and hold it for her.', 'Hold still until she is done.']); hide();
+    if (!n) await look(['You take it off, and hold it for her, so that she can see better.', 'Nobody in the whole church turns round. One of the children is eating an apple.', 'It takes her nineteen stitches.']); else { await tell('', 'It takes her nineteen stitches. You feel every one of them, very lightly, beside your ear.'); await tell(D, 'There. Now it can stand.'); }
   }
   f.after29 = 1;
 }
