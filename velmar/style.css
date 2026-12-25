@@ -186,3 +186,5 @@
 .gseam{display:flex;width:78%}.gseam i{flex:1;aspect-ratio:1;margin-left:-3px;padding:9%;background:#f3e3b8;border:3px solid #1f1613}.gseam i.e{background:repeating-linear-gradient(45deg,#f3e3b8 0 5px,#e2cd98 5px 10px)}.gwake{width:44%}.gwake>svg{display:block;width:100%}.gwake p{display:flex;justify-content:center;gap:3px;background:#1f1613;padding:4px;margin:5px 0 0!important}.gwake p i{width:30%}
 #ui.defend #seam{top:7vh;right:var(--r)}
 @media (max-width:640px){#sewtabs{gap:4px}#sewtabs button:not(.rib){font-size:13.5px;padding:6px 17px 6px 12px}#sewgo{padding-left:20px;padding-right:20px}#sewm button{font-size:13.5px;white-space:nowrap}#sewk span{font-size:12px}#sewk button{width:51px}}
+#teachr{gap:12px}#teachr .rib{white-space:nowrap;flex:none}#teachn{flex:none}
+@media (max-width:620px){#teachr{gap:8px}#teachr .rib{padding:10px 30px 10px 22px}#teachn{gap:6px}#teachn i{width:7px;height:7px}}

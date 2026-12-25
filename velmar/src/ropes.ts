@@ -26,7 +26,7 @@ export const lay = (have: Strip[]) => new Promise<'right' | 'clash' | 'wrong' | 
   const shut = (r: 'right' | 'clash' | 'wrong' | 'later') => { cancelAnimationFrame(raf); unsize(); box.className = 'dim'; rest(); ok(r); };
   $('ropel').onclick = () => { if (beat >= 0) return stop(); beat = -1; t0 = performance.now(); beat = 0; S.toll(FIRST[0], .3); const s = of(0); if (s) S.toll(s.m[0], .42); $('ropel').textContent = 'Stop'; }; $('ropeb').onclick = () => { S.ui(); shut('later'); };
   $('ropex').onclick = () => { if (laid.includes(null)) { tell(have.length < 3 ? 'You do not have enough strips yet. There are three empty places.' : 'One place is still empty.'); return; } if (RIGHT.every((id, i) => laid[i] === id)) return shut('right'); shut(Array.from({ length: 9 }, (_, i) => bad(i)).some(Boolean) ? 'clash' : 'wrong'); };
-  tell(have.length ? 'Gold is what Varpa rings. Tap a strip to lay it down.' : 'Gold is what Varpa rings. The other voice is still missing.'); refresh(); raf = requestAnimationFrame(paint);
+  tell(have.length ? 'Gold marks are Varpa\u2019s bells. Press a piece to lay it.' : 'Gold is what Varpa rings. The other voice is still missing.'); refresh(); raf = requestAnimationFrame(paint);
 });
 /** Two people ring. A bead slides down every rope; it is the player's turn when a bead on the light ropes reaches its handle. Resolves with how many strokes were in time. */
 export const ring = (song: number[], last: boolean) => new Promise<number>(ok => {
