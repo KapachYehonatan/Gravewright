@@ -76,3 +76,12 @@ export const HELD: Ask[] = [
   { key: '', ask: 'Stay where you are. It is easier.', answer: 'His bolts fall into the snow' },
   { key: '', ask: 'Do not tell me your name.', answer: 'His bowstring snaps' },
   { key: '', ask: 'Please. Not so close.', answer: 'You pull back his hood' }];
+/** The Sixtieth Winter asks what nobody has ever answered. Each question can be answered by whoever knows it, in their own words: the first sentence is true, the other two are what people have always said. */
+export type Said = { ask: string; key: string; answer: string; by: Record<string, [string, string, string]> };
+export const WINTERS: Said[] = [
+  { ask: 'Who sent us here?', key: '', answer: 'Five. We only ever heard one.', by: { izen: ['Five houses, with five seals.', 'The Adarri began it.', 'Nobody. It just happened.'], zenbar: ['My house did. I kept the books.', 'You all agreed to it.', 'The king sent you.'], garazi: ['We did. I sold the spears.', 'You were paid for it.', 'Your villages sent you.'] } },
+  { ask: 'Who took the children?', key: '', answer: 'Nobody? We looked for them for sixty years.', by: { bidaro: ['Nobody. They were never ours.', 'Velmar did.', 'They are in a mine.'], hontza: ['Nobody. I said one word too many.', 'Your enemies did.', 'The snow did.'], esku: ['They were cut at home. By me.', 'It was only a fever.', 'The Adarri did.'] } },
+  { ask: 'What was it for?', key: '', answer: 'Then we may stop.', by: { dana: ['For nothing. I washed your shirts.', 'For a better life.', 'Ask the commander.'], aritz: ['To hide what my family is', 'For Velmar', 'I cannot say'], esku: ['So that nobody would ask me.', 'For the good of the children.', 'Do not ask.'], hontza: ['For a mistake. I have tied it in.', 'For the stolen children.', 'For our dead.'], zenbar: ['For a number that was wrong.', 'The books are balanced.', 'For order.'], garazi: ['For iron. It paid well.', 'For our honour.', 'It made you heroes.'], morta: ['For nothing. His name was Rimkus.', 'He died for Velmar.', 'For forty zor.'], vejas: ['For nothing. That is why I ran.', 'Because we were brave.', 'For the men beside you.'] } }];
+export const SPEAKER: Record<string, string> = { izen: 'Izen', bidaro: 'Bidaro', dana: 'Dana', aritz: 'Aritz', esku: 'Mother Esku', hontza: 'Hontza', zenbar: 'Zenbar', garazi: 'Lady Garazi', morta: 'Morta', vejas: 'Vejas' };
+/** Who has come out of the church with Izen and is ready to speak. */
+export const witnesses = (f: Record<string, number>) => ['izen', 'bidaro', ...Object.keys(SPEAKER).filter(k => f['k28_' + k] === 2)];
