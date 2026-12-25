@@ -7,9 +7,9 @@ export const fresh = (): Kit => ({ arm: { Izen: 'spear', Bidaro: 'axe' }, pick: 
 /** The first ability always comes from the weapon and costs nothing, so nobody can run dry. */
 export const ARMS: Record<Arm, { name: string; icon: string; text: string; from: string }> = {
   spear: { name: 'Longroad', icon: 'spear', from: '', text: 'The weapon you started with. It does not change your abilities.' },
-  reap: { name: 'The brother\u2019s scythe', icon: 'reap', from: '', text: 'It adds one more star to every blow, close behind the last one. All of Izen\u2019s attacks become quick, and do a little more damage.' },
+  reap: { name: 'The brother\u2019s scythe', icon: 'reap', from: '', text: 'It adds one more star to every blow. All of Izen\u2019s attacks become quick, and do a little more damage.' },
   axe: { name: 'The woodcutter\u2019s axe', icon: 'axe', from: '', text: 'The weapon you started with. It does not change your abilities.' },
-  toll: { name: 'The post bell', icon: 'toll', from: '', text: 'Every blow has just one slow star. All of Bidaro\u2019s attacks become heavy, and do a fifth more damage.' } };
+  toll: { name: 'The post bell', icon: 'toll', from: '', text: 'Every blow has just one star. All of Bidaro\u2019s attacks become heavy, and do a fifth more damage.' } };
 export const ITEMS: Record<Item, { name: string; icon: string; n: number; text: string }> = {
   bread: { name: 'Honey bread', icon: 'bread', n: 2, text: 'Izen or Bidaro eats it, and gets 45 health back.' },
   brandy: { name: 'Widow\u2019s Plum', icon: 'brandy', n: 1, text: 'Izen or Bidaro drinks it, and gets 3 points to spend on abilities.' },
@@ -30,12 +30,18 @@ export const choice = (L: Valley) => (['Izen', 'Bidaro'] as Hero[]).some(h => le
 export function mend(L: Valley, k?: Partial<Kit>): Kit { const o = fresh(); for (const h of ['Izen', 'Bidaro'] as Hero[]) { const a = k?.arm?.[h]; if (a && arms(L, h).includes(a)) o.arm[h] = a; const all = learned(L, h), p = (k?.pick?.[h] ?? []).filter((q, i, z) => all.includes(q) && z.indexOf(q) === i); o.pick[h] = [...p, ...all.filter(q => !p.includes(q))].slice(0, 3); } return o; }
 const $ = (i: string) => document.getElementById(i)!;
 const button = (icon: string, name: string, cls: string, f: () => void) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = `<img src="a/i_${icon}.svg" alt="" draggable="false"><span>${name}</span>`; b.onclick = f; return b; };
-/** The second page of the cloak: weapon, three abilities each, and what is in the satchel. */
-export function pack(L: Valley, tell: (id: string) => string, mark: (id: string, a: Arm) => string, saved: () => void) {
-  const say = (t: string) => { $('kitt').textContent = t; }, again = () => { pack(L, tell, mark, saved); saved(); };
-  $('kith').replaceChildren(...(['Izen', 'Bidaro'] as Hero[]).filter(h => h === 'Izen' || L.flags.tur).map(h => { const r = document.createElement('div'), n = document.createElement('b'), p = L.kit.pick[h]; n.textContent = h; r.append(n);
-    for (const a of arms(L, h)) r.append(button(ARMS[a].icon, a === L.kit.arm[h] ? 'equipped' : 'equip', 'arm' + (a === L.kit.arm[h] ? ' in' : ''), () => { S.ui(); const was = L.kit.arm[h]; L.kit.arm[h] = a; if (was !== a) again(); say(`${ARMS[a].name}. ${ARMS[a].text}`); }));
-    r.append(document.createElement('i')); for (const id of learned(L, h)) { const [icon, name] = WHERE[id], on = p.includes(id), bt = button(icon, name, on ? 'in' : '', () => { if (on) { S.ui(); return say(`${name}. ${tell(id)}`); } S.glint(); const out = p.shift()!; p.push(id); again(); say(`${name} replaces ${WHERE[out][1]}. ${tell(id)}`); }), g = document.createElement('u'); g.innerHTML = mark(id, L.kit.arm[h]); bt.append(g); r.append(bt); } return r; }));
-  const r = document.createElement('div'), n = document.createElement('b'); r.className = 'wide'; n.textContent = 'Satchel'; r.append(n, ...satchel(L).map(i => { const find = FINDS.includes(i as Find); return button(ITEMS[i].icon, `${ITEMS[i].name} \u00d7${find ? L.finds[i as Find] : ITEMS[i].n}`, 'in', () => { S.ui(); say(`${ITEMS[i].name}. ${ITEMS[i].text} ${find ? 'You can use it only once.' : 'It comes back after every battle.'}`); }); })); $('kith').append(r);
-  say(choice(L) ? 'Pick 1 weapon and 3 abilities for each hero. Press one to equip it.' : 'People in the valley can teach you more abilities.');
+/** Whether everything has been chosen: a weapon and three abilities for each. Otherwise, what is missing. */
+export function lacks(k: Kit, who: Hero[] = ['Izen', 'Bidaro'], full = 3) { for (const h of who) { if (!k.arm[h]) return `${h} needs a weapon.`; const n = full - k.pick[h].length; if (n > 0) return `${h} needs ${n} more ${n > 1 ? 'abilities' : 'ability'}.`; } return ''; }
+export const copy = (k: Kit): Kit => ({ arm: { ...k.arm }, pick: { Izen: [...k.pick.Izen], Bidaro: [...k.pick.Bidaro] } });
+/** One press equips, the next one removes. Returns what to tell the player if there was no room. */
+export function press<T>(l: T[], x: T, max: number, full: string) { const i = l.indexOf(x); if (i >= 0) { l.splice(i, 1); return ''; } if (l.length >= max) return full; l.push(x); return ''; }
+export const FULL = (h: string) => `${h} already has 3 abilities. Press one of them to remove it.`;
+/** The second page of the cloak: weapon, three abilities each, and what is in the satchel. `k` is a draft: nothing counts until it is locked. */
+export function pack(L: Valley, k: Kit, tell: (id: string) => string, mark: (id: string, a: Arm) => string, changed: () => void) {
+  const say = (t: string) => { $('kitt').textContent = t; }, again = (t: string) => { pack(L, k, tell, mark, changed); changed(); say(t); };
+  $('kith').replaceChildren(...(['Izen', 'Bidaro'] as Hero[]).filter(h => h === 'Izen' || L.flags.tur).map(h => { const r = document.createElement('div'), n = document.createElement('b'), p = k.pick[h]; n.textContent = h; r.append(n);
+    for (const a of arms(L, h)) { const on = a === k.arm[h], b = button(ARMS[a].icon, on ? 'equipped' : 'equip', 'arm' + (on ? ' in' : ''), () => { S.ui(); k.arm[h] = on ? '' as Arm : a; again(`${ARMS[a].name}. ${ARMS[a].text}`); }); b.setAttribute('aria-pressed', String(on)); r.append(b); }
+    r.append(document.createElement('i')); for (const id of learned(L, h)) { const [icon, name] = WHERE[id], on = p.includes(id), bt = button(icon, name, on ? 'in' : '', () => { const no = press(p, id, 3, FULL(h)); if (no) S.ui(); else S.glint(); again(no || `${name}. ${tell(id)}`); }), g = document.createElement('u'); g.innerHTML = mark(id, k.arm[h]); bt.append(g); bt.setAttribute('aria-pressed', String(on)); r.append(bt); } return r; }));
+  const r = document.createElement('div'), n = document.createElement('b'); r.className = 'wide'; n.textContent = 'Satchel'; r.append(n, ...satchel(L).map(i => { const find = FINDS.includes(i as Find); return button(ITEMS[i].icon, `${ITEMS[i].name} \u00d7${find ? L.finds[i as Find] : ITEMS[i].n}`, '', () => { S.ui(); say(`${ITEMS[i].name}. ${ITEMS[i].text} ${find ? 'You can use it only once.' : 'It comes back after every battle.'}`); }); })); $('kith').append(r);
+  say(choice(L) ? 'Pick 1 weapon and 3 abilities for each hero.' : 'People in the valley can teach you more abilities.');
 }
