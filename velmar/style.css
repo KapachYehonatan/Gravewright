@@ -165,3 +165,7 @@
 
 #loft{position:absolute;inset:0;background:#573742;opacity:0;pointer-events:none;transition:opacity .4s;touch-action:none}#loft.on{opacity:1;pointer-events:auto}#loft canvas{position:absolute;inset:0;width:100%;height:100%}#loftt{position:absolute;left:0;right:0;bottom:max(12px,4vh);margin:0;text-align:center;pointer-events:none;font:400 clamp(18px,6vh,28px)/1.15 Ku,serif;color:#fbf0d3;text-shadow:0 0 4px #1f1613,0 0 4px #1f1613,0 0 4px #1f1613,0 2px 0 #1f1613}
 #loft.file #loftt{left:67%;right:max(12px,3vw);bottom:12vh}#loft.on~#say.talk{left:50%;right:auto;top:auto;bottom:max(8px,2.4vh);width:min(720px,84vw);transform:translate(-50%,16px)}#ask.told::before,#ask.told::after{content:none}#loft.on~#say.talk.on{transform:translate(-50%,0)}
+
+/* the letters on the Boardback's shell: only the place to touch, the letter itself is drawn on the board */
+.bd{position:absolute;width:max(48px,12vh);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;pointer-events:auto}.bd::before{content:"";position:absolute;left:50%;bottom:-38%;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:#f6cf62;border:2px solid #1f1613}
+#ui.strike #tip.on.low{opacity:1;bottom:auto;top:7vh;left:auto;right:var(--r);transform:none}
