@@ -6,7 +6,7 @@ export async function job({ L, tell: say, ask: put, hide }: Stage, R: Loft) {
   await R.file(0); await tell(S, 'Every Sunday, since I was old enough to hold a file. Mother Esku says that it is like cutting your nails.'); hide();
   await R.file(1); await tell(S, 'Nobody has ever been hanged for their nails.');
   await tell('A voice below', 'Courier! Are you awake? I have work, and it is not good work!'); hide(); R.dress(); await new Promise(r => setTimeout(r, 900)); R.climb(); await new Promise(r => setTimeout(r, 1700));
-  await tell(V, 'One letter. Eleven tines now, and eleven more when you come back.', 'A tine is a coin of Velmar.'); await tell(S, 'I carry a full bag for two. Who is it for?');
+  await tell(V, 'One letter. Eleven zor now, and eleven more when you come back.', 'Zor is the money of Velmar.'); await tell(S, 'I carry a full bag for two. Who is it for?');
   await tell(V, await ask(V, 'A dead child.', ['The dead do not get letters.', 'Who writes to a dead child?']) ? 'The father. That is all I know. A rider leaves the letter on my table at night, with the money, and he never stays for soup.' : 'This one does. Every autumn, for nineteen years. The father writes them.');
   await tell(V, 'It goes on a grave in the valley of the Odolars, past their bridge. There is no name on the stone. And you must not open it.'); await tell(S, 'Why does nobody else want it?');
   await tell('', 'She looks into the soup.');
