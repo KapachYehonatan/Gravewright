@@ -1,5 +1,5 @@
 // Amberlow on foot. The ground rolls away over a horizon, so places rise into sight as you come near.
-import { opening, C2, Pt, use, shape, nib, line, smooth, lozenge, at, dot, limb, lerp, INK } from './pen'; import { art } from './assets'; import { Chain, Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S } from './sound'; import D from './valley.json'; import { MOTIFS, cells } from './hem'; import { Kit, Find, fresh } from './kit'; import { Beasts } from './beasts';
+import { outline, C2, Pt, use, shape, nib, line, smooth, lozenge, at, dot, limb, lerp, INK } from './pen'; import { art } from './assets'; import { Chain, Img } from './rig'; import { View } from './view'; import { Walker } from './walker'; import { S } from './sound'; import D from './valley.json'; import { MOTIFS, cells } from './hem'; import { Kit, Find, fresh } from './kit'; import { Beasts } from './beasts';
 type Obj = { n: string; x: number; y: number; k: number; f: number; a?: number; ph?: number }; type Bird = { x: number; y: number; hx: number; hy: number; z: number; vx: number; vz: number; f: number; t: number; st: 0 | 1 | 2; n: 'goose' | 'crow0' };
 export type Spot = { id: string; x: number; y: number; r: number; verb: 'talk' | 'letter' | 'horns' | 'motif'; label: string; name?: string; text: string; done?: boolean };
 const TAU = Math.PI * 2, clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), $ = (i: string) => document.getElementById(i)!;
@@ -129,7 +129,7 @@ export class Valley {
   shadow(x: number, y: number, w: number) { for (let i = 0; i < 4; i++) nib([[x - w * .55 + i * 3, y - 2 + i * 1.9], [x + w * .3, y - 3 + i * 1.9], [x + w * 1.5 - i * 4, y - 3.5 + i * 1.9]], 2, .15, .6, '#4a2a3c'); }
   /** While the title is on the screen nothing may stand in front of Izen. */ posing = true;
   private obj(o: Obj) {
-    if (o.a! > .985) return this.piece(o, this.v.c); if (this.posing) return; const s = this.sy(this.py) - this.lift(); opening(this.v.c, this.v.U, this.sx(this.px), s - 50, (1 - o.a!) / .66, c => this.piece(o, c)); use(this.v.c);
+    if (o.a! > .985) return this.piece(o, this.v.c); if (this.posing) return; const x = this.sx(this.px), s = this.sy(this.py) - this.lift(); outline(this.v.c, this.v.U, x, s - 54, (1 - o.a!) / .66, c => { use(c); this.piece(o, c); }, c => { use(c); at(x, s, 0, () => this.walker.draw(c)); }); use(this.v.c);
   }
   private piece(o: Obj, c: C2) {
     const i = this.img[o.n], x = this.sx(o.x), y = this.sy(o.n.startsWith('br') ? (o.n[3] === 'b' ? o.y + 9 : o.y - 37) : o.y); const tree = /birch|oak|fir|dead/.test(o.n), man = MAN.test(o.n), f = man ? (Math.abs(this.px - o.x) < 260 ? Math.sign(this.px - o.x) || 1 : o.f) : o.f; if (man || o.n === 'sheaf' || o.n.startsWith('straw') || o.n === 'noonw' && o.x === 310) this.shadow(x, y, 18);
