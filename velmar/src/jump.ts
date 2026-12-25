@@ -2,7 +2,7 @@
 // Every jump plays on a save of its own, so the real one is never touched.
 import type { Valley } from './valley'; import type { Foe } from './fight'; import { TRUTHS } from './truths'; import { fresh } from './kit';
 /** `at`: where Sava stands. `run`: what starts at once. `cards`: the tips that are shown again, because this part introduces them. */
-export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'night' | 'arrive' | 'crag' | 'city' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
+export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'night' | 'arrive' | 'crag' | 'city' | 'hill' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
 export const JUMPS: Jump[] = [
   { id: 'journal', group: 'Story', name: 'The journal and the map', note: 'Halfway through, with much still open', far: 3, at: [900, 1700], flags: { rasked: 1, rtold: 1, masked: 1, mail: 1, smet: 1, hall0: 1, list: 1, mill0: 1 }, cards: ['journal', 'map'] },
   { id: 'night', group: 'Story', name: 'The night of the feast', note: 'The very beginning, as Milena', far: 0, at: [716, 2030], run: 'night', cards: ['star', 'light', 'stir', 'walk', 'act', 'book'] },
@@ -13,8 +13,10 @@ export const JUMPS: Jump[] = [
   { id: 'walled-field', group: 'Story', name: 'The Walled Field', note: 'Rubbing the old stones', far: 4, at: [2100, 600], cards: ['rub'] },
   { id: 'stone', group: 'Story', name: 'The stone by the oak', note: 'What to do with the letter', far: 5, at: [1064, 294], cards: ['antlers', 'lull'] },
   { id: 'crag', group: 'Story', name: 'The climb down the rock', note: 'The first snow, and the end of chapter one', far: 7, at: [1000, 292], run: 'crag', cards: ['climb', 'slide', 'far', 'seize'] },
-  { id: 'city', group: 'Story', name: 'The river city', note: 'Chapter two: four loaves for seven people', far: 8, at: [716, 2030], run: 'city', cards: ['chalk', 'seal'], fresh: true },
-  { id: 'seal', group: 'Story', name: 'The seal', note: 'Whose ring closed the letters?', far: 8, at: [716, 2030], run: 'city', flags: { city: 1, bread0: 1, bread: 2, mila: 1, oskar: 1, bruno: 1, wool: 1, b_marta: 1, b_lukas: 1, b_bruno: 1, b_ivka: 1, b_stefan: 1, b_nela: 1, b_oskar: 1 }, cards: ['seal'], fresh: true },
+  { id: 'city', group: 'Story', name: 'The river city', note: 'Chapter two: four loaves for seven people', far: 8, at: [716, 2030], run: 'city', cards: ['chalk', 'seal'] },
+  { id: 'seal', group: 'Story', name: 'The seal', note: 'Whose ring closed the letters?', far: 8, at: [716, 2030], run: 'city', flags: { city: 1, bread0: 1, bread: 2, mila: 1, oskar: 1, bruno: 1, wool: 1, b_marta: 1, b_lukas: 1, b_bruno: 1, b_ivka: 1, b_stefan: 1, b_nela: 1, b_oskar: 1 }, cards: ['seal'] },
+  { id: 'lanterns', group: 'Story', name: 'What the washing says', note: 'Learn to read a line of washing, by lantern light', far: 8, at: [716, 2030], run: 'city', flags: { city: 1, bread0: 1, bread: 2, mila: 1, oskar: 1, bruno: 1, wool: 1, b_marta: 1, b_lukas: 1, b_bruno: 1, b_ivka: 1, b_stefan: 1, b_nela: 1, b_oskar: 1, seal: 1, shirts: 1, basket: 1, eve: 1 }, cards: ['washing', 'lift'], fresh: true },
+  { id: 'hill', group: 'Story', name: 'Up to the citadel', note: 'Past the soldiers, behind a basket', far: 8, at: [716, 2030], run: 'hill', flags: { city: 1, bread0: 1, bread: 2, mila: 1, oskar: 1, bruno: 1, wool: 1, b_marta: 1, b_lukas: 1, b_bruno: 1, b_ivka: 1, b_stefan: 1, b_nela: 1, b_oskar: 1, seal: 1, shirts: 1, basket: 1, eve: 1, code0: 1, code: 1 }, cards: ['lift'], fresh: true },
   { id: 'ring', group: 'Side quests', name: 'The Borrowed Ring', note: 'A bride has lost her ring', far: 1, at: [590, 1636], cards: ['carve'] },
   { id: 'wedding', group: 'Side quests', name: 'The wedding', note: 'Two dances', far: 3, at: [590, 1636], flags: { ring: 1 }, without: ['feast'], cards: ['dance', 'mirror'] },
   { id: 'friday-letter', group: 'Side quests', name: 'A Letter for No One', note: 'An old man waits for the post', far: 1, at: [1006, 1874] },
