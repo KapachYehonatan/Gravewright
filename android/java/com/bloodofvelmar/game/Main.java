@@ -64,7 +64,7 @@ public class Main extends Activity {
     @Override protected void onResume() { super.onResume(); web.onResume(); web.resumeTimers(); }
     /** Back closes the page that is open. With nothing open it puts the game away, without ending it. */
     @Override public void onBackPressed() {
-        web.evaluateJavascript("(function(){var p=[['teach','teachok'],['book','bshut'],['cloak','shut']];for(var i=0;i<p.length;i++)if(document.getElementById(p[i][0]).classList.contains('on')){document.getElementById(p[i][1]).click();return 1}return 0})()",
+        web.evaluateJavascript("window.velmarBack?velmarBack():0",
             new android.webkit.ValueCallback<String>() { @Override public void onReceiveValue(String v) { if (!"1".equals(v)) moveTaskToBack(true); } });
     }
 }
