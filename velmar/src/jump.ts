@@ -2,7 +2,7 @@
 // Every jump plays on a save of its own, so the real one is never touched.
 import type { Valley } from './valley'; import type { Foe } from './fight'; import { TRUTHS } from './truths'; import { fresh } from './kit';
 /** `at`: where Izen stands. `run`: what starts at once. `cards`: the tips that are shown again, because this part introduces them. */
-export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'supper' | 'night' | 'pass' | 'village' | 'front' | 'lhotka' | 'roll' | 'marsh' | 'gift' | 'arrive' | 'job' | 'beasts' | 'crag' | 'city' | 'hill' | 'bridge' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
+export type Jump = { id: string; group: 'Story' | 'Side quests' | 'Battles'; name: string; note: string; far: number; at: [number, number]; run?: 'supper' | 'night' | 'pass' | 'village' | 'front' | 'lhotka' | 'roll' | 'marsh' | 'gift' | 'arrive' | 'job' | 'beasts' | 'crag' | 'city' | 'hill' | 'bridge' | 'seam' | Foe; flags?: Record<string, number>; without?: string[]; cards?: string[]; fresh?: boolean };
 /** Everything up to the night on the ice. */
 const NIGHT2: Record<string, number> = { city: 1, bread0: 1, bread: 2, mila: 1, oskar: 1, bruno: 1, wool: 1, b_marta: 1, b_lukas: 1, b_bruno: 1, b_ivka: 1, b_stefan: 1, b_nela: 1, b_oskar: 1, seal: 1, shirts: 1, basket: 1, eve: 1, code0: 1, code: 1, hill: 2, jakub: 1, boots: 1, ladders: 1, sacks: 1, board: 1, heard: 1, kaz: 1, noon: 1, hung: 1, hn: 3, hw: 1, hb: 2, tide: 1 };
 export const JUMPS: Jump[] = [
@@ -45,6 +45,7 @@ export const JUMPS: Jump[] = [
   { id: 'fight-boardback', group: 'Battles', name: 'The Boardback', note: 'A shell with a name on it', far: 2, at: [1700, 1360], run: 'board', cards: ['spell', 'finds'] },
   { id: 'fight-jays', group: 'Battles', name: 'Pocket Jays', note: 'Two thieves', far: 2, at: [2150, 1980], run: 'jays', cards: ['thief', 'finds'] },
   { id: 'fight-heron', group: 'Battles', name: 'The Ladle Heron', note: 'Three ladles of water', far: 2, at: [1180, 1360], run: 'heron', cards: ['bucket', 'finds'] },
+  { id: 'seam', group: 'Battles', name: 'The Seam', note: 'A trial of the new battles: sew patterns, and wake the animals on your cloak', far: 2, at: [2010, 1866], run: 'seam', cards: ['stances', 'seam', 'asleep', 'ripped', 'nextblow', 'golden', 'twice', 'b_grab', 'b_wave', 'b_great', 'b_trick'], fresh: true },
   { id: 'fight-unburied', group: 'Battles', name: 'The Unburied', note: 'With every truth from the valley', far: 2, at: [2010, 1866], run: 'lord', cards: ['turns', 'strike', 'parry', 'stances', 'next', 'wary', 'answer', 'wise', 'repeat', 'hem', 'satchel'] },
   { id: 'fight-extra-man', group: 'Battles', name: 'The Extra Man', note: 'He copies your attacks', far: 2, at: [330, 1946], run: 'straw', flags: { smet: 1 }, cards: ['echo', 'order'] },
   { id: 'fight-midday', group: 'Battles', name: 'Mistress Thirst', note: 'Three bodies, one shadow', far: 2, at: [360, 950], run: 'noon', flags: { jug: 1 }, cards: ['shadow', 'water'] },
