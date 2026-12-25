@@ -298,5 +298,5 @@ function plate(n,box=[0,0,W,H],full=true){L.setWM(1);const c=CAST[n],[a,b]=c.bg;
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">${o}${c.draw()}</svg>`}
 const zoom=n=>{const[x,y,w]=CAST[n].zoom;return plate(n,[x,y,w,w])};
 const figure=n=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${CAST[n].draw()}</svg>`;
-module.exports={birds,CAST,CARVED,plate,zoom,figure,rosette,carved,weave,along};
+module.exports={S,ln,lines,thick,band,tube,hand,hold,at,cuff,plait,booted,boot,wrapped,under,ear,headAt,GOLD,CREAM,RED,INK,BONE,birds,CAST,CARVED,plate,zoom,figure,rosette,carved,weave,along};
 if(require.main===module){const out=process.argv[2]||'art/ink/out/cast';fs.mkdirSync(out,{recursive:true});for(const n in CAST){fs.writeFileSync(`${out}/${n}.svg`,plate(n));fs.writeFileSync(`${out}/${n}-face.svg`,zoom(n));fs.writeFileSync(`${out}/${n}-figure.svg`,figure(n))}console.log(Object.keys(CAST).join(' '))}
