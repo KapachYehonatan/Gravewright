@@ -20,7 +20,7 @@ The world is about the year 1400. Nobody has a clock, a machine, an office or a 
 | **Mother Esku** | Orders, few words. Calls every woman "girl". | To be gone before somebody counts. | Never comforts anybody. |
 | **Ramune** | Everything is food, ovens, crockery. Bossy, warm, hides fear under scolding. | To feed whoever is left. | Never says the dangerous word if there is another. |
 | **Steward Zenbar** | A ledger. Polite, exact, says "one" and "the house". Entries, sums, debts. | Order, with nothing left over. | Never raises his voice. Never says "I feel". |
-| **Sergeant Tauras** | A tired soldier. Orders, then grumbling. Swears by saints. | A quiet watch and a warm supper. | Never admits to being kind. |
+| **Sergeant Tauras** | A tired soldier. Orders, then grumbling. Swears by bread and buckets. | A quiet watch and a warm supper. | Never admits to being kind. |
 | **Linas** | Breathless, corrects himself. Farm boy. | His mother not to worry. | Never boasts. |
 | **The miller** | Loud, half deaf. Scales, stones, weights. Says "Eh?" | Not to know. | Never whispers. |
 | **Goda** | Quiet and exact. Numbers, stitches, names. | Every name saved. | Never raises her voice. |
