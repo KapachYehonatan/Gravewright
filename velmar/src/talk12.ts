@@ -27,7 +27,7 @@ export async function ashore({ L, tell, ask }: Stage, c: City) {
     if (await ask(S, 'The whole quay has stopped working, and is looking at you.', ['The captain cut that bell off himself.', 'Ask me again after noon, on the bridge.'])) { f.accuse = 2; await tell('Marta', 'That is not an answer. But you say it as if it were heavy. Well. I can wait until noon.', 'You have kept to yourself what you know about the captain.'); }
     else { f.accuse = 1; await tell('', 'Nobody shouts. That is what frightens you. One after the other they turn round, and look up at the hill.'); await tell('Stefan', 'Then I did hear it. I heard it, and he told me that I had been asleep.'); await tell(M, 'Tomorrow they will all want to come to the bridge. And they will not bring lanterns.', 'The lower town knows what the captain did.'); }
   }
-  await tell(M, 'Go to bed, all of you. The dead are asleep, and so are my eleven. Tomorrow at noon somebody wants to talk.', 'This is as far as the story goes for now.'); f.noon1 = 1;
+  await tell(M, 'Go to bed, all of you. The dead are asleep, and so are my eleven. Tomorrow at noon somebody wants to talk.', 'Mila will wake Sava before noon.'); f.noon1 = 1;
 }
 /** What people say on the quay once the river is quiet. */
 export const QUIET: Record<string, (f: F) => string[]> = {
