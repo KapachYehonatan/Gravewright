@@ -1,6 +1,6 @@
 // The hall under the falls: a wedding table that was laid sixty years ago, and never cleared.
 // node cave.js <velmar/public> [proof]   Writes public/c/*.svg and src/cave.json, so the game walks on exactly what is drawn.
-const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava'),U=require('./ui');const out=process.argv[2]||'out/cave';fs.mkdirSync(out+'/c',{recursive:true});
+const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava'),U=require('./ui');const out=process.argv[2]||'out/cave';fs.mkdirSync(out+'/c',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick,smooth,dpath}=L;const{ring,poly,puff}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1500,H=1260,box={},C='#f7ecd2',G='#e3b04b',RED='#8e2233',ROCK='#4a2f4a',ROCK2='#33203a',WALL='#b5693f',WALL2='#8a4730',FLOOR='#d3a366',FL2='#b07f48',FL3='#8a5a3a';
 const B=(n,x,y,w,h,b)=>{fs.writeFileSync(`${out}/c/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`);box[n]=[w,h,-x,-y]};
@@ -54,7 +54,7 @@ for(let n=0;n<3;n++){srand(70+n);const h=[86,122,64][n],w=[24,30,21][n];B('c_sm'
 {srand(90);const wax='#efe0b8',ws='#c9b07a';let s='';const an=k=>line([[k*5,-104],[k*22,-122],[k*30,-146],[k*24,-168]],7,{taper:[0,.2]})+line([[k*5,-104],[k*22,-122],[k*30,-146],[k*24,-168]],4,{taper:[0,.2],col:wax})+line([[k*24,-126],[k*42,-140],[k*46,-158]],6,{taper:[0,.2]})+line([[k*24,-126],[k*42,-140],[k*46,-158]],3.4,{taper:[0,.2],col:wax});s+=an(1)+an(-1);
  s+=shape([[-34,2,1],[-26,-40],[-20,-74],[0,-86],[20,-74],[27,-40],[36,2,1],[20,8],[8,1],[-8,8],[-22,1]],wax,{w:2.4,inside:[-18,-8,3,13,22].map((x,i)=>line([[x*.6,-78],[x*.9,-40],[x*1.3,4]],i%2?2:1.3,{col:ws})).join('')+line([[-26,-52],[0,-46],[26,-52]],6,{col:RED,taper:[0,0]})})+shape([[-13,-84],[-14,-100],[0,-112],[14,-100],[13,-84],[0,-76]],wax,{w:2.1,inside:line([[6,-108],[9,-92],[5,-80]],1.4,{col:ws})})+line([[-8,-94],[-4,-92],[-1,-94]],1.9)+line([[3,-94],[6,-92],[10,-94]],1.9)+line([[-4,-85],[1,-84],[5,-86]],1.6);
  B('host',-56,-178,112,190,s)}
-const PP=(n,o)=>B(n,-34,-140,68,150,P.person({walk:0,...o}));PP('tur',{coat:'#40604a',cloak:'#2c4038',head:'hood',kc:'#2c4038',beard:'#8d8a80',trim:G,fur:true,seed:5});B('mhd',-16,-110,32,42,P.sava({only:'head'}));
+const PP=(n,o)=>B(n,-34,-140,68,150,P.person({walk:0,...o}));role(B,'tur','bidaro',{hood:1});B('mhd',-16,-110,32,42,P.sava({only:'head'}));
 const obj=[['c_out',756,1238],['c_bench',500,700],['c_bench',770,700],['c_table',T.x0,T.y],['c_bench',500,790],['c_bench',770,790],['c_st0',290,640],['c_st1',1210,640],['c_st2',752,330],['c_wick',200,706],['c_wick',1296,706],['c_wick',640,316],['c_sm0',186,800],['c_sm1',232,868],['c_sm2',330,930],['c_sm1',1322,800],['c_sm0',1300,886],['c_sm2',1356,820],['c_sm2',596,420],['c_sm0',912,416],['c_sm0',560,948],['c_sm2',930,966]].map(([n,x,y])=>({n,x,y}));for(const o of obj)if(o.n.startsWith('c_sm'))round.push([o.x,o.y,20]);obj.sort((a,b)=>a.y-b.y);
 fs.writeFileSync(`${out}/../src/cave.json`,JSON.stringify({W,H,K:{x0:0,y0:0,x1:0,y1:0,d0:0,d1:0},box,obj,solid,round,wins:[],floor}));
 // ---------- icons

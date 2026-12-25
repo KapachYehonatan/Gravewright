@@ -8,6 +8,8 @@ function smooth(s,closed,step=9){const p=parse(s),n=p.length,o=[];if(n<3&&!close
   let t0=a?m(a,b,c):null,t1=d?m(b,c,d):null;const u=[(c.x-b.x)/(L||1),(c.y-b.y)/(L||1)];if(!t0&&!t1){t0=u;t1=u}else if(!t0)t0=[2*u[0]-t1[0],2*u[1]-t1[1]];else if(!t1)t1=[2*u[0]-t0[0],2*u[1]-t0[1]];
   const st=Math.max(2,Math.min(40,Math.ceil(L/step)+2)),h=L*1.0;for(let j=0;j<st;j++){const t=j/st,t2=t*t,t3=t2*t;o.push([(2*t3-3*t2+1)*b.x+(t3-2*t2+t)*h*t0[0]+(3*t2-2*t3)*c.x+(t3-t2)*h*t1[0],(2*t3-3*t2+1)*b.y+(t3-2*t2+t)*h*t0[1]+(3*t2-2*t3)*c.y+(t3-t2)*h*t1[1],j==0&&b.c?1:0])}}
  if(!closed)o.push([p[n-1].x,p[n-1].y]);return o}
+// draws something apart from the rest: its clip ids, line weight and random numbers leave no trace in what follows
+const apart=(w,fn)=>{const k=[uid,WM,seed];uid+=900000;WM=w;const r=fn();[uid,WM,seed]=k;return r};
 const dpath=(q,z=1)=>'M'+q.map(p=>f(p[0])+' '+f(p[1])).join('L')+(z?'Z':'');
 // a nib held at 40 degrees: thick and thin come from the direction of the line
 function nibline(q,w,{taper=[.25,.25],nib=.45,ang=-.7,col=INK,closed=false,a=1}={}){w*=WM;const n=q.length,A=[],B=[];if(n<2)return'';let L=[0];for(let i=1;i<n;i++)L.push(L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const T=L[n-1]||1;
@@ -25,4 +27,4 @@ const dot=(x,y,r,c)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"/
 const rect=(x,y,w,h,c)=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}"/>`;
 const hatch=(x0,y0,x1,y1,n,dx,dy,w=1,o={})=>{let s='';for(let i=0;i<n;i++){const t=n>1?i/(n-1):0,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,k=.75+.25*R();s+=nibline([[x,y],[x+dx*k*.5,y+dy*k*.5],[x+dx*k,y+dy*k]],w,{taper:[.05,.7],...o})}return s};
 const svg=(body,W=1200,H=540)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;display:block">${body}</svg>`;
-module.exports={R,srand,rr,pick,setInk,setWM,ink:()=>INK,smooth,nibline,line,shape,g,flat,dot,rect,hatch,svg,f,dpath};
+module.exports={R,srand,rr,pick,setInk,setWM,apart,ink:()=>INK,smooth,nibline,line,shape,g,flat,dot,rect,hatch,svg,f,dpath};

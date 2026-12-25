@@ -1,6 +1,6 @@
 // Jelenec, the first village behind the gate, on a bright winter morning. Every fence is hung with small blankets.
 // node village.js <velmar/public> [proof]   Writes public/j/*.svg and src/village.json. Sava's head is borrowed from the city, Tur and Srna from the pass, so run those first.
-const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/village';fs.mkdirSync(out+'/j',{recursive:true});
+const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/village';fs.mkdirSync(out+'/j',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick,smooth,nibline}=L;const{poly,puff}=P;const{lozenge}=S;L.setInk('#12303b');L.setWM(1);P.setShut('#d2452f');
 const W=2200,H=1320,box={},from={},obj=[],solid=[],round=[],SNOW='#f6f8f1',SHADE='#c3e2e0',DEEP='#86bcc6',C='#fbf3d8',G='#f4b63f',RED='#d2452f',TEAL='#1f7a80',PINK='#ec9384',GREEN='#6a9a4c',PLUM='#6d3f68',WOOD='#9a5f3a';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -60,7 +60,7 @@ for(let i=0;i<2;i++)B('m_fir'+i,-60,-180,120,190,P.fir({h:150+i*22,seed:4+i*5,c:
 // ---- people
 const antlers=(k,c)=>[-1,1].map(q=>[[[[q*3,-92],[q*10,-103],[q*11,-118],[q*6,-130]],4],[[[q*10,-106],[q*19,-112],[q*22,-124]],3],[[[q*11,-117],[q*19,-126],[q*18,-136]],2.6]].map(([p,w])=>line(p.map(([x,y])=>[x*k,-92+(y+92)*k]),w+2.4,{taper:[0,.4]})+line(p.map(([x,y])=>[x*k,-92+(y+92)*k]),w,{taper:[0,.4],col:c})).join('')).join('');
 const Man=(n,o,k=1,c='#e9d5a8',s=1)=>B(n,-34,-150,72,160,g(0,0,s,antlers(k,c)+P.person({walk:0,...o})));
-Man('sova',{skirt:'#f3e6c8',coat:'#e9dcc0',coat2:RED,cloak:'#7f2532',hair:'#f3f0e6',braid:true,trim:RED,fur:true,item:'staff',seed:4},1.2,'#cfc9b8');
+role(B,'sova','keeper');
 Man('vydra',{skirt:TEAL,coat:PINK,coat2:C,hair:'#5a2f22',braid:true,trim:G,seed:6},.86);
 Man('bobr',{coat:'#b8641f',hair:'#a9a298',beard:'#a9a298',trim:TEAL,fur:true,seed:8},1.05,'#cdb891');
 Man('rys',{coat:GREEN,cloak:'#3f6a35',hair:'#2f2a2a',beard:'#2f2a2a',trim:RED,seed:3},.96);

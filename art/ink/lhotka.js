@@ -1,6 +1,6 @@
 // Lhotka, a village in a false spring. Eight doors, and every house says something about the people who live in it.
 // node lhotka.js <velmar/public> [proof]   Writes public/lh/*.svg and src/lhotka.json. Sava's head is borrowed from the city and Tur from the pass, so run those first.
-const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/lhotka';fs.mkdirSync(out+'/lh',{recursive:true});
+const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/lhotka';fs.mkdirSync(out+'/lh',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick}=L;const{poly,puff,shade}=P;const{lozenge}=S;L.setInk('#2b1d1a');L.setWM(1);
 const W=2400,H=1240,box={},from={},obj=[],solid=[],round=[],GR='#b9cc8a',GR2='#a3ba74',GR3='#cfdc9f',MUD='#c39a72',MUD2='#a67c58',SN='#f7f5e6',CREAM='#fbf0d3',CORAL='#e06a4c',BRICK='#bd4636',TEAL='#2f7f86',BLUE='#4a78b0',G='#efb23e',PLUM='#7b3f68',WOOD='#9c6a44',W2='#7c5236',PINK='#ef9f97',SKY='#fbd98f';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -83,7 +83,7 @@ Man('beta',{skirt:PLUM,coat:'#d9838a',coat2:CREAM,hair:'#e3b45c',braid:true,trim
 Man('dora',{skirt:'#6d8f3a',coat:'#a9c26a',coat2:CREAM,hair:'#e3b45c',braid:true,trim:BRICK,seed:15});
 Man('anna',{skirt:'#4a5a62',coat:TEAL,coat2:CREAM,head:'kerchief',kc:CREAM,hair:'#e6e0d8',trim:G,scarf:CORAL,seed:16},.95);
 Man('vojta',{coat:'#a8703c',hair:'#6b3a26',beard:'#6b3a26',trim:TEAL,seed:18},1.02);
-Man('turh',{coat:'#33443f',cloak:'#2f5d62',head:'hood',kc:'#2f5d62',hair:'#4a3030',beard:'#4a3030',trim:G,item:'staff',seed:4},1.15);
+role(B,'turh','bidaro',{hood:1});
 const pass=JSON.parse(fs.readFileSync(`${out}/../src/pass.json`));box.mhd=pass.box.mhd;from.mhd='r';
 obj.sort((a,b)=>(a.z??a.y)-(b.z??b.y));
 fs.writeFileSync(`${out}/../src/lhotka.json`,JSON.stringify({W,H,K:{x0:0,y0:0,x1:0,y1:0,d0:0,d1:0},box,from,obj:obj.map(({n,x,y,z})=>z===0?{n,x,y,z}:{n,x,y}),solid,round,wins:[]}));

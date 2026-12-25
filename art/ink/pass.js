@@ -1,6 +1,6 @@
 // The pass over the mountains, in the last light: three shelves of snow above a sea of cloud, and the painted poles of the Rohati.
 // node pass.js <velmar/public> [proof]   Writes public/p/*.svg, src/pass.json and src/signs.json. Tur and Sava's head are borrowed from the city, so run that first.
-const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava'),SIGNS=require('./signs');const out=process.argv[2]||'out/pass';fs.mkdirSync(out+'/p',{recursive:true});
+const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava'),SIGNS=require('./signs');const out=process.argv[2]||'out/pass';fs.mkdirSync(out+'/p',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick,smooth,nibline}=L;const{poly,puff}=P;const{lozenge}=S;L.setInk('#1b1a33');L.setWM(1);P.setShut('#a8452f');
 const W=2400,H=1480,box={},from={},obj=[],solid=[],round=[],SNOW='#fbe9e0',ROSE='#f3c3b8',BLUE='#a9b9de',DEEP='#7f8fc4',ROCK='#4a4574',ROCK2='#6a5f93',LIT='#ee9a6c',C='#f7ecd2',G='#f6c052',RED='#c8352b',WOOD='#8a5236';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -97,7 +97,7 @@ const Man=(n,o,k=1,c='#e9d5a8',s=1)=>B(n,-34,-150,72,160,g(0,0,s,antlers(k,c)+P.
 Man('zubr',{coat:'#5b4a6e',cloak:'#3c3357',beard:'#c9c6cc',hair:'#b9b6c0',trim:RED,fur:true,item:'staff',seed:4},1.12,'#bdbac8');
 Man('laska',{skirt:'#8e2f3c',coat:'#d98a4a',coat2:'#f7ecd2',hair:'#4a2b2a',braid:true,trim:'#3a6f86',item:'spear',seed:6},.86);
 Man('kuna',{coat:'#3a6f86',hair:'#c9773f',beard:'#c9773f',trim:G,item:'spear',fur:true,seed:8},.96);
-Man('turb',{coat:'#40604a',cloak:'#2c4038',hair:'#6f6a66',beard:'#8d8a80',trim:'#e3b04b',fur:true,seed:5},1,'#d8c49a');
+role(B,'turb','bidaro');
 Man('srna',{skirt:'#c8352b',coat:'#f0a83e',coat2:'#f7ecd2',hair:'#7a4326',braid:true,fur:true,trim:'#3a6f86',seed:9},.42,'#e9d5a8',.68);
 // for the button and the book
 fs.writeFileSync(`${out}/i_signs.svg`,svg(-60,-60,120,120,`<path d="M0-56 56 0 0 56-56 0Z" fill="#1f1613"/><path d="M0-50 50 0 0 50-50 0Z" fill="#f7ecd2"/>`+`<g transform="scale(1.35)">`+SIGNS.fire.map(p=>stroke(p,5.4,'#c8352b')).join('')+'</g>'));

@@ -1,7 +1,7 @@
 // The night of the feast: the Dravic house, its kitchen and lower garden in snow. node night.js <outdir>
 // Writes the drawings as SVG and the layout as night.json, so the game walks on exactly what is drawn.
 // node night.js <outdir> <proof|-> day draws the same place nineteen years later, on an autumn afternoon.
-const L=require('./lib'),P=require('./parts'),S=require('./sava');const fs=require('fs');const out=process.argv[2]||'out/night',DAY=process.argv[4]==='day',or=(n,d)=>DAY?d:n;fs.mkdirSync(out,{recursive:true});
+const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const fs=require('fs');const out=process.argv[2]||'out/night',DAY=process.argv[4]==='day',or=(n,d)=>DAY?d:n;fs.mkdirSync(out,{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,R,srand,pick,f}=L;const{shade,ring,poly}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1700,H=1500,box={};const B=(n,x,y,w,h,b)=>{fs.writeFileSync(`${out}/${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`);box[n]=[w,h,-x,-y]};
 const SNOW=or('#7f92c4','#d3a94c'),BLUE=or('#677bb2','#a97f2c'),DEEP=or('#44548e','#8d5a4a'),PALE=or('#a5b4dc','#e6c878'),CAP=or('#dbe2f1','#a5452a'),TOP=or('#dbe2f1','#c98a3a'),LID=or('#dbe2f1','#c9b48a'),NS=or('#1e2450','#f2d391'),HILL=or('#2c3570','#c07a4e'),FIR=or('#35477a','#3f6b66'),FIR2=or('#273560','#2c4f4d'),FS=or('#8ea2d0',null),LIT='#f3d991',GOLD='#f6cf62',CREAM='#f1e2bd',RED='#8e2233';
@@ -77,12 +77,12 @@ for(let i=0;i<3;i++)B('n_fir'+i,-70,-196,140,206,P.fir({seed:41+i,h:170+i*8,c:'#
 {srand(33);const s=poly([[-26,0],[-26,-22],[26,-22],[26,0]],'#8c8fae',2,hatch(8,-20,24,-3,8,8,5,1.2))+shape([[-15,-22,1],[-20,-60],[-13,-84],[-10,-104],[8,-106],[13,-84],[19,-58],[15,-22,1]],'#a7abc6',{w:2.2,inside:hatch(2,-84,12,-30,14,10,8,1.2)+line([[-6,-80],[-9,-50],[-8,-24]],1.4)+line([[2,-80],[1,-50],[3,-24]],1.4)})+shape([[-9,-100],[-9,-116],[0,-124],[9,-116],[9,-101],[0,-95]],'#b9bcd3',{w:1.8})+line([[-8,-116],[-15,-120]],4.2,{taper:[0,0]})+line([[8,-117],[14,-122]],4.2,{taper:[0,0]})+shape([[-21,-62],[-14,-74],[0,-70],[13,-75],[21,-60],[8,-64],[-8,-62]],or('#eef2fa','#d98a3a'),{w:1.6});B('n_statue',-32,-132,64,138,s)}
 // ---------- people
 const PP=(n,o)=>B(n,-34,-140,68,150,P.person({walk:0,...o}));
-if(DAY){PP('man',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:GOLD,seed:3});PP('man1',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:GOLD,seed:3,walk:1});PP('man2',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:GOLD,seed:3,walk:-1});PP('vuk',{coat:'#2b2f45',head:'hair',hair:'#b9b4a6',beard:'#b9b4a6',trim:CREAM,scarf:'#e2dccb',seed:12});PP('bozena',{skirt:'#43506b',coat:'#e2d3b0',coat2:'#f7ecd2',head:'kerchief',kc:'#8a7f94',trim:'#8e2233',item:'staff',seed:2});B('mhd',-16,-110,32,42,P.sava({only:'head'}))}else{PP('bozena',{skirt:'#5f4a78',coat:CREAM,coat2:'#f7ecd2',head:'kerchief',kc:'#bf3423',trim:'#bf3423'});
+if(DAY){PP('man',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:GOLD,seed:3});PP('man1',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:GOLD,seed:3,walk:1});PP('man2',{coat:'#8e2233',head:'helm',beard:'#5a3524',item:'spear',trim:GOLD,seed:3,walk:-1});role(B,'vuk','zenbar');PP('bozena',{skirt:'#43506b',coat:'#e2d3b0',coat2:'#f7ecd2',head:'kerchief',kc:'#8a7f94',trim:'#8e2233',item:'staff',seed:2});B('mhd',-16,-110,32,42,P.sava({only:'head'}))}else{PP('bozena',{skirt:'#5f4a78',coat:CREAM,coat2:'#f7ecd2',head:'kerchief',kc:'#bf3423',trim:'#bf3423'});
 PP('janek',{coat:'#8a6a3a',head:'hat',hat:'#4b6b7a',hair:'#d9a24a',scarf:'#2b6e73',trim:'#5a3524'});
 for(const[n,w]of[['man',0],['man1',1],['man2',-1]])PP(n,{coat:'#a83a34',head:'hat',hat:'#3a3350',beard:'#3b2a22',trim:GOLD,item:'lantern',walk:w,seed:6});
 for(const[n,w]of[['old',0],['old1',1],['old2',-1]])PP(n,{coat:'#4d5f8e',head:'hood',kc:'#39466d',beard:'#e2dccb',trim:CREAM,item:'lantern',walk:w*.7,seed:7});
-PP('kaz',{coat:'#6e2140',cloak:'#2c2a52',head:'hair',hair:'#3b2620',beard:'#3b2620',fur:true,trim:GOLD,item:'lantern',seed:8});
-PP('orsha',{skirt:'#3f3a4e',coat:'#5a5068',coat2:'#8a7f94',cloak:'#443a55',head:'kerchief',kc:'#e2dccb',trim:'#8e2233',item:'staff',seed:9});
+role(B,'kaz','aritz',{young:1,item:'lantern'});
+role(B,'orsha','esku');
 B('mhd',-16,-110,32,42,P.person({only:'head',head:'kerchief',kc:'#e9dfc6',hair:'#b04a22'}));
 }
 B('n_sledge',-70,-60,140,70,shape([[-60,0],[40,2],[62,-8],[60,-26],[52,-24],[52,-12],[38,-6],[-60,-8]],'#7a4a2c',{w:2})+poly([[-52,-12],[38,-12],[44,-36],[-56,-36]],'#2b6e73',2,[-34,-6,22].map(x=>lozenge(x,-24,10,0,GOLD,RED)).join(''))+shape([[-54,-34],[-30,-48],[10,-46],[42,-36],[10,-30],[-30,-30]],'#efe3c4',{w:1.9}));

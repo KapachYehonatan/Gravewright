@@ -1,6 +1,6 @@
 // The mill at night: millstones, a stove, a ladder to the loft, and flour that remembers every step.
 // node mill.js <velmar/public> [proof]   Writes public/m/*.svg and src/mill.json, so the game walks on exactly what is drawn.
-const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/mill';fs.mkdirSync(out+'/m',{recursive:true});
+const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/mill';fs.mkdirSync(out+'/m',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,srand,pick}=L;const{poly,puff}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1320,H=1010,box={},C='#f7ecd2',G='#e3b04b',RED='#8e2233',TEAL='#2b6e73',WOOD='#a5683a',WOOD2='#7d4a2a',WOOD3='#5e3722',FLOUR='#efe3c4',ST='#b9b2a2',ST2='#8d867c';
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -48,7 +48,7 @@ B('m_ground',0,0,W,H,ground());
 {let s=dot(0,-150,5,'#1f1613')+shape([[-8,-148],[0,-152],[8,-148],[24,-120],[34,-70],[36,-46,1],[-34,-46,1],[-32,-72],[-22,-120]],C,{w:2.2,inside:line([[-30,-58],[4,-58]],5,{col:'#d2321f',taper:[0,0]})+Array.from({length:4},(_,i)=>lozenge(-24+i*9,-70,6,0,'#d2321f',C)).join('')+[10,18,26].map(x=>dot(x,-58,1.2,'#8a6a48')).join('')+line([[-6,-142],[-12,-100],[-16,-78]],1.4,{col:'#b7a77e'})+line([[8,-140],[14,-100],[18,-76]],1.4,{col:'#b7a77e'})})+line([[5,-58],[14,-50],[10,-40],[18,-34]],1.8,{col:'#d2321f'});B('m_apron',-42,-160,84,166,s)}
 B('m_chest',-60,-52,120,62,poly([[-50,4],[50,4],[50,-30],[-50,-30]],WOOD,2.4,[-26,0,26].map(x=>lozenge(x,-13,11,0,TEAL,G)).join(''))+poly([[-54,-30],[54,-30],[46,-46],[-46,-46]],WOOD2,2.4));
 const PP=(n,o)=>B(n,-34,-140,68,150,P.person({walk:0,...o}));
-PP('bartos',{coat:'#7a5238',head:'hat',hat:'#93311c',beard:'#5a3524'});PP('hana',{skirt:'#35477a',coat:C,coat2:'#d9bf8c',head:'hair',braid:true,hair:'#c79a4a',trim:'#d2321f',seed:14});PP('ondra',{coat:'#5c6b3a',cloak:'#4a3a2a',head:'hat',hat:'#3b2f25',hair:'#2f221b',scarf:'#4d5f8e',trim:G,seed:15});PP('tur',{coat:'#40604a',cloak:'#2c4038',head:'hood',kc:'#2c4038',beard:'#8d8a80',trim:G,fur:true,seed:5});B('mhd',-16,-110,32,42,P.sava({only:'head'}));
+PP('bartos',{coat:'#7a5238',head:'hat',hat:'#93311c',beard:'#5a3524'});PP('hana',{skirt:'#35477a',coat:C,coat2:'#d9bf8c',head:'hair',braid:true,hair:'#c79a4a',trim:'#d2321f',seed:14});PP('ondra',{coat:'#5c6b3a',cloak:'#4a3a2a',head:'hat',hat:'#3b2f25',hair:'#2f221b',scarf:'#4d5f8e',trim:G,seed:15});role(B,'tur','bidaro',{hood:1});B('mhd',-16,-110,32,42,P.sava({only:'head'}));
 // ---------- what the mill has to show. Six things that can be laid on the scales
 const E=(n,b)=>fs.writeFileSync(`${out}/m/e_${n}.svg`,svg(-50,-50,100,100,b));
 E('prints',[[-14,14,8],[14,-12,-8]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})">${shape([[-7,-10],[8,-10],[9,2],[5,16],[-4,17],[-8,4]],'#d9bf8c',{w:2.4})}${[-8,-3,2,7].map((d,i)=>dot(d,-18+Math.abs(i-1)*1.4,3.4,'#1f1613')+dot(d,-18+Math.abs(i-1)*1.4,2,'#d9bf8c')).join('')}</g>`).join(''));

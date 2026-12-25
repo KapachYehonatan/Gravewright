@@ -1,6 +1,6 @@
 // The bridge of Rekava at noon: the lower town on the left, the lords' gate on the right, and a red ribbon in the middle that nobody may cross.
 // node bridge.js <velmar/public>   Writes public/b/*.svg and src/bridge.json. Houses and people are borrowed from the city and the citadel, so run those first.
-const fs=require('fs');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/bridge';fs.mkdirSync(out+'/b',{recursive:true});
+const fs=require('fs');const{role}=require('./roles');const L=require('./lib'),P=require('./parts'),S=require('./sava');const out=process.argv[2]||'out/bridge';fs.mkdirSync(out+'/b',{recursive:true});
 const{g,flat,shape,line,rect,hatch,dot,rr,srand,pick}=L;const{poly,puff}=P;const{lozenge}=S;L.setInk('#1f1613');L.setWM(1);
 const W=1900,H=680,box={},from={},C='#f7ecd2',G='#e3b04b',RED='#bf3423',SNOW='#fdf6ea',SNOW2='#c9d3dc',ICE='#b9dedb',ICE2='#86bcc2',DEEP='#1f4f63',DEEP2='#2f6f80',STONE='#d8b48c',STONE2='#bb9270',STONE3='#e8cda6',PAVE='#e3c9ae',SKY='#f6d98a',SKY2='#f3c46e',E0={taper:[0,0],nib:.1};
 const svg=(x,y,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
@@ -54,7 +54,7 @@ B('b_post',-16,-92,32,100,poly([[-5,4],[5,4],[4,-74],[-4,-74]],C,2.2,[0,1,2,3].m
 const city=JSON.parse(fs.readFileSync(`${out}/../src/city.json`)),hill=JSON.parse(fs.readFileSync(`${out}/../src/citadel.json`)),take=(n,d,src)=>{box[n]=src.box[n];from[n]=d};
 for(const[n,x]of[['r_h8',-30],['r_h4',92],['r_h3',226]]){take(n,'r',city);obj.push({n,x,y:TOP-24})}
 for(const n of['marta','lukas','bruno','ivka','stefan','nela','oskar','baker','mila','folk1','folk2','folk3','folk4','folk5','folk6','tur','bared','mhd'])take(n,'r',city);for(const n of['jakub','havel','serg'])take(n,'k',hill);
-B('kazd',-34,-140,68,150,P.person({walk:0,coat:'#6e2140',cloak:'#2c2a52',head:'hair',hair:'#8d8a92',beard:'#8d8a92',fur:true,trim:G,seed:8}));
+role(B,'kazd','aritz');
 const ico=(b)=>dot(0,0,46,'#1f1613')+dot(0,0,43.6,'#dba63f')+Array.from({length:28},(_,i)=>dot(Math.cos(i*.2244)*40.2,Math.sin(i*.2244)*40.2,1.9,'#1f1613')).join('')+dot(0,0,36,'#1f1613')+dot(0,0,34,'#1f4f63')+b;
 fs.writeFileSync(`${out}/i_words.svg`,svg(-48,-48,96,96,ico(line([[-26,18],[-14,13],[-2,18],[10,13],[26,18]],3,{col:'#86bcc2'})+line([[-20,26],[-8,22],[6,26],[18,22]],2.6,{col:'#86bcc2'})+g(0,-6,1,shape([[-22,-10,1],[-12,-14],[0,-8],[12,-13],[22,-9,1],[20,5,1],[10,0],[0,6],[-12,1],[-20,5,1]],C,{w:2,inside:line([[-14,-6],[-4,-4]],1.8)+line([[2,-3],[14,-6]],1.8)}),1,-.2))));
 obj.sort((a,b)=>a.y-b.y);solid.push([0,0,W,TOP+12]);
