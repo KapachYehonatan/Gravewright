@@ -26,7 +26,7 @@ export async function seated({ L, tell, ask }: Stage) {
 /** Before a broken picture. Resolves to true when they want to try. */
 export async function boards({ L, tell, ask }: Stage, n: number): Promise<boolean> {
   const f = L.flags; if (f['s' + n]) { await tell('', ['On the wall a stag stands, whole again.', 'On the wall two people hold hands under the sun. One of them has antlers.', 'On the wall there are two people, and between them a place for somebody small.'][n]); return false; }
-  if (!f.s0 && !f.s1 && !f.s2) { await tell('', 'Pieces of carved wood stand on iron rods. Somebody has broken a picture with an axe. Somebody else has picked up every piece.'); await tell(T, 'Move the lantern again. Did you see that? The shadows moved.'); }
+  if (!f.s0 && !f.s1 && !f.s2) { await tell('', 'Pieces of carved wood stand on iron rods. Somebody has broken a picture with an axe. Somebody else has picked up every piece.'); await tell('', 'The head of the axe is still lying there. A stag is stamped into the iron, the same one as in the wax of the Odolars.'); await tell(T, 'So we know who broke it. Now I would like to know who has the patience to mend it. Move the lantern. Did you see that? The shadows moved.'); }
   else await tell('', n === 2 ? 'This one is broken into the smallest pieces. Whoever held the axe was angriest here.' : 'Another broken picture, set up piece by piece.');
   return (await ask('', 'The wall behind it is bare.', ['Move the lantern.', 'Leave it.'])) === 0;
 }
@@ -43,6 +43,7 @@ export async function seen({ L, tell, ask }: Stage, n: number) {
 }
 export async function risen({ tell, ask }: Stage): Promise<boolean> {
   await tell(H, 'You have come. Two of you. The others are behind you on the road?'); if (await ask(H, 'It has been such a long evening.', ['Nobody else is coming.', 'Who are you waiting for?'])) await tell(H, 'Everybody. They said to keep it bright, so that nobody would lose the way.'); else await tell(H, 'No. No, they are only late. It is the snow.');
+  await tell(H, 'Only the men with the axes came. They were not on the list. I have put the pictures together again, as well as I could. My eyes are full of wax.');
   await tell(T, 'Old man. You can put out the candles.'); await tell('', 'The wax cracks along his arms as he stands up. He is much taller than the chair.'); return (await ask(H, 'Nobody puts out the candles.', ['Stand your ground.', 'Step back, for now.'])) === 0;
 }
 /** After it is quiet: who should know? */

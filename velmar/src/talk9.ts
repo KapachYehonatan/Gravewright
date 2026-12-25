@@ -46,6 +46,7 @@ export async function foot({ L, tell, ask }: Stage, hang: () => void, come: () =
   if (!again) {
     if (f.letter === 1) await tell('', 'He has the letter that you left by the stone. He holds one corner of it in his lantern until it burns.');
     await tell(C, ['He writes better every year. It is a pity.', 'There was no letter by the stone. So you have it, and you have read it. The others never did.', 'By the stone there was only ash. In all these years, nobody has ever done my work for me.'][f.letter - 1] ?? 'It is a pity.');
+    await tell(C, f.sold ? 'The steward wrote to me about both of you. The one with the hood is called Bidaro, he says. I would rather not have known that.' : (f.given ?? 0) > 2 ? 'The steward wrote me a whole page about you. You told him a great deal. It made this very easy, and I am sorry.' : 'The steward wrote only one line about you: a careful one. I have been looking for you since the harvest.');
     await tell(S, 'Why do you do this?'); await tell(C, 'A lord of that house writes to a dead child, and his family does not want anybody to know that there was a child.'); await tell(C, 'A letter can talk. So can a courier.');
     await tell(C, await ask(C, 'It is nothing that you did. You carried it very well.', ['Does he know what happens to us?', 'What were their names?']) ? 'I do not ask. Please do not tell me yours.' : 'He asks every spring whether the courier came home. They tell him yes. I am told that it makes him smile.'); await tell(T, 'He is walking backwards.'); await tell(S, 'Then we walk forwards.'); }
 }

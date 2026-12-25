@@ -31,13 +31,17 @@ async function dance(s: Stage) { const { L, tell } = s; await tell('Ausra', 'Her
 
 export async function danek(s: Stage) {
   const { L, tell, ask } = s, f = L.flags, D = 'Matas';
+  if (f.price && !f.owes && f.rtold) {
+    f.owes = 1; await tell('Izen', 'I know whose name the clerk wrote.'); if (await ask(D, 'Do not tell me.', ['\u201cLinas. He stands on the bridge. He cannot write.\u201d', 'Do not tell him.'])) { f.owes = 2; await tell('', 'You say nothing. He waits for a moment longer than he has to.'); await tell(D, 'Thank you. I think.'); }
+    else { await tell('', 'He opens his mouth, and closes it.'); await tell(D, 'The boy who says good morning to the geese?'); await tell(D, 'I cannot buy him back. I have nothing left to sell. But he can eat with us. He can eat with us every day, until they send him north.', 'Matas knows what the ring has paid for.'); } return;
+  }
   if (f.ring) {
     if (!f.scythe) { await tell(D, f.ring === 1 ? 'She knows. I feel ill, and I feel better. Can a man be both?' : 'I do not know what you told her. She kissed me, and then she hit me with a towel.'); await tell(D, 'This was my brother\u2019s scythe. He is over the hills by now, and he cannot come back for it. Take it.', 'New weapon for Izen: The brother\u2019s scythe.'); f.scythe = 1; L.gained = true; return; }
-    return tell(D, 'If you ever carry a letter over the hills, his name is Kestas. It was Kestas. I do not know what it is now.');
+    return tell(D, 'If you ever carry a letter over the hills, his name is Dargis. It was Dargis. I do not know what it is now.');
   }
   if (!f.rasked) return tell(D, 'I am getting married tomorrow. All is well. Nothing is lost. Why, did somebody say that something was lost?'); if (f.rtold) return tell(D, 'The pedlar is over the bridge, on the mill road. Please.');
   if (await ask(D, 'I have looked everywhere. Here twice.', ['You looked before she told you where.', 'Good luck with it.'])) return;
-  await tell('', 'He sits down in the hay.'); await tell(D, 'My brother\u2019s name was on the list for the front. For forty zor, the clerk writes a different one.'); await tell(D, 'I sold it to the pedlar. He is over the bridge, on the mill road.'); await tell('Izen', 'Whose name did he write?'); await tell(D, 'I did not ask.'); await tell(D, 'That is what I think about at night. Not the ring.'); f.rtold = 1;
+  await tell('', 'He sits down in the hay.'); await tell(D, 'Every village owes the war so many soldiers. The clerk comes with a list, and whoever is on it goes to the front. My brother Dargis was on it.'); await tell(D, 'For forty zor, the clerk writes a different name.'); await tell(D, 'I sold it to the pedlar. He is over the bridge, on the mill road.'); await tell('Izen', 'Whose name did he write?'); await tell(D, 'I did not ask.'); await tell(D, 'That is what I think about at night. Not the ring.'); f.rtold = 1;
 }
 export async function pedlar(s: Stage) {
   const { L, tell, ask } = s, f = L.flags, P = 'The pedlar', first = !f.salt;
