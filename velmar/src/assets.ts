@@ -1,6 +1,14 @@
 import type { Img } from './rig';
+/** The drawings of one place come in one script (see build.mjs). It is let go again a while after its last use, so that phones keep their memory. */
+type Pack = Record<string, string>; const packs = new Map<string, Promise<Pack>>(), idle = new Map<string, ReturnType<typeof setTimeout>>(), shelf = () => (self as unknown as { PACK?: Record<string, Pack> }).PACK ?? {};
+function pack(d: string): Promise<Pack> {
+  let p = packs.get(d);
+  if (!p) { p = new Promise<Pack>((ok, no) => { const s = document.createElement('script'); s.src = `a/${d}.js`; s.onload = () => { const m = shelf()[d]; delete shelf()[d]; s.remove(); ok(m); }; s.onerror = () => { s.remove(); packs.delete(d); no(new Error('drawings missing: ' + d)); }; document.head.append(s); }); packs.set(d, p); }
+  clearTimeout(idle.get(d)); idle.set(d, setTimeout(() => packs.delete(d), 30000)); return p;
+}
+const LOOSE = /^(t\/|g\/wall|m\/e_|v\/v_ground)/, source = async (n: string) => { const c = n.indexOf('/'); if (c < 0 || LOOSE.test(n)) return `a/${n}.svg`; const t = (await pack(n.slice(0, c)))[n.slice(c + 1)]; if (!t) throw new Error('no drawing ' + n); return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t); };
 const cache = new Map<string, Promise<HTMLImageElement>>();
-const raw = (n: string) => { let p = cache.get(n); if (!p) { p = (async () => { const i = new Image(); i.src = `a/${n}.svg`; await i.decode(); return i; })(); cache.set(n, p); } return p; };
+const raw = (n: string) => { let p = cache.get(n); if (!p) { p = (async () => { const i = new Image(); i.src = await source(n); await i.decode(); return i; })(); cache.set(n, p); } return p; };
 /** A drawing turned into pixels at the size this screen needs. `scale` is pixels per drawing unit. */
 export async function art(n: string, w: number, h: number, scale: number, ax = 0, ay = 0, k = 1): Promise<Img> { const i = await raw(n), s = Math.min(scale, 4000 / w), cv = document.createElement('canvas'); cv.width = Math.ceil(w * s); cv.height = Math.ceil(h * s); cv.getContext('2d')!.drawImage(i, 0, 0, cv.width, cv.height); cache.delete(n); return { cv, w: w * k, h: h * k, ax: ax * k, ay: ay * k }; }
 /** A wide floor in strips, because one canvas can only be so large. Each strip keeps the full sharpness. */

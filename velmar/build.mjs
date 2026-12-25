@@ -3,3 +3,6 @@ rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/f', { recursiv
 for (const f of ['index.html', 'style.css']) cpSync(f, 'dist/' + f); cpSync('public', 'dist/a', { recursive: true }); cpSync('fonts', 'dist/f', { recursive: true });
 // The recorded notes travel as one script, so that they load the same way on a web page and inside the Android app.
 writeFileSync('dist/sound.js', 'SND=' + JSON.stringify(Object.fromEntries(readdirSync('samples').filter(f => f.endsWith('.mp3')).map(f => [f.slice(0, -4), readFileSync('samples/' + f, 'base64')]))));
+
+// Every folder of drawings travels as one script (a/<folder>.js), because the playable link holds at most 512 files. Drawings that the page asks for by address stay loose.
+const LOOSE = /^(t\/|g\/wall|m\/e_|v\/v_ground)/; for (const d of readdirSync('dist/a', { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)) { const names = readdirSync('dist/a/' + d).filter(f => f.endsWith('.svg') && !LOOSE.test(`${d}/${f}`)); if (!names.length) continue; writeFileSync(`dist/a/${d}.js`, `(self.PACK=self.PACK||{}).${d}=` + JSON.stringify(Object.fromEntries(names.map(f => [f.slice(0, -4), readFileSync(`dist/a/${d}/${f}`, 'utf8')])))); for (const f of names) rmSync(`dist/a/${d}/${f}`); if (!readdirSync('dist/a/' + d).length) rmSync('dist/a/' + d, { recursive: true }); }
