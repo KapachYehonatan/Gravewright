@@ -13,7 +13,7 @@ export class Crag {
   people: { n: string; x: number; y: number; f?: number }[] = []; /** Bags that have been picked up. */ taken = new Set<string>(); onDeck: (d: number) => void = () => {}; onSee: (id: string) => void = () => {}; onHaul: () => void = () => {}; onDanger: (d: Danger) => void = () => {};
   constructor(public v: View) {}
   async load() {
-    const B = land.box as Record<string, number[]>, u = this.v.U, names = ['stone', 'ice', 'loose', 'sack', 'ignat', 'tur', 'rider', 'post', 'hole', 'horse'], one = async (n: string) => { const [w, h, ax, ay] = B[n]; this.img[n] = await art('g/' + n, w, h, u * 1.15, ax, ay); };
+    const B = land.box as Record<string, number[]>, u = this.v.U, names = ['stone', 'ice', 'loose', 'sack', 'ignat', 'tur', 'rider', 'bare', 'fallen', 'post', 'hole', 'horse'], one = async (n: string) => { const [w, h, ax, ay] = B[n]; this.img[n] = await art('g/' + n, w, h, u * 1.15, ax, ay); };
     // the wall is one drawing, cut into pieces that a phone can hold
     const i = new Image(); i.src = 'a/g/wall.svg'; const face = (async () => { await i.decode(); const n = 6, s = Math.min(u, 2.2), h = H / n; for (let k = 0; k < n; k++) { const cv = document.createElement('canvas'); cv.width = Math.ceil(W * s); cv.height = Math.ceil(h * s) + 1; const c = cv.getContext('2d')!; c.setTransform(s, 0, 0, s, 0, -k * h * s); c.drawImage(i, 0, 0, W, H); this.wall[k] = { cv, w: W, h: cv.height / s, ax: 0, ay: -k * h }; await new Promise(r => setTimeout(r)); } })();
     await Promise.all([face, ...names.map(one), art('f/mhd', 32, 42, u * 1.25, 16, 110).then(m => { this.walker = new Walker(m); })]);
@@ -35,7 +35,7 @@ export class Crag {
   }
   release() { this.held = false; }
   /** Everybody who is standing close enough to be known. */
-  heads() { if (this.state !== 'stand') return []; return this.people.filter(p => p.n !== 'horse').map(p => ({ n: p.n, x: (p.x - this.cx) * this.z + this.v.W / 2, y: (p.y - 138 - this.cy) * this.z + 270, d: Math.hypot(p.x - this.px, p.y - this.py) })); }
+  heads() { if (this.state !== 'stand') return []; return this.people.filter(p => p.n !== 'horse' && p.n !== 'fallen').map(p => ({ n: p.n, x: (p.x - this.cx) * this.z + this.v.W / 2, y: (p.y - 138 - this.cy) * this.z + 270, d: Math.hypot(p.x - this.px, p.y - this.py) })); }
   /** For the keyboard: the hold that lies most in this direction. */
   nudge(dx: number, dy: number) { let best: Hold | null = null, bd = .35; for (const h of HOLDS) if (this.reachable(h)) { const x = h.x - this.px, y = h.y - this.py, l = Math.hypot(x, y) || 1, s = (x * dx + y * dy) / l; if (s > bd) { bd = s; best = h; } } if (best && !this.frozen && !this.talking && (this.state === 'hang' || this.state === 'stand') && !this.blow) this.go(best); else { const d = this.below(); if (dy > 0 && d > 0) this.drop(d, clamp(this.px, DECKS[d].x0 + 34, d === 1 ? 800 : DECKS[d].x1 - 34)); } }
   private go(h: Hold) { this.from = [this.px, this.py]; this.goal = [h.x, h.y]; this.to = h; this.state = 'move'; this.u = 0; this.long = .2 + Math.hypot(h.x - this.px, h.y - this.py) / 620; this.hand = h.x < this.px ? -1 : 1; S.step(); }
@@ -68,7 +68,7 @@ export class Crag {
     const free = !this.frozen && !this.talking, pulse = 1 + .12 * Math.sin(this.t * 5); if (this.z > .8) for (const h of HOLDS) { if (h.y < top - 40 || h.y > low + 40) continue; if (h.see && !this.taken.has(h.see)) put('sack', h.x, h.y + 58); if (this.gone.has(h.id)) continue; const j = h === this.at && h.k !== 'stone' ? Math.sin(this.t * 60) * Math.min(1.6, this.on) : 0; put(h.k, h.x + j, h.y); }
     const d = this.below(); if (free && d > 0) { const q = DECKS[d], x = clamp(this.px, q.x0 + 40, d === 1 ? 800 : q.x1 - 40), y = q.y - 44 + Math.sin(this.t * 5) * 6; shape([[x - 17, y - 10, 1], [x + 17, y - 10, 1], [x, y + 13, 1]], '#f6cf62', 2.4); }
     if (this.deck === 3) { for (const x of [120, 230, 340, 800, 910, 1020]) put('post', x, FOOT + 6); [230, 340, 800].slice(0, this.hung).forEach(x => put('sack', x + 2, FOOT - 24)); put('hole', 566, FOOT + 34); }
-    for (const p of this.people) { c.fillStyle = 'rgba(18,13,28,.3)'; c.beginPath(); c.ellipse(p.x, p.y + 2, p.n === 'horse' ? 74 : 19, 5, 0, 0, 7); c.fill(); put(p.n, p.x, p.y, p.f ?? 1); }
+    for (const p of this.people) { c.fillStyle = 'rgba(18,13,28,.3)'; c.beginPath(); c.ellipse(p.x, p.y + 2, p.n === 'horse' ? 74 : p.n === 'fallen' ? 0 : 19, 5, 0, 0, 7); c.fill(); put(p.n, p.x, p.y, p.f ?? 1); }
     if (this.z > .8 || this.deck < 3) this.rope(); if (this.state === 'stand') { c.fillStyle = 'rgba(18,13,28,.3)'; c.beginPath(); c.ellipse(this.px, this.py + 2, 19, 5, 0, 0, 7); c.fill(); at(this.px, this.py, 0, () => this.walker.draw(c)); } else this.body();
     // the signs lie over Izen, so that a stone right below can be found
     if (this.z > .8) for (const h of HOLDS) { if (h.y < top - 40 || h.y > low + 40) continue; if (free && this.reachable(h) && (this.state === 'hang' || this.state === 'stand')) { for (let i = 0; i < 4; i++) at(h.x, h.y, i * 1.5708, () => lozenge(0, -31 * pulse, 6.4, 0, INK, INK)); for (let i = 0; i < 4; i++) at(h.x, h.y, i * 1.5708, () => lozenge(0, -31 * pulse, 4.6, 0, '#f6cf62', '#f6cf62')); } }

@@ -20,7 +20,7 @@ export async function edge({ tell, L }: Stage) {
   await tell(S, 'Who does?');
   await tell(V, 'The One Who Calls. After dark it calls from the mist, and whoever answers walks off the planks. I am Vidas. I cut reeds. What do they call you?');
   await tell(S, 'Izen.');
-  await tell(V, 'Izen! That is a good name to shout. SAVA! Oh. Now I have shouted it. That was not clever.');
+  await tell(V, 'Izen! That is a good name to shout. IZEN! Oh. Now I have shouted it. That was not clever.');
   await tell(T, 'Give me your hand. The wood is wet. No? Then I will walk ten steps behind you. One plank does not like two people.');
   await tell(V, 'Mind the third plank. It is rotten. After that, follow the white rags, and you will come to Urgau. And do not worry about our children. They are all indoors. I have counted them.'); L.flags.vit = 1;
 }

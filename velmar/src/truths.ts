@@ -61,6 +61,8 @@ export const SIPS: Ask[] = [
   { ask: 'It is so hot. Is it still noon?', key: '', answer: 'Water. I had stopped asking.' },
   { ask: 'They told me the horses first.', key: '', answer: 'Who sent it? Was it the little one?' },
   { ask: 'I only sat down for a moment.', key: '', answer: 'Then I can stop now.' }];
+/** What Izen can say about the couriers whose bags were found on the rock, and what the Collector answers. */
+export const NAMES: Record<string, [string, string]> = { elka: ['Elze! She laughed like a goose!', 'Stop that.'], tomas: ['Tomas! You broke his buckle!', 'I do not remember.'], wit: ['Vitas! He was saving an apple!', 'He offered it to me.'] };
 /** What the Collector still holds between himself and them. Each is taken from him, one after the other. */
 export const HELD: Ask[] = [
   { key: '', ask: 'Stay where you are. It is easier.', answer: 'His bolts fall into the snow' },
