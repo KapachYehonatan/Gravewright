@@ -9,7 +9,7 @@ export async function arrive({ tell }: Stage) {
 export async function sergeant(s: Stage) {
   const { L, tell, ask } = s, f = L.flags, G = 'Sergeant Tauras';
   if (f.open) return tell(G, f.known ? 'I wrote it down. I had to. I wrote it very small.' : 'Move along. My feet are wet, my supper is cold, and it is still only a bridge.');
-  if (L.px > 1172 || f.east) { await tell(G, 'Halt. You are on the wrong side of me.'); await ask(G, 'How are you on the wrong side of me?', ['I walked.', 'Ask the waterfall.']); await tell(G, 'Saints and buckets. So I have stood here three nights, guarding a bridge from nobody.'); await tell(G, 'Go on. Cross it as you like, before I start to feel like a fool.'); f.open = 1; f.slipped = 1; L.stand('guard', 1106, 1530); return; }
+  if (L.px > 1172 || f.east) { await tell(G, 'Halt. You are on the wrong side of me.'); await ask(G, 'How are you on the wrong side of me?', ['I walked.', 'Ask the waterfall.']); await tell(G, 'Bread and buckets. So I have stood here three nights, guarding a bridge from nobody.'); await tell(G, 'Go on. Cross it as you like, before I start to feel like a fool.'); f.open = 1; f.slipped = 1; L.stand('guard', 1106, 1530); return; }
   f.met = 1; let asked = false;
   for (;;) {
     const o = [...(asked ? [] : ['Why is it shut?']), 'I have a letter to deliver.', 'Walk away.'], c = o[await ask(G, asked ? 'So. Turn around, courier.' : 'Halt. The bridge is shut, by order of the Odolars. Nobody goes over. And before you ask, nobody asks.', o)];

@@ -169,3 +169,4 @@
 /* the letters on the Boardback's shell: only the place to touch, the letter itself is drawn on the board */
 .bd{position:absolute;width:max(48px,12vh);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;pointer-events:auto}.bd::before{content:"";position:absolute;left:50%;bottom:-38%;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:#f6cf62;border:2px solid #1f1613}
 #ui.strike #tip.on.low{opacity:1;bottom:auto;top:7vh;left:auto;right:var(--r);transform:none}
+#tip.on.foot{bottom:auto;top:4px;right:var(--r);padding:3px 12px}

@@ -56,7 +56,7 @@ export const DRILL: Ask[] = [
   { ask: 'He is waiting to be told that this is right.', key: 'Stand easy!', answer: 'Nobody has told him that before.' },
   { ask: 'He is ready for the last one.', key: 'Dismissed!', answer: 'He salutes. He waits.' }];
 export const ORDERS = ['Dismissed!', 'Forward, march!', 'Ground arms!', 'Stand easy!'];
-/** Lady Midday has been thirsty for forty years. */
+/** Mistress Thirst has been thirsty for forty years. */
 export const SIPS: Ask[] = [
   { ask: 'It is so hot. Is it still noon?', key: '', answer: 'Water. I had stopped asking.' },
   { ask: 'They told me the horses first.', key: '', answer: 'Who sent it? Was it the little one?' },
