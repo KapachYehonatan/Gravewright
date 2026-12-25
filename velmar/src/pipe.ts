@@ -13,7 +13,7 @@ export function blow(f: Record<string, number>): Promise<Tune | null> {
     const end = (t: Tune | null) => { box.classList.remove('on'); done(t); }, button = (text: string, cls: string, go: () => void) => { const b = document.createElement('button'); b.textContent = text; b.className = cls; b.onclick = go; return b; };
     const draw = () => {
       grid.replaceChildren(...[2, 1, 0].flatMap(n => at.map((v, i) => { const b = button('', v === n ? 'on' : '', () => { at[i] = v === n ? null : n; if (at[i] !== null) S.pipe(n); buzz('tap'); draw(); }); b.dataset.at = `${i}${n}`; b.setAttribute('aria-label', `Note ${i + 1}, ${['low', 'middle', 'high'][n]}`); return b; })));
-      const go = button('Whistle', 'red', () => end(at as Tune)); go.disabled = at.includes(null); foot.replaceChildren(button('Back', '', () => { S.ui(); end(null); }), go);
+      const go = button('Whistle', 'red', () => end(at as Tune)); go.disabled = at.includes(null); const back = button('Back', '', () => { S.ui(); end(null); }); back.id = 'pipeb'; foot.replaceChildren(back, go);
     };
     draw(); box.classList.add('on');
   });
