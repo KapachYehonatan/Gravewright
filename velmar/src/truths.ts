@@ -26,6 +26,12 @@ export const VIGIL: Ask[] = [
   { key: '', ask: 'I was told to keep them burning.', answer: 'Who will show them the way?' },
   { key: '', ask: 'Nobody comes to a dark house.', answer: 'I waited. Tell them that I waited' },
   { key: '', ask: 'I am so tired. Is it morning?', answer: 'Oh. How quiet it is' }];
+/** What can be heard through the shutters, one wheel after the other. These are people Sava has met. */
+export const CREW: Ask[] = [
+  { key: '', ask: 'Push! It is only a courier and a washerwoman!', answer: 'Who has let go? I said push!' },
+  { key: '', ask: 'My foot. Somebody is standing on my foot.', answer: 'I know that one, captain. We talked' },
+  { key: '', ask: 'I have eaten their bread, captain.', answer: 'Then push it yourself, captain' },
+  { key: '', ask: 'It is dark in here. I want to go home.', answer: 'Open the shutters. We are coming out' }];
 /** The ferryman asks for three things, and each can only be answered by somebody who has listened in the city.
  *    what is said of him   he stole the grain   Lukas: thirty years, and a button carried back through the whole market
  *    the bell              nobody heard it      Stefan was on the wall and heard it; the captain said that he had been asleep

@@ -13,23 +13,25 @@ export const CALLS = (f: F): Call[] => [
   { id: 'hand', text: 'Give me your hand. The wood is wet.', at: [1496, 800], r: 72, side: [77, 44], real: false, back: 'three' },
   { id: 'foot', text: 'Sava? Something is holding my foot, and it is not a plank.', at: [1604, 750], r: 52, side: [24, 52], real: true, back: 'three' },
   f.girl ? { id: 'again', text: 'I have lost my shoe.', at: [1812, 652], r: 58, side: [28, 36], real: false, back: 'three' } : { id: 'again', text: 'I can see your light. Please do not go away.', at: [1812, 652], r: 58, side: [28, 36], real: true, back: 'three' } ];
-const LOOKS: Look[] = [look('road', 96, 772, 62, 'Go back'), look('boat', 330, 868, 54, 'Look', 'A boat', 'It is pulled up on the bank and tied twice. There is moss on the oars. Nobody has rowed it for a long time.'),
+const LOOKS: Look[] = [look('road', 96, 772, 62, 'Go back'), look('boat', 330, 868, 84, 'Look', 'A boat', 'It is pulled up on the bank and tied twice. There is moss on the oars. Nobody has rowed it for a long time.'),
   look('shoe', 878, 466, 50, 'Take'), look('rag', 1108, 800, 40, 'Look', 'A white rag', 'The reed-cutters tie one to each island on the way to the village. There was none on the little island in the north.'),
   look('cart', 1698, 930, 62, 'Look', 'A pedlar\u2019s cart', 'It has sunk up to the board. The ribbons in it are still tied in rolls. Somebody heard a friendly voice down here and wanted to help.'),
   look('girl', 1250, 566, 74, 'Talk'), look('vit', 262, 770, 66, 'Talk'), look('radka', 2120, 586, 60, 'Talk'), look('jitka', 1994, 542, 62, 'Talk'), look('matous', 2180, 668, 60, 'Talk'), look('dorota', 2146, 510, 60, 'Talk'), look('havlik', 1995, 656, 54, 'Talk'), look('blanka', 2296, 616, 52, 'Talk'), look('turm', 1850, 568, 54, 'Talk'),
   look('tally', 2066, 498, 58, 'Look'), look('cradle', 1918, 524, 54, 'Look'), look('end', 2450, 852, 64, 'Listen')];
+/** People from Rekava, who come here later. */
+const CITY = ['marta', 'mila', 'baker', 'stefan', 'folk1', 'folk3', 'folk4', 'folk5'];
 export class Marsh extends Night {
-  day = true; dir = 'w'; floor = 'w_ground'; from = land.from as Record<string, string>; looks = LOOKS.map(s => ({ ...s }));
+  day = true; dir = 'w'; floor = 'w_ground'; from: Record<string, string> = { ...land.from, ...Object.fromEntries(CITY.map(n => [n, 'r'])) }; looks = LOOKS.map(s => ({ ...s }));
   /** The voice that is calling now, and how long it has been. */ call: (Call & { t: number }) | null = null; /** Seconds until the next one may begin. */ private rest = 0; private began: Pt = [0, 0]; onEnd: (c: Call, answered: boolean) => void = () => {};
   /** How far one can see. */ sight = 205; private far = 205; heard: F = {}; /** Reeds on fire on the horizon. */ fire = 0; /** The mist draws in for the last scene. */ close = false;
-  constructor(v: View, public f: F) { super(v, land); this.flakes = []; this.watch = []; this.title = false; this.flags = { out: 1 }; this.settle(); this.px = 150; this.py = 790; }
-  protected names() { return ['mhd', 'caller', 'tur', 'blanka', 'radka', 'jitka', 'matous', 'reeve1', 'reeve2', 'vit']; }
+  constructor(v: View, public f: F) { super(v, { ...land, box: { ...land.box, ...Object.fromEntries(CITY.map(n => [n, [68, 150, 34, 140]])) } }); this.flakes = []; this.watch = []; this.title = false; this.flags = { out: 1 }; this.settle(); this.px = 150; this.py = 790; }
+  protected names() { return ['mhd', 'caller', 'tur', 'blanka', 'radka', 'jitka', 'matous', 'reeve1', 'reeve2', 'vit', ...CITY]; }
   protected walk() { return new Walker(this.img.mhd); }
   /** Who stands where, and what is left to look at. */
   settle() {
     const f = this.f; this.folk = [['reeve1', 2146, 498, -1], ['reeve2', 1995, 646, 1], ['radka', 2120, 576, -1], ['jitka', 1994, 532, 1], ['matous', 2180, 660, -1]]; if (!f.blat || f.night) this.folk.push(['vit', 262, 760, -1]); if (f.girl || f.village) this.folk.push(['blanka', 2296, 606, -1]); else this.folk.push(['blanka', 1250, 556, 1]); if (f.village) this.folk.push(['tur', 1850, 558, 1]); else if (!f.vit) this.folk.push(['tur', 116, 812, 1]);
-    this.people(); if (f.shoe) this.objs = this.objs.filter(o => o.n !== 'w_shoe'); if (f.blat === 3) this.objs = this.objs.filter(o => o.n !== 'w_pile' && !(o.n.startsWith('w_reed') && o.x > 1500));
-    const off = new Set<string>(); if (f.shoe) off.add('shoe'); if (f.girl || f.village) off.add('girl'); else off.add('blanka'); if (!f.village) { off.add('turm'); off.add('end'); } if (f.blat) off.add('end'); if (f.blat && !f.night) off.add('vit'); this.looks = LOOKS.filter(s => !off.has(s.id)).map(s => ({ ...s }));
+    if (f.fled) this.folk.push(['marta', 2226, 508, -1], ['mila', 1912, 612, 1], ['baker', 2060, 640, 1], ['stefan', 2236, 640, -1], ['folk1', 2070, 540, 1], ['folk3', 2180, 556, -1], ['folk4', 2262, 676, -1], ['folk5', 2110, 690, -1]); this.people(); if (f.shoe) this.objs = this.objs.filter(o => o.n !== 'w_shoe'); if (f.blat === 3) this.objs = this.objs.filter(o => o.n !== 'w_pile' && !(o.n.startsWith('w_reed') && o.x > 1500));
+    const off = new Set<string>(); if (f.shoe) off.add('shoe'); if (f.girl || f.village) off.add('girl'); else off.add('blanka'); if (!f.village) { off.add('turm'); off.add('end'); } if (f.blat) off.add('end'); if (f.blat && !f.night) off.add('vit'); this.looks = LOOKS.filter(s => !off.has(s.id)).map(s => ({ ...s })); if (f.fled) for (const n of ['marta', 'mila', 'baker', 'stefan']) { const o = this.who(n); this.looks.push(look(n, o.x, o.y + 12, 58, 'Talk')); }
   }
   who(n: string) { return this.objs.find(o => o.n === n)!; }
   at(k: Isle, dx = 0, dy = 0) { const [x, y] = isle(k); this.px = x + dx; this.py = y + dy; this.cx = this.px; this.cy = this.py; this.near = null; this.walker.back = false; }
