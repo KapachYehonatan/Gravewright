@@ -40,6 +40,11 @@ export const DROWNED: Ask[] = [
   { ask: 'What do they call me now, up there?', key: 'button', answer: 'The button. It was a good button.', say: 'The man who carried a button back to Lukas.', half: ['An honest man.', 'That is kind. Who says so?'], wrong: ['The man who sold forty sacks of grain.', 'Nobody talks about you any more.'] },
   { ask: 'I rang and rang. Did nobody hear?', key: 'rang', answer: 'Then I was not alone. Not quite.', say: 'Stefan heard you, up on the wall.', half: ['Somebody must have heard it.', 'Must have. Yes. I said that too.'], wrong: ['Your bell had no rope. You never rang.', 'They were all asleep. Even the wall.'] },
   { ask: 'The water came from below. Why?', key: 'cut', answer: 'He stood there and held my lantern.', say: 'The captain sank you. He kept your bell.', half: ['Somebody made a hole in your boat.', 'I heard the axe. But whose axe?'], wrong: ['The ice pushed through the planks.', 'You had loaded too many sacks.'] }];
+/** What keeps the figure in the long house on its feet. */
+export const AWAKE: Ask[] = [
+  { ask: 'It is late. When are they coming home?', key: 'grown', answer: 'Sixty? Then who is it that I tuck in?', say: 'They have grown up. The oldest is sixty.', half: ['They will not come any more.', 'You all say that. And in the morning you air the blankets.'], wrong: ['Tomorrow. They are already on the road.', 'They are still in the mine.'] },
+  { ask: 'Why did nobody ever fetch them?', key: 'nobody', answer: 'Not ours. I have warmed them for nobody.', say: 'Nobody here had lost them.', half: ['Nobody knew where they were.', 'Then somebody should have asked.'], wrong: ['Everybody here had forgotten them.', 'The snow has closed the pass.'] },
+  { ask: 'Who have I kept it warm for, then?', key: 'benches', answer: 'On benches? With their shoes on?', say: 'For the ones who sleep on benches tonight.', half: ['For any child that is cold.', 'I do not know any such child. Where?'], wrong: ['For Srna. She is tired.', 'For the next one that is stolen.'] }];
 /** What Sava has found out about him. Not on any map: it depends on who was asked. */
 export const drowned = (f: Record<string, number>): Truth[] => [
   ...(f.v_lukas ? [{ id: 'button', note: 'Lukas says that Vavrin once ran after him through the whole market, to give back a button.' }] : []),
